@@ -234,7 +234,7 @@ async function voteView(){
   const groupHead = {annual:'Annual and one-time events', recurring:'Recurring events and series'};
   const grouped = list => { let last = null; return list.map(e => { const h = groupHead[e.category] && e.category!==last ? `<h3 style="margin:26px 0 12px">${groupHead[e.category]}</h3>` : ''; last = e.category; return h + ballot(e); }).join(''); };
   const open = live.filter(e=>!e.is_closed), closed = live.filter(e=>e.is_closed);
-  $('#list').innerHTML = (open.length?`<p class="muted">${open.length} proposals are open for voting. Budgets shown are proposals, not approved amounts.</p>`+grouped(open):'<div class="card empty">No events are open for voting right now.</div>')
+  $('#list').innerHTML = (open.length?`<p class="muted">${open.length} ${open.length===1?'proposal is':'proposals are'} open for voting. Budgets shown are proposals, not approved amounts.</p>`+grouped(open):'<div class="card empty">No events are open for voting right now.</div>')
     + (closed.length?'<h2 style="margin-top:28px">Past votes</h2>'+closed.map(ballot).join(''):'')
     + (dnp.length?`<h2 style="margin-top:28px">Did not pass</h2><div class="card">${dnp.map(e=>`<p style="margin:4px 0"><span class="stamp grey">Did not pass</span> ${esc(e.title)}</p>`).join('')}</div>`:'');
   $('#list').querySelectorAll('.choices button').forEach(b => b.onclick = async () => {
