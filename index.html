@@ -152,7 +152,7 @@ async function boot(){
   if(error || !data || !data.active){ await sb.auth.signOut(); return authView(); }
   me = data;
   $('#who').hidden = false; $('#whoName').textContent = 'Signed in as ' + me.full_name;
-  const tabs = [['vote','Proposals & votes'],['calendar','Calendar'],['ideas','Suggestions'],['tshirts','T-shirts'],['notes','Meeting notes'],['updates','Updates'],['account','My account']];
+  const tabs = [['vote','Proposals & votes'],['calendar','Calendar'],['ideas','Suggestions'],['tshirts','T-shirts'],['notes','Meeting notes'],['account','My account']];
   if(me.is_admin) tabs.push(['admin','Admin']);
   const nav = $('#nav'); nav.hidden = false;
   nav.innerHTML = tabs.map(([k,l]) => `<button data-v="${k}">${l}</button>`).join('');
@@ -165,7 +165,6 @@ function route(){
   if(view==='admin' && !me.is_admin) view = 'vote';
   document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v===view));
   ({vote:voteView, notes:()=>soon('Meeting notes','Minutes and notes from each committee meeting will be posted here.'),
-    updates:()=>soon('Updates','Committee announcements and status updates will appear here.'),
     calendar:calendarView, ideas:ideasView, tshirts:teeView,
     account:accountView, admin:adminView}[view] || voteView)();
 }
@@ -414,7 +413,8 @@ async function loadMembers(){
 const SIZES = ['Youth S','Youth M','Youth L','XS','S','M','L','XL','2XL','3XL'];
 const COLORS = [['#ffffff','White'],['#1c1c1c','Black'],['#9aa0a6','Heather grey'],['#1f3a68','Navy'],['#21563a','Forest green'],['#b2452c','Brick red'],['#d9a91a','Gold'],['#7fb3e0','Sky blue'],['#f2a7c3','Pink'],['#6b4aa0','Purple']];
 const FONTS = ['Anton','Bebas Neue','Montserrat','Oswald','Playfair Display','Roboto Slab','Pacifico','Lobster','Permanent Marker','Caveat','Arial','Georgia','Impact'];
-const SHIRT = 'M150,40 L200,24 Q250,62 300,24 L350,40 L470,112 L432,202 L382,176 L382,532 Q250,544 118,532 L118,176 L68,202 L30,112 Z';
+const SHIRT = n => 'M150,40 L200,24 Q250,'+n+' 300,24 L350,40 L470,112 L432,202 L382,176 L382,532 Q250,544 118,532 L118,176 L68,202 L30,112 Z';
+const NECK = {front:62, back:36};
 const PRINT = {left:165,top:110,width:170,height:300};
 let fab = null, teeTab = 'gallery', editing = null;
 const loadScript = src => new Promise((ok,no)=>{ const t=document.createElement('script'); t.src=src; t.onload=ok; t.onerror=()=>no(new Error('The designer could not load. Check your connection and try again.')); document.head.appendChild(t); });
@@ -435,26 +435,31 @@ function teeDraw(){
 }
 async function teeGallery(){
   const box = $('#tee'); box.innerHTML = '<p class="muted">Loading…</p>';
-  const {data, error} = await sb.rpc('tshirt_list'); if(error) return msg(box, errText(error));
+  const {data, error} = await sb.rpc('tshirt_gallery'); if(error) return msg(box, errText(error));
   if(!data.length){ box.innerHTML = '<div class="card empty">No designs yet. Use “Design a shirt” or “Upload a design” to add the first one.</div>'; return; }
-  const urls = await signed(data.flatMap(d=>[d.preview_path, d.file_path]));
+  const urls = await signed(data.flatMap(d=>[d.preview_path, d.back_preview_path, d.file_path, d.back_file_path]));
   box.innerHTML = `<div class="gal">${data.map(d=>{
-    const img = d.preview_path && urls[d.preview_path];
-    return `<article class="card">${img?`<img src="${esc(img)}" alt="${esc(d.title)}">`:`<div class="file">${esc(d.file_name||'File')}<br>(no preview)</div>`}
+    const face = (p, fname, side) => p && urls[p] ? `<img src="${esc(urls[p])}" alt="${esc(d.title)}, ${side}" data-face="${side}"${side==='back'?' hidden':''}>` : `<div class="file" data-face="${side}"${side==='back'?' hidden':''}>${fname?esc(fname)+'<br>(no preview)':'Nothing on the '+side}</div>`;
+    const hasBack = d.back_preview_path || d.back_file_path || d.kind==='editor';
+    return `<article class="card">${face(d.preview_path, d.file_name, 'front')}${hasBack?face(d.back_preview_path, d.back_file_name, 'back'):''}
+     ${hasBack?`<div class="tabs" style="margin:8px 0 0"><button class="sm" data-flip="front" aria-pressed="true">Front</button><button class="sm" data-flip="back" aria-pressed="false">Back</button></div>`:''}
      <h3 style="font-size:18px;margin:10px 0 2px">${esc(d.title)}</h3>
      <div class="muted">By ${esc(d.author)} · ${d.kind==='editor'?'Made in designer':'Uploaded'}</div>
      <div class="muted">Size ${esc(d.shirt_size)} · <span class="dot" style="background:${esc(d.shirt_color)}"></span> ${esc((COLORS.find(c=>c[0]===d.shirt_color)||[0,d.shirt_color])[1])}</div>
      ${d.notes?`<p class="summary" style="margin:6px 0 0;font-size:15px">${esc(d.notes)}</p>`:''}
      <div class="actions" style="margin-top:10px">
-      ${d.file_path&&urls[d.file_path]?`<a class="btn ghost sm" href="${esc(urls[d.file_path])}" target="_blank" rel="noopener">Open file</a>`:''}
+      ${d.file_path&&urls[d.file_path]?`<a class="btn ghost sm" href="${esc(urls[d.file_path])}" target="_blank" rel="noopener">Open ${d.back_file_path?'front ':''}file</a>`:''}
+      ${d.back_file_path&&urls[d.back_file_path]?`<a class="btn ghost sm" href="${esc(urls[d.back_file_path])}" target="_blank" rel="noopener">Open back file</a>`:''}
       ${d.mine&&d.kind==='editor'?`<button class="btn ghost sm" data-tedit="${esc(d.id)}">Edit</button>`:''}
       ${d.mine||me.is_admin?`<button class="btn danger sm" data-tdel="${esc(d.id)}">Delete</button>`:''}</div></article>`; }).join('')}</div>`;
+  box.querySelectorAll('[data-flip]').forEach(b => b.onclick = () => { const card = b.closest('article');
+    card.querySelectorAll('[data-face]').forEach(x => x.hidden = x.dataset.face !== b.dataset.flip); card.querySelectorAll('[data-flip]').forEach(x => x.setAttribute('aria-pressed', x===b)); });
   box.querySelectorAll('[data-tedit]').forEach(b => b.onclick = () => { editing = data.find(x=>x.id===b.dataset.tedit); teeTab='design'; teeDraw(); });
   box.querySelectorAll('[data-tdel]').forEach(b => b.onclick = async () => {
     if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
     const d = data.find(x=>x.id===b.dataset.tdel);
     const {error} = await sb.from('tshirt_designs').delete().eq('id', d.id); if(error) return alertBox(errText(error));
-    await sb.storage.from('tshirts').remove([d.preview_path, d.design_path, d.file_path].filter(Boolean)); teeGallery(); });
+    await sb.storage.from('tshirts').remove([d.preview_path, d.back_preview_path, d.design_path, d.file_path, d.back_file_path].filter(Boolean)); teeGallery(); });
 }
 function sizeOpts(sel){ return SIZES.map(z=>`<option ${z===sel?'selected':''}>${z}</option>`).join(''); }
 function swatches(sel){ return `<div class="swatches" role="group" aria-label="Shirt color">${COLORS.map(([c,n])=>`<button type="button" data-col="${c}" title="${n}" aria-label="${n}" aria-pressed="${c===sel}" style="background:${c}"></button>`).join('')}</div>`; }
@@ -464,7 +469,8 @@ async function teeDesigner(){
   try{ await needFabric(); }catch(e){ return msg(box, errText(e)); }
   const d0 = editing || {title:'', shirt_size:'L', shirt_color:'#ffffff', notes:''};
   box.innerHTML = `<div class="tee">
-   <div><div class="stage" id="stage"><canvas id="cv"></canvas></div>
+   <div><div class="tabs" style="max-width:320px"><button data-side="front" aria-pressed="true">Front</button><button data-side="back" aria-pressed="false">Back</button></div>
+    <div class="stage" id="stage"><canvas id="cv"></canvas></div>
     <p class="muted">Drag to move. Use the corner handles to resize or rotate. Double-tap text to type on the shirt. The dashed box is the print area.</p></div>
    <div class="tools">
     <div class="card"><h3>Shirt</h3><label for="tsz">Size</label><select id="tsz">${sizeOpts(d0.shirt_size)}</select>
@@ -482,19 +488,28 @@ async function teeDesigner(){
   const W = 500, H = 560;
   fab = new fabric.Canvas('cv', {width:W, height:H, preserveObjectStacking:true, selectionColor:'rgba(33,86,58,.1)'});
   fabric.Object.prototype.set({transparentCorners:false, cornerColor:'#b2452c', cornerStyle:'circle', borderColor:'#b2452c', cornerSize:14, touchCornerSize:28});
-  const shirt = new fabric.Path(SHIRT, {fill:d0.shirt_color, stroke:'#00000033', strokeWidth:2, selectable:false, evented:false, excludeFromExport:true, isShirt:true});
-  const collar = new fabric.Path('M200,24 Q250,62 300,24 Q250,80 200,24 Z', {fill:'#00000014', selectable:false, evented:false, excludeFromExport:true, isShirt:true});
-  const guide = new fabric.Rect({...PRINT, fill:'', stroke:'#7f7f7f88', strokeDashArray:[6,6], selectable:false, evented:false, excludeFromExport:true, isGuide:true});
-  const base = () => { fab.add(shirt, collar, guide); shirt.sendToBack(); collar.moveTo(1); guide.moveTo(2); };
+  let color = d0.shirt_color, side = 'front', shirt, collar, guide;
+  const sides = {front:null, back:null};
+  const base = () => { const n = NECK[side];
+    shirt = new fabric.Path(SHIRT(n), {fill:color, stroke:'#00000033', strokeWidth:2, selectable:false, evented:false, excludeFromExport:true});
+    collar = new fabric.Path(`M200,24 Q250,${n} 300,24 Q250,${n+18} 200,24 Z`, {fill:'#00000014', selectable:false, evented:false, excludeFromExport:true});
+    guide = new fabric.Rect({...PRINT, fill:'', stroke:'#7f7f7f88', strokeDashArray:[6,6], selectable:false, evented:false, excludeFromExport:true});
+    fab.add(shirt, collar, guide); shirt.sendToBack(); collar.moveTo(1); guide.moveTo(2); };
+  const show = async s => { fab.discardActiveObject(); fab.clear(); side = s;
+    if(sides[s]) await new Promise(r => fab.loadFromJSON(sides[s], r));
+    base(); fab.requestRenderAll(); };
   const fit = () => { const w = Math.min(W, $('#stage').clientWidth - 20); fab.setDimensions({width:w, height:w*H/W}); fab.setZoom(w/W); fab.requestRenderAll(); };
   const teeRO = new ResizeObserver(fit); teeRO.observe($('#stage'));
   if(editing && editing.design_path){
     const {data:blob, error} = await sb.storage.from('tshirts').download(editing.design_path);
     if(error) msg($('#tm'), 'Could not load the saved design.');
-    else { await Promise.all(FONTS.map(f=>document.fonts.load(`40px "${f}"`).catch(()=>{}))); const js = JSON.parse(await blob.text()); await new Promise(r => fab.loadFromJSON(js, r)); }
+    else { await Promise.all(FONTS.map(f=>document.fonts.load(`40px "${f}"`).catch(()=>{}))); const js = JSON.parse(await blob.text());
+      if(js.front || js.back){ sides.front = js.front || null; sides.back = js.back || null; } else sides.front = js; }
   }
-  base(); fit();
-  let color = d0.shirt_color;
+  await show('front'); fit();
+  document.querySelectorAll('[data-side]').forEach(b => b.onclick = async () => { if(b.dataset.side===side) return;
+    sides[side] = fab.toJSON(); await show(b.dataset.side); sync();
+    document.querySelectorAll('[data-side]').forEach(x => x.setAttribute('aria-pressed', x.dataset.side===side)); });
   const setColor = c => { color = c; shirt.set('fill', c); $('#tcc').value = c; document.querySelectorAll('[data-col]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.col===c)); fab.requestRenderAll(); };
   document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => setColor(b.dataset.col));
   $('#tcc').oninput = e => setColor(e.target.value);
@@ -524,14 +539,16 @@ async function teeDesigner(){
   document.addEventListener('keydown', teeKeys);
   $('#tsave').onsubmit = async ev => { ev.preventDefault(); const btn = $('#tsb'); btn.disabled = true; msg($('#tm'), 'Saving…', true);
     try{
-      fab.discardActiveObject(); guide.visible = false; fab.requestRenderAll();
-      const z = fab.getZoom(); const png = fab.toDataURL({format:'png', multiplier: 600/(W*z)}); guide.visible = true; fab.requestRenderAll();
-      const json = JSON.stringify(fab.toJSON());
+      sides[side] = fab.toJSON(); const was = side, pngs = {};
+      for(const s of ['front','back']){ await show(s); guide.visible = false; fab.renderAll(); pngs[s] = fab.toDataURL({format:'png', multiplier: 600/(W*fab.getZoom())}); }
+      await show(was);
+      const json = JSON.stringify(sides);
       const id = editing ? editing.id : crypto.randomUUID(), dir = `${me.id}/${id}`;
       const up = async (name, body, type) => { const {error} = await sb.storage.from('tshirts').upload(`${dir}/${name}`, body, {contentType:type, upsert:true}); if(error) throw error; return `${dir}/${name}`; };
-      const pv = await up('preview.png', await (await fetch(png)).blob(), 'image/png');
+      const pv = await up('preview.png', await (await fetch(pngs.front)).blob(), 'image/png');
+      const bpv = await up('preview-back.png', await (await fetch(pngs.back)).blob(), 'image/png');
       const dj = await up('design.json', new Blob([json],{type:'application/json'}), 'application/json');
-      const row = {title:$('#tn').value.trim()||'My design', shirt_size:$('#tsz').value, shirt_color:color, notes:$('#tno').value.trim(), preview_path:pv, design_path:dj, updated_at:new Date().toISOString()};
+      const row = {title:$('#tn').value.trim()||'My design', shirt_size:$('#tsz').value, shirt_color:color, notes:$('#tno').value.trim(), preview_path:pv, back_preview_path:bpv, design_path:dj, updated_at:new Date().toISOString()};
       const {error} = editing ? await sb.from('tshirt_designs').update(row).eq('id', id) : await sb.from('tshirt_designs').insert({...row, id, kind:'editor'});
       if(error) throw error;
       editing = {...(editing||{}), ...row, id, kind:'editor'}; $('#tsb').textContent = 'Save changes';
@@ -554,7 +571,8 @@ function teeUpload(){
   $('#tee').innerHTML = `<div class="card" style="max-width:640px"><form id="uf">
    <p class="muted">Already have artwork? Upload a PNG, JPG, WebP, GIF or PDF (up to 10 MB).</p>
    <label for="un">Design name</label><input id="un" maxlength="120" required>
-   <label for="uff">File</label><input id="uff" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" required>
+   <label for="uff">Front of shirt</label><input id="uff" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" required>
+   <label for="ufb">Back of shirt (optional)</label><input id="ufb" type="file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf">
    <div class="row2"><div><label for="usz">Shirt size</label><select id="usz">${sizeOpts('L')}</select></div><div><label for="ucc">Custom color</label><input type="color" id="ucc" value="#ffffff"></div></div>
    <label>Shirt color</label>${swatches('#ffffff')}
    <label for="uno">Notes (optional)</label><textarea id="uno" maxlength="2000" style="min-height:70px" placeholder="e.g. front print only, logo on the left chest"></textarea>
@@ -562,16 +580,18 @@ function teeUpload(){
   let color = '#ffffff';
   const setColor = c => { color = c; $('#ucc').value = c; document.querySelectorAll('[data-col]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.col===c)); };
   document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => setColor(b.dataset.col)); $('#ucc').oninput = e => setColor(e.target.value);
-  $('#uf').onsubmit = async ev => { ev.preventDefault(); const file = $('#uff').files[0], btn = $('#ub');
-    if(!file) return; if(file.size > 10*1024*1024) return msg($('#um'), 'That file is over 10 MB.');
-    if(!/^(image\/(png|jpeg|webp|gif)|application\/pdf)$/.test(file.type)) return msg($('#um'), 'Please upload a PNG, JPG, WebP, GIF or PDF.');
+  $('#uf').onsubmit = async ev => { ev.preventDefault(); const file = $('#uff').files[0], back = $('#ufb').files[0], btn = $('#ub');
+    if(!file) return;
+    for(const x of [file, back].filter(Boolean)){ if(x.size > 10*1024*1024) return msg($('#um'), `${x.name} is over 10 MB.`);
+      if(!/^(image\/(png|jpeg|webp|gif)|application\/pdf)$/.test(x.type)) return msg($('#um'), 'Please upload PNG, JPG, WebP, GIF or PDF files.'); }
     btn.disabled = true; msg($('#um'), 'Uploading…', true);
     try{
-      const id = crypto.randomUUID(), ext = {'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','application/pdf':'pdf'}[file.type];
-      const path = `${me.id}/${id}/original.${ext}`;
-      const {error:e1} = await sb.storage.from('tshirts').upload(path, file, {contentType:file.type}); if(e1) throw e1;
+      const id = crypto.randomUUID(), EXT = {'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','application/pdf':'pdf'};
+      const put = async (x, nm) => { const p = `${me.id}/${id}/${nm}.${EXT[x.type]}`; const {error} = await sb.storage.from('tshirts').upload(p, x, {contentType:x.type}); if(error) throw error; return p; };
+      const path = await put(file, 'front'), bpath = back ? await put(back, 'back') : null;
       const {error} = await sb.from('tshirt_designs').insert({id, kind:'upload', title:$('#un').value.trim(), shirt_size:$('#usz').value, shirt_color:color, notes:$('#uno').value.trim(),
-        file_path:path, file_name:file.name.slice(0,200), preview_path: file.type.startsWith('image/') ? path : null});
+        file_path:path, file_name:file.name.slice(0,200), preview_path: file.type.startsWith('image/') ? path : null,
+        back_file_path:bpath, back_file_name: back ? back.name.slice(0,200) : '', back_preview_path: back && back.type.startsWith('image/') ? bpath : null});
       if(error) throw error;
       teeTab = 'gallery'; teeDraw();
     }catch(e){ msg($('#um'), errText(e)); btn.disabled = false; } };
