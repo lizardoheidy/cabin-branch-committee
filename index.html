@@ -120,8 +120,8 @@ const msg = (el, text, ok) => { el.innerHTML = text ? `<div class="msg ${ok?'ok'
 const toLocalInput = d => { const x = new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,16); };
 const LABEL = {yes:'Yes',no:'No',abstain:'Abstain'};
 let me = null, view = 'vote', SHIRTS = {};
-async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
-const FIELDS = [['proposed_date','Date'],['event_time','Time'],['location','Location'],['expected_attendance','Expected attendance'],['estimated_cost','Planning budget'],['historical_expense','Historical expense'],['volunteers_needed','Volunteers needed'],['event_lead','Event lead']];
+async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id,status_override'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
+const FIELDS = [['proposed_date','Date'],['event_time','Time'],['location','Location'],['expected_attendance','Expected attendance'],['estimated_cost','Planning budget (proposed)'],['historical_expense','Historical expense'],['volunteers_needed','Volunteers needed'],['event_lead','Event lead']];
 const facts = e => `<dl class="facts">${FIELDS.filter(([k])=>e[k]).map(([k,l])=>`<div><dt>${l}</dt><dd>${esc(e[k])}</dd></div>`).join('')}</dl>`;
 
 // ---------- Auth screens ----------
@@ -229,9 +229,14 @@ async function voteView(){
     for(const l of links){ const d = (ds||[]).find(x=>x.id===l.tshirt_design_id); if(!d) continue;
       const pics = [[urls[d.preview_path],'Front'],[urls[d.back_preview_path],'Back']].filter(x=>x[0]); if(pics.length) SHIRTS[l.id] = pics; }
   }
-  const open = data.filter(e=>!e.is_closed), closed = data.filter(e=>e.is_closed);
-  $('#list').innerHTML = (open.length?open.map(ballot).join(''):'<div class="card empty">No events are open for voting right now.</div>')
-    + (closed.length?'<h2 style="margin-top:28px">Past votes</h2>'+closed.map(ballot).join(''):'');
+  const dnp = data.filter(e=>e.status_override==='did_not_pass');
+  const live = data.filter(e=>e.status_override!=='did_not_pass');
+  const groupHead = {annual:'Annual and one-time events', recurring:'Recurring events and series'};
+  const grouped = list => { let last = null; return list.map(e => { const h = groupHead[e.category] && e.category!==last ? `<h3 style="margin:26px 0 12px">${groupHead[e.category]}</h3>` : ''; last = e.category; return h + ballot(e); }).join(''); };
+  const open = live.filter(e=>!e.is_closed), closed = live.filter(e=>e.is_closed);
+  $('#list').innerHTML = (open.length?`<p class="muted">${open.length} proposals are open for voting. Budgets shown are proposals, not approved amounts.</p>`+grouped(open):'<div class="card empty">No events are open for voting right now.</div>')
+    + (closed.length?'<h2 style="margin-top:28px">Past votes</h2>'+closed.map(ballot).join(''):'')
+    + (dnp.length?`<h2 style="margin-top:28px">Did not pass</h2><div class="card">${dnp.map(e=>`<p style="margin:4px 0"><span class="stamp grey">Did not pass</span> ${esc(e.title)}</p>`).join('')}</div>`:'');
   $('#list').querySelectorAll('.choices button').forEach(b => b.onclick = async () => {
     b.parentElement.querySelectorAll('button').forEach(x=>x.disabled=true);
     const {error} = await sb.rpc('cast_vote',{p_event:b.dataset.e,p_choice:b.dataset.c});
@@ -433,7 +438,7 @@ async function loadEvents(){
   if(!data.length){ box.innerHTML = '<p class="muted">No events yet.</p>'; return; }
   box.innerHTML = `<table class="stack"><thead><tr><th>Event</th><th>Deadline</th><th>Votes</th><th>Status</th><th></th></tr></thead><tbody>${data.map(e=>`<tr>
     <td>${esc(e.title)}</td><td>${esc(fmt(e.vote_deadline))}</td><td>${e.votes_cast} (Y ${e.yes_count} · N ${e.no_count} · A ${e.abstain_count})</td>
-    <td>${{open:'Open',approved:'Approved',no_quorum:'No quorum',not_approved:'Not approved'}[e.outcome]}</td>
+    <td>${e.status_override==='did_not_pass'?'Did not pass':{open:'Open',approved:'Approved',no_quorum:'No quorum',not_approved:'Not approved'}[e.outcome]}</td>
     <td><button class="btn ghost sm" data-who="${esc(e.id)}">Who voted</button> ${e.outcome==='approved'?`<button class="btn ghost sm" data-tocal="${esc(e.id)}">Add to calendar</button> `:''}<button class="btn ghost sm" data-ed="${esc(e.id)}">Edit</button> <button class="btn danger sm" data-del="${esc(e.id)}">Delete</button></td></tr>
     <tr hidden id="w-${esc(e.id)}"><td colspan="5"></td></tr>`).join('')}</tbody></table>`;
   box.querySelectorAll('[data-who]').forEach(b => b.onclick = async () => {
@@ -576,8 +581,8 @@ async function teeDesigner(){
   const show = async s => { fab.discardActiveObject(); fab.clear(); side = s;
     if(sides[s]) await new Promise(r => fab.loadFromJSON(sides[s], r));
     base(); fab.requestRenderAll(); };
-  const fit = () => { const w = Math.min(W, $('#stage').clientWidth - 20); fab.setDimensions({width:w, height:w*H/W}); fab.setZoom(w/W); fab.requestRenderAll(); };
-  const teeRO = new ResizeObserver(fit); teeRO.observe($('#stage'));
+  const fit = () => { if(!$('#stage') || !fab){ teeRO.disconnect(); return; } const w = Math.min(W, $('#stage').clientWidth - 20); fab.setDimensions({width:w, height:w*H/W}); fab.setZoom(w/W); fab.requestRenderAll(); };
+  const teeRO = new ResizeObserver(() => fit()); teeRO.observe($('#stage'));
   if(editing && editing.design_path){
     const {data:blob, error} = await sb.storage.from('tshirts').download(editing.design_path);
     if(error) msg($('#tm'), 'Could not load the saved design.');
@@ -685,7 +690,7 @@ async function planView(){
   if(planOpen) return planDetail(planOpen);
   $('#main').innerHTML = '<h2>Event planning</h2><p class="muted">Events appear here once the committee approves them. Open one to plan it together. Changes show up for everyone right away.</p><div id="pl"><p class="muted">Loading…</p></div>';
   const {data:d0, error} = await sb.rpc('event_summaries'); if(error) return msg($('#pl'), errText(error));
-  const evs = (await withDetails(d0)).filter(e=>e.outcome==='approved' && !e.tshirt_design_id).sort((a,b)=>a.sort_order-b.sort_order);
+  const evs = (await withDetails(d0)).filter(e=>e.outcome==='approved' && !e.tshirt_design_id && e.status_override!=='did_not_pass').sort((a,b)=>a.sort_order-b.sort_order);
   if(!evs.length){ $('#pl').innerHTML = '<div class="card empty">No approved events yet. When a proposal passes its vote, it moves here.</div>'; return; }
   const ids = evs.map(e=>e.id);
   const [{data:plans},{data:tasks}] = await Promise.all([sb.from('event_plans').select('event_id,lead,status,updated_at,updated_by').in('event_id',ids), sb.from('plan_tasks').select('event_id,done').in('event_id',ids)]);
