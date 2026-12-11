@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cabin Branch Social Committee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  civic, warm, plain: a neighbourhood committee's members-only room
+   IDEA   a paper ballot: each event is a ballot card with a tear line and a deadline stamp
+   PICTURE the ballot list itself, at the top under a modest header
+   COLOUR forest green field, paper white cards, brick accent for deadlines
+   TYPE   Fraunces for titles, Public Sans for everything else */
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef1ea,#121813);--card:light-dark(#fff,#1b231c);--ink:light-dark(#1c241d,#e8eee6);
+ --mute:light-dark(#5b665c,#9aa89b);--line:light-dark(#d5dccf,#2e3a2f);--green:light-dark(#21563a,#7fc39a);
+ --band:#21563a;--accent:light-dark(#b2452c,#f08f73);--yes:light-dark(#21563a,#7fc39a);--no:light-dark(#b2452c,#f08f73);--abs:light-dark(#6b6f63,#a5ab9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:24px;margin-bottom:12px}h3{font-size:20px}
+.top{background:var(--band);color:#f3f6f0;padding:18px max(5vw,16px)}
+.top .row{max-width:980px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top small{display:block;opacity:.8;font-size:14px}
+nav{max-width:980px;margin:14px auto 0;display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:#f3f6f0;border:1px solid #ffffff44;padding:8px 14px;border-radius:999px;min-height:40px}
+nav button[aria-current=true]{background:#f3f6f0;color:#21563a;font-weight:700}
+main{max-width:980px;margin:auto;padding:24px max(5vw,16px) 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.ballot{position:relative;padding-top:18px}
+.ballot .meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin:6px 0 10px}
+.stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);border-radius:6px;padding:2px 8px;font-weight:700;font-size:13px;white-space:nowrap}
+.stamp.ok{border-color:var(--yes);color:var(--yes)}.stamp.grey{border-color:var(--abs);color:var(--abs)}
+.summary{white-space:pre-wrap;margin:0 0 14px}
+.tear{border-top:2px dashed var(--line);margin:16px -20px 14px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{flex:1 1 120px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.choices button[aria-pressed=true][data-c=yes]{background:var(--yes);border-color:var(--yes);color:var(--card)}
+.choices button[aria-pressed=true][data-c=no]{background:var(--no);border-color:var(--no);color:var(--card)}
+.choices button[aria-pressed=true][data-c=abstain]{background:var(--abs);border-color:var(--abs);color:var(--card)}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;background:var(--green)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+.tally div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.tally b{display:block;font-size:22px}
+.tally span{font-size:13px;color:var(--mute)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--green);color:var(--card);font-weight:700}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn.danger{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.msg{padding:10px 14px;border-radius:10px;margin:12px 0;font-size:15px}.msg.err{background:#b2452c22;color:var(--accent)}.msg.ok{background:#21563a22;color:var(--green)}
+.auth{max-width:440px;margin:40px auto}
+.tabs{display:flex;gap:4px;margin-bottom:12px}.tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px}
+.tabs button[aria-pressed=true]{background:var(--green);color:var(--card);border-color:var(--green);font-weight:700}
+.muted{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:28px}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="row"><div><h1>Cabin Branch Social Committee</h1><small>Members only</small></div>
+  <div id="who" hidden><small id="whoName"></small></div></div>
+  <nav id="nav" hidden aria-label="Sections"></nav>
+</header>
+<main id="main"><p class="muted">Loading…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+// ===== SETTINGS: the only lines to change when moving this page =====
+const SUPABASE_URL = 'https://okrdyopykvopkhuzvywa.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_grnq8lHCYLKb3y_m-X6Qgw_RIfGR3pm'; // public key; data is protected by database rules
+// ====================================================================
+
+if(!window.supabase){ document.getElementById('main').innerHTML='<div class="msg err">The site could not load. Check your internet connection and refresh the page.</div>'; throw new Error('supabase-js missing'); }
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => new Date(d).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+const errText = e => (e && (e.message || e.error_description)) || 'Something went wrong. Please try again.';
+const msg = (el, text, ok) => { el.innerHTML = text ? `<div class="msg ${ok?'ok':'err'}">${esc(text)}</div>` : ''; };
+const toLocalInput = d => { const x = new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,16); };
+const LABEL = {yes:'Yes',no:'No',abstain:'Abstain'};
+let me = null, view = 'vote';
+
+// ---------- Auth screens ----------
+function authView(mode='signin'){
+  $('#nav').hidden = true; $('#who').hidden = true;
+  $('#main').innerHTML = `<div class="auth card">
+   <div class="tabs"><button data-m="signin" aria-pressed="${mode==='signin'}">Sign in</button><button data-m="setup" aria-pressed="${mode==='setup'}">First time here</button></div>
+   ${mode==='signin' ? `
+   <form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
+   <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+   <div id="m"></div><div class="actions"><button class="btn">Sign in</button></div>
+   <p class="muted">Forgot your password? Ask the committee admin to reset it, then use “First time here” again.</p></form>` : `
+   <p class="muted">Enter your details exactly as the committee has them on file, then choose a password.</p>
+   <form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
+   <label for="nm">Full name</label><input id="nm" autocomplete="name" required>
+   <label for="ad">Street address</label><input id="ad" autocomplete="street-address" placeholder="e.g. 123 Oak Street" required>
+   <label for="pw">Create a password (8+ characters)</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>
+   <label for="pw2">Confirm password</label><input id="pw2" type="password" minlength="8" autocomplete="new-password" required>
+   <div id="m"></div><div class="actions"><button class="btn">Create my password</button></div></form>`}
+  </div>`;
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => authView(b.dataset.m));
+  $('#f').onsubmit = async ev => {
+    ev.preventDefault(); const m = $('#m'), btn = ev.target.querySelector('.btn'); btn.disabled = true; msg(m,'');
+    const email = $('#em').value.trim().toLowerCase(), pw = $('#pw').value;
+    try{
+      if(mode==='setup'){
+        if(pw !== $('#pw2').value) throw new Error('The two passwords do not match.');
+        const {error} = await sb.rpc('claim_account',{p_email:email,p_name:$('#nm').value,p_address:$('#ad').value,p_password:pw});
+        if(error) throw error;
+      }
+      const {error} = await sb.auth.signInWithPassword({email,password:pw});
+      if(error) throw new Error(error.message==='Invalid login credentials' ? 'Email or password is incorrect.' : error.message);
+      await boot();
+    }catch(e){ msg(m, errText(e)); btn.disabled = false; }
+  };
+}
+
+// ---------- App shell ----------
+async function boot(){
+  const {data:{session}} = await sb.auth.getSession();
+  if(!session) return authView();
+  const {data, error} = await sb.from('members').select('id,full_name,is_admin,active').eq('user_id', session.user.id).maybeSingle();
+  if(error || !data || !data.active){ await sb.auth.signOut(); return authView(); }
+  me = data;
+  $('#who').hidden = false; $('#whoName').textContent = 'Signed in as ' + me.full_name;
+  const tabs = [['vote','Proposals & votes'],['calendar','Calendar'],['ideas','Suggestions'],['notes','Meeting notes'],['updates','Updates'],['account','My account']];
+  if(me.is_admin) tabs.push(['admin','Admin']);
+  const nav = $('#nav'); nav.hidden = false;
+  nav.innerHTML = tabs.map(([k,l]) => `<button data-v="${k}">${l}</button>`).join('');
+  nav.querySelectorAll('button').forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
+  route();
+}
+function route(){
+  if(!me) return;
+  view = (location.hash.slice(1) || 'vote');
+  if(view==='admin' && !me.is_admin) view = 'vote';
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v===view));
+  ({vote:voteView, notes:()=>soon('Meeting notes','Minutes and notes from each committee meeting will be posted here.'),
+    updates:()=>soon('Updates','Committee announcements and status updates will appear here.'),
+    calendar:calendarView, ideas:ideasView,
+    account:accountView, admin:adminView}[view] || voteView)();
+}
+window.addEventListener('hashchange', route);
+function soon(t, d){ $('#main').innerHTML = `<h2>${t}</h2><div class="card empty">${d}<br>Coming soon.</div>`; }
+
+// ---------- Voting ----------
+function outcomeStamp(e){
+  if(e.outcome==='open') return `<span class="stamp">Vote by ${esc(fmt(e.vote_deadline))}</span>`;
+  if(e.outcome==='approved') return `<span class="stamp ok">Approved</span>`;
+  if(e.outcome==='no_quorum') return `<span class="stamp grey">No quorum — event does not happen</span>`;
+  return `<span class="stamp grey">Not approved</span>`;
+}
+function ballot(e){
+  const pct = Math.min(100, Math.round(100*e.votes_cast/e.quorum));
+  const tallies = e.yes_count!=null ? `<div class="tally">
+    <div><b>${e.yes_count}</b><span>Yes</span></div><div><b>${e.no_count}</b><span>No</span></div>
+    <div><b>${e.abstain_count}</b><span>Abstain (voted)</span></div>
+    ${e.auto_abstain!=null ? `<div><b>${e.auto_abstain}</b><span>Did not vote (counted as abstain)</span></div>`:''}</div>` : '';
+  return `<article class="card ballot">
+    ${outcomeStamp(e)}
+    <h3 style="margin-top:10px">${esc(e.title)}</h3>
+    <div class="meta">${e.proposed_date?`<span>Proposed date: ${esc(e.proposed_date)}</span>`:''}${e.estimated_cost?`<span>Estimated cost: ${esc(e.estimated_cost)}</span>`:''}<span>Deadline: ${esc(fmt(e.vote_deadline))}</span></div>
+    <p class="summary">${esc(e.summary)}</p>
+    <div class="tear"></div>
+    ${e.is_closed ? `<p class="muted">Voting closed. Your vote: <b>${e.my_vote?LABEL[e.my_vote]:'none (counted as abstain)'}</b></p>` :
+      `<div class="choices" role="group" aria-label="Your vote">${['yes','no','abstain'].map(c=>`<button data-e="${esc(e.id)}" data-c="${c}" aria-pressed="${e.my_vote===c}">${LABEL[c]}</button>`).join('')}</div>
+       <p class="muted">${e.my_vote?`You voted ${LABEL[e.my_vote]}. You can change it until the deadline.`:'You have not voted yet. If you don’t vote by the deadline, you are counted as abstaining.'}</p>`}
+    <div class="muted">${e.votes_cast} of ${e.roster_size} members have voted · quorum is ${e.quorum}</div>
+    <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    ${tallies}${!e.is_closed && !me.is_admin ? '<p class="muted">Yes / No totals are shown when voting closes.</p>':''}
+  </article>`;
+}
+async function voteView(){
+  const main = $('#main'); main.innerHTML = '<h2>Event proposals and votes</h2><div id="list"><p class="muted">Loading…</p></div>';
+  const {data, error} = await sb.rpc('event_summaries');
+  if(error) return msg($('#list'), errText(error));
+  const open = data.filter(e=>!e.is_closed).sort((a,b)=>new Date(a.vote_deadline)-new Date(b.vote_deadline)), closed = data.filter(e=>e.is_closed);
+  $('#list').innerHTML = (open.length?open.map(ballot).join(''):'<div class="card empty">No events are open for voting right now.</div>')
+    + (closed.length?'<h2 style="margin-top:28px">Past votes</h2>'+closed.map(ballot).join(''):'');
+  $('#list').querySelectorAll('.choices button').forEach(b => b.onclick = async () => {
+    b.parentElement.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const {error} = await sb.rpc('cast_vote',{p_event:b.dataset.e,p_choice:b.dataset.c});
+    if(error) alertBox(errText(error));
+    voteView();
+  });
+}
+function alertBox(t){ const d=document.createElement('div'); d.className='msg err'; d.textContent=t; $('#main').prepend(d); }
+
+// ---------- Account ----------
+function accountView(){
+  $('#main').innerHTML = `<h2>My account</h2><div class="card"><p>${esc(me.full_name)}</p>
+   <form id="pf"><label for="np">New password (8+ characters)</label><input id="np" type="password" minlength="8" autocomplete="new-password" required>
+   <div id="pm"></div><div class="actions"><button class="btn">Change password</button><button type="button" class="btn ghost" id="so">Sign out</button></div></form></div>`;
+  $('#pf').onsubmit = async ev => { ev.preventDefault(); const {error} = await sb.auth.updateUser({password:$('#np').value}); msg($('#pm'), error?errText(error):'Password changed.', !error); };
+  $('#so').onclick = async () => { await sb.auth.signOut(); me=null; location.hash=''; authView(); };
+}
+
+// ---------- Admin ----------
+async function adminView(){
+  const main = $('#main');
+  main.innerHTML = `<h2>Admin</h2>
+   <div class="card"><h3>Add an event for a vote</h3><form id="ef">
+    <input type="hidden" id="eid"><label for="et">Event name</label><input id="et" required>
+    <label for="es">Summary</label><textarea id="es" required></textarea>
+    <div class="row2"><div><label for="ep">Proposed event date</label><input id="ep" placeholder="e.g. Sat, March 13, 2027, 10 AM"></div>
+    <div><label for="ec">Estimated cost</label><input id="ec" placeholder="e.g. $450"></div></div>
+    <label for="ed">Vote by (deadline)</label><input id="ed" type="datetime-local" required>
+    <div id="em2"></div><div class="actions"><button class="btn" id="esave">Post event</button><button type="button" class="btn ghost" id="ecancel" hidden>Cancel edit</button></div></form></div>
+   <div class="card"><h3>Events</h3><div id="evs"></div></div>
+   <div class="card"><h3>Calendar</h3><form id="cf"><input type="hidden" id="cid">
+    <label for="ct">Title</label><input id="ct" required>
+    <div class="row2"><div><label for="cs">Starts</label><input id="cs" type="datetime-local" required></div><div><label for="ce">Ends (optional)</label><input id="ce" type="datetime-local"></div></div>
+    <div class="row2"><div><label for="cl">Location</label><input id="cl" placeholder="e.g. Clubhouse"></div>
+    <div><label for="ck">Type</label><select id="ck"><option value="event">Event</option><option value="meeting">Meeting</option><option value="deadline">Deadline</option></select></div></div>
+    <div class="row2"><div><label for="cst">Status</label><select id="cst"><option value="confirmed">Confirmed</option><option value="tentative">Tentative</option><option value="cancelled">Cancelled</option></select></div><div></div></div>
+    <label for="cd">Details</label><textarea id="cd" style="min-height:70px"></textarea><input type="hidden" id="cev">
+    <div id="cm"></div><div class="actions"><button class="btn" id="csave">Add to calendar</button><button type="button" class="btn ghost" id="ccancel" hidden>Cancel edit</button></div></form>
+    <div id="cals" style="margin-top:16px"></div></div>
+   <div class="card"><h3>Members</h3><p class="muted">Only people on this list can create a password. Addresses are visible only to you.</p>
+    <form id="mf"><div class="row2"><div><label for="mn">Full name</label><input id="mn" required></div><div><label for="mma">Email</label><input id="mma" type="email" required></div></div>
+    <label for="mad">Street address</label><input id="mad" required><div id="mm"></div><div class="actions"><button class="btn">Add member</button></div></form>
+    <div id="mems" style="margin-top:16px"></div></div>
+   <div class="card"><h3>Quorum</h3><form id="qf" class="row2"><div><label for="qn">Votes needed for quorum</label><input id="qn" type="number" min="1" required></div>
+    <div class="actions" style="align-self:end"><button class="btn">Save</button></div></form><div id="qm"></div></div>`;
+  const ef = $('#ef');
+  ef.onsubmit = async ev => { ev.preventDefault();
+    const row = {title:$('#et').value.trim(), summary:$('#es').value.trim(), proposed_date:$('#ep').value.trim(), estimated_cost:$('#ec').value.trim(), vote_deadline:new Date($('#ed').value).toISOString()};
+    const id = $('#eid').value;
+    const {error} = id ? await sb.from('events').update(row).eq('id',id) : await sb.from('events').insert(row);
+    if(error) return msg($('#em2'), errText(error));
+    ef.reset(); $('#eid').value=''; $('#esave').textContent='Post event'; $('#ecancel').hidden=true; msg($('#em2'),'Saved.',true); loadEvents();
+  };
+  $('#ecancel').onclick = () => { ef.reset(); $('#eid').value=''; $('#esave').textContent='Post event'; $('#ecancel').hidden=true; };
+  $('#mf').onsubmit = async ev => { ev.preventDefault();
+    const {error} = await sb.from('members').insert({full_name:$('#mn').value.trim(), email:$('#mma').value.trim().toLowerCase(), address:$('#mad').value.trim()});
+    if(error) return msg($('#mm'), error.code==='23505'?'That email is already on the list.':errText(error));
+    ev.target.reset(); msg($('#mm'),'Member added. They can now use “First time here”.',true); loadMembers();
+  };
+  const {data:s} = await sb.from('settings').select('quorum').maybeSingle(); $('#qn').value = s?.quorum ?? 7;
+  $('#qf').onsubmit = async ev => { ev.preventDefault(); const {error} = await sb.from('settings').update({quorum:+$('#qn').value}).eq('id',1); msg($('#qm'), error?errText(error):'Saved.', !error); };
+  const cf = $('#cf');
+  const cReset = () => { cf.reset(); $('#cid').value=''; $('#cev').value=''; $('#csave').textContent='Add to calendar'; $('#ccancel').hidden=true; };
+  cf.onsubmit = async ev => { ev.preventDefault();
+    const row = {title:$('#ct').value.trim(), starts_at:new Date($('#cs').value).toISOString(), ends_at:$('#ce').value?new Date($('#ce').value).toISOString():null,
+      location:$('#cl').value.trim(), kind:$('#ck').value, status:$('#cst').value, details:$('#cd').value.trim(), event_id:$('#cev').value||null};
+    const id = $('#cid').value;
+    const {error} = id ? await sb.from('calendar_items').update(row).eq('id',id) : await sb.from('calendar_items').insert(row);
+    if(error) return msg($('#cm'), errText(error)); cReset(); msg($('#cm'),'Saved.',true); loadCals();
+  };
+  $('#ccancel').onclick = cReset;
+  if(prefill){ $('#et').value = prefill.title; $('#es').value = prefill.details + (prefill.author?`\n\nSuggested by ${prefill.author}.`:''); $('#ep').value = prefill.timing||''; prefill = null; msg($('#em2'),'Filled in from a suggestion. Add a deadline and post it.',true); }
+  loadEvents(); loadMembers(); loadCals();
+}
+async function loadCals(){
+  const {data, error} = await sb.from('calendar_items').select('*').order('starts_at',{ascending:false}); const box=$('#cals');
+  if(error) return msg(box, errText(error));
+  if(!data.length){ box.innerHTML='<p class="muted">Nothing on the calendar yet.</p>'; return; }
+  box.innerHTML = `<table class="stack"><thead><tr><th>Date</th><th>Title</th><th>Status</th><th></th></tr></thead><tbody>${data.map(c=>`<tr><td>${esc(fmt(c.starts_at))}</td><td>${esc(c.title)}</td><td>${esc(c.status)}</td>
+    <td><button class="btn ghost sm" data-ced="${esc(c.id)}">Edit</button> <button class="btn danger sm" data-cdel="${esc(c.id)}">Delete</button></td></tr>`).join('')}</tbody></table>`;
+  box.querySelectorAll('[data-ced]').forEach(b => b.onclick = () => { const c = data.find(x=>x.id===b.dataset.ced);
+    $('#cid').value=c.id; $('#ct').value=c.title; $('#cs').value=toLocalInput(c.starts_at); $('#ce').value=c.ends_at?toLocalInput(c.ends_at):''; $('#cl').value=c.location; $('#ck').value=c.kind; $('#cst').value=c.status; $('#cd').value=c.details; $('#cev').value=c.event_id||'';
+    $('#csave').textContent='Save changes'; $('#ccancel').hidden=false; $('#cf').scrollIntoView({behavior:'smooth'}); });
+  box.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => {
+    if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
+    const {error} = await sb.from('calendar_items').delete().eq('id',b.dataset.cdel); if(error) alertBox(errText(error)); loadCals(); });
+}
+
+// ---------- Calendar ----------
+async function calendarView(){
+  $('#main').innerHTML = `<h2>Calendar</h2><div class="tabs" style="max-width:360px"><button data-w="up" aria-pressed="true">Upcoming</button><button data-w="past" aria-pressed="false">Past</button></div><div id="cal"><p class="muted">Loading…</p></div>`;
+  const {data, error} = await sb.from('calendar_items').select('*').order('starts_at');
+  if(error) return msg($('#cal'), errText(error));
+  const draw = w => {
+    document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.w===w));
+    const now = Date.now();
+    let items = data.filter(c => w==='up' ? new Date(c.ends_at||c.starts_at) >= now - 864e5/2 : new Date(c.ends_at||c.starts_at) < now - 864e5/2);
+    if(w==='past') items.reverse();
+    if(!items.length){ $('#cal').innerHTML = `<div class="card empty">${w==='up'?'Nothing scheduled yet.':'No past items.'}</div>`; return; }
+    let month='', out='';
+    for(const c of items){
+      const d = new Date(c.starts_at), m = d.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+      if(m!==month){ month=m; out += `<h3 style="margin:22px 0 10px">${esc(m)}</h3>`; }
+      const tag = c.status==='confirmed' ? '' : `<span class="stamp ${c.status==='cancelled'?'':'grey'}">${c.status==='cancelled'?'Cancelled':'Tentative'}</span> `;
+      out += `<div class="card" style="display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;margin-bottom:10px${c.status==='cancelled'?';opacity:.6':''}">
+        <div style="text-align:center;border-right:2px solid var(--line);padding-right:10px"><div class="muted" style="font-size:13px">${esc(d.toLocaleDateString(undefined,{weekday:'short'}))}</div><div style="font:700 28px/1 Fraunces,Georgia,serif">${d.getDate()}</div></div>
+        <div>${tag}<b>${esc(c.title)}</b><div class="muted">${esc(d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}${c.ends_at?' – '+esc(new Date(c.ends_at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}${c.location?' · '+esc(c.location):''} · ${esc({event:'Event',meeting:'Meeting',deadline:'Deadline'}[c.kind])}</div>
+        ${c.details?`<p class="summary" style="margin:6px 0 0">${esc(c.details)}</p>`:''}</div></div>`;
+    }
+    $('#cal').innerHTML = out;
+  };
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>draw(b.dataset.w));
+  draw('up');
+}
+
+// ---------- Suggestions ----------
+const SUG = {new:'New',reviewing:'Under review',sent_to_vote:'Sent to a vote',declined:'Not moving forward',done:'Done'};
+let prefill = null;
+async function ideasView(){
+  $('#main').innerHTML = `<h2>Suggestions</h2>
+   <div class="card"><h3>Suggest an event or idea</h3><form id="sf">
+    <label for="st">Idea</label><input id="st" maxlength="200" required placeholder="e.g. Family movie night at the pool">
+    <label for="sd">Details</label><textarea id="sd" maxlength="4000" placeholder="What it is, who it’s for, rough cost, any help you can offer"></textarea>
+    <label for="stm">Suggested timing (optional)</label><input id="stm" maxlength="200" placeholder="e.g. Late June evening">
+    <div id="sm"></div><div class="actions"><button class="btn">Share suggestion</button></div></form></div>
+   <div id="sl"><p class="muted">Loading…</p></div>`;
+  $('#sf').onsubmit = async ev => { ev.preventDefault();
+    const {error} = await sb.from('suggestions').insert({title:$('#st').value.trim(), details:$('#sd').value.trim(), suggested_timing:$('#stm').value.trim()});
+    if(error) return msg($('#sm'), errText(error)); ev.target.reset(); msg($('#sm'),'Thanks! Your suggestion is posted.',true); loadIdeas();
+  };
+  loadIdeas();
+}
+async function loadIdeas(){
+  const {data, error} = await sb.rpc('suggestion_list'); const box = $('#sl');
+  if(error) return msg(box, errText(error));
+  if(!data.length){ box.innerHTML = '<div class="card empty">No suggestions yet. Be the first!</div>'; return; }
+  box.innerHTML = data.map(s=>`<article class="card">
+    <span class="stamp ${s.status==='sent_to_vote'||s.status==='done'?'ok':s.status==='new'?'':'grey'}">${SUG[s.status]}</span>
+    <h3 style="margin-top:10px">${esc(s.title)}</h3>
+    <div class="muted">From ${esc(s.author)} · ${esc(new Date(s.created_at).toLocaleDateString())}${s.suggested_timing?' · Timing: '+esc(s.suggested_timing):''}</div>
+    ${s.details?`<p class="summary" style="margin:10px 0 0">${esc(s.details)}</p>`:''}
+    ${s.admin_note?`<p style="margin:10px 0 0"><b>Admin note:</b> ${esc(s.admin_note)}</p>`:''}
+    <div class="actions"><button class="btn ${s.i_support?'':'ghost'} sm" data-sup="${esc(s.id)}" data-on="${s.i_support}" aria-pressed="${s.i_support}">${s.i_support?'✓ You support this':'I’d support this'}</button>
+    <span class="muted" style="align-self:center">${s.supporters} ${s.supporters===1?'supporter':'supporters'}</span>
+    ${s.mine && s.status==='new'?`<button class="btn danger sm" data-sdel="${esc(s.id)}">Delete</button>`:''}</div>
+    ${me.is_admin?`<div class="tear"></div><div class="row2"><div><label>Status</label><select data-sst="${esc(s.id)}">${Object.entries(SUG).map(([k,l])=>`<option value="${k}" ${k===s.status?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div><label>Note to members</label><input data-snote="${esc(s.id)}" value="${esc(s.admin_note)}"></div></div>
+      <div class="actions"><button class="btn sm" data-ssave="${esc(s.id)}">Save</button><button class="btn ghost sm" data-svote="${esc(s.id)}">Send to a vote</button>${s.mine&&s.status==='new'?'':`<button class="btn danger sm" data-sdel="${esc(s.id)}">Delete</button>`}</div>`:''}
+  </article>`).join('');
+  box.querySelectorAll('[data-sup]').forEach(b => b.onclick = async () => {
+    const id=b.dataset.sup; b.disabled=true;
+    const {error} = b.dataset.on==='true' ? await sb.from('suggestion_support').delete().eq('suggestion_id',id).eq('member_id',me.id) : await sb.from('suggestion_support').insert({suggestion_id:id});
+    if(error) alertBox(errText(error)); loadIdeas(); });
+  box.querySelectorAll('[data-sdel]').forEach(b => b.onclick = async () => {
+    if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
+    const {error} = await sb.from('suggestions').delete().eq('id',b.dataset.sdel); if(error) alertBox(errText(error)); loadIdeas(); });
+  box.querySelectorAll('[data-ssave]').forEach(b => b.onclick = async () => { const id=b.dataset.ssave;
+    const {error} = await sb.from('suggestions').update({status:box.querySelector(`[data-sst="${id}"]`).value, admin_note:box.querySelector(`[data-snote="${id}"]`).value.trim()}).eq('id',id);
+    if(error) alertBox(errText(error)); loadIdeas(); });
+  box.querySelectorAll('[data-svote]').forEach(b => b.onclick = async () => { const s = data.find(x=>x.id===b.dataset.svote);
+    await sb.from('suggestions').update({status:'sent_to_vote'}).eq('id',s.id);
+    prefill = {title:s.title, details:s.details, timing:s.suggested_timing, author:s.author}; location.hash='admin'; });
+}
+async function loadEvents(){
+  const {data, error} = await sb.rpc('event_summaries'); const box = $('#evs');
+  if(error) return msg(box, errText(error));
+  if(!data.length){ box.innerHTML = '<p class="muted">No events yet.</p>'; return; }
+  box.innerHTML = `<table class="stack"><thead><tr><th>Event</th><th>Deadline</th><th>Votes</th><th>Status</th><th></th></tr></thead><tbody>${data.map(e=>`<tr>
+    <td>${esc(e.title)}</td><td>${esc(fmt(e.vote_deadline))}</td><td>${e.votes_cast} (Y ${e.yes_count} · N ${e.no_count} · A ${e.abstain_count})</td>
+    <td>${{open:'Open',approved:'Approved',no_quorum:'No quorum',not_approved:'Not approved'}[e.outcome]}</td>
+    <td><button class="btn ghost sm" data-who="${esc(e.id)}">Who voted</button> ${e.outcome==='approved'?`<button class="btn ghost sm" data-tocal="${esc(e.id)}">Add to calendar</button> `:''}<button class="btn ghost sm" data-ed="${esc(e.id)}">Edit</button> <button class="btn danger sm" data-del="${esc(e.id)}">Delete</button></td></tr>
+    <tr hidden id="w-${esc(e.id)}"><td colspan="5"></td></tr>`).join('')}</tbody></table>`;
+  box.querySelectorAll('[data-who]').forEach(b => b.onclick = async () => {
+    const r = $('#w-'+b.dataset.who); if(!r.hidden){ r.hidden=true; return; }
+    const {data:d, error} = await sb.rpc('admin_vote_details',{p_event:b.dataset.who});
+    r.firstElementChild.innerHTML = error?esc(errText(error)):d.map(x=>`${esc(x.member_name)}: <b>${x.choice?LABEL[x.choice]:'no vote yet'}</b>`).join('<br>'); r.hidden=false;
+  });
+  box.querySelectorAll('[data-ed]').forEach(b => b.onclick = async () => {
+    const e = data.find(x=>x.id===b.dataset.ed);
+    $('#eid').value=e.id; $('#et').value=e.title; $('#es').value=e.summary; $('#ep').value=e.proposed_date; $('#ec').value=e.estimated_cost; $('#ed').value=toLocalInput(e.vote_deadline);
+    $('#esave').textContent='Save changes'; $('#ecancel').hidden=false; $('#ef').scrollIntoView({behavior:'smooth'});
+  });
+  box.querySelectorAll('[data-tocal]').forEach(b => b.onclick = () => { const e = data.find(x=>x.id===b.dataset.tocal);
+    $('#cf').reset(); $('#cid').value=''; $('#ct').value=e.title; $('#cd').value=e.summary; $('#cev').value=e.id; $('#ck').value='event';
+    msg($('#cm'), 'Pick the date and time'+(e.proposed_date?` (proposed: ${e.proposed_date})`:'')+', then save.', true); $('#cf').scrollIntoView({behavior:'smooth'}); $('#cs').focus(); });
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
+    const {error} = await sb.from('events').delete().eq('id',b.dataset.del); if(error) alertBox(errText(error)); loadEvents();
+  });
+}
+async function loadMembers(){
+  const {data, error} = await sb.from('members').select('id,full_name,email,address,is_admin,active,user_id').order('full_name'); const box=$('#mems');
+  if(error) return msg(box, errText(error));
+  box.innerHTML = `<table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Address</th><th>Status</th><th></th></tr></thead><tbody>${data.map(m=>`<tr>
+    <td>${esc(m.full_name)}${m.is_admin?' (admin)':''}</td><td>${esc(m.email)}</td><td>${esc(m.address)}</td>
+    <td>${!m.active?'Inactive':m.user_id?'Password set':'Not set up yet'}</td>
+    <td>${m.is_admin?'':`<button class="btn ghost sm" data-act="${esc(m.id)}" data-on="${m.active}">${m.active?'Deactivate':'Reactivate'}</button> ${m.user_id?`<button class="btn danger sm" data-reset="${esc(m.id)}">Reset password</button>`:''}`}</td></tr>`).join('')}</tbody></table>`;
+  box.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => { const {error} = await sb.from('members').update({active:b.dataset.on!=='true'}).eq('id',b.dataset.act); if(error) alertBox(errText(error)); loadMembers(); });
+  box.querySelectorAll('[data-reset]').forEach(b => b.onclick = async () => {
+    if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to reset'; return; }
+    const {error} = await sb.rpc('admin_reset_login',{p_member:b.dataset.reset}); if(error) alertBox(errText(error)); loadMembers();
+  });
+}
+
+boot().catch(e => { $('#main').innerHTML = `<div class="msg err">${esc(errText(e))}</div>`; });
+}
+</script>
+</body>
+</html>
