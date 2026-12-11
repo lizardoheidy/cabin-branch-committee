@@ -79,6 +79,15 @@ input[type=color]{height:44px;padding:4px}input[type=range]{padding:0}
 .gal .file{aspect-ratio:500/560;display:grid;place-items:center;background:var(--bg);border-radius:10px;color:var(--mute);text-align:center;padding:10px}
 .shirtpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,220px));gap:10px;margin:0 0 12px}.shirtpair figure{margin:0}.shirtpair img{width:100%;aspect-ratio:500/560;object-fit:contain;background:var(--bg);border-radius:10px}
 .like[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin:12px 0 14px;padding:14px;background:var(--bg);border-radius:10px}
+.facts div{min-width:0}.facts dt{font-size:13px;color:var(--mute);font-weight:600}.facts dd{margin:2px 0 0;overflow-wrap:anywhere}
+.purpose{font-size:17px;margin:4px 0 0}
+.plancard{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.psec h3 label{font:inherit;margin:0 0 8px;display:block}.actions .btn{align-self:flex-end;height:auto}
+.psec{margin-bottom:14px}.psec textarea{min-height:120px}.saved{font-size:13px;color:var(--mute);min-height:18px}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.task input[type=checkbox]{width:24px;height:24px}.task.done .t{text-decoration:line-through;color:var(--mute)}
+.cmts{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.cmt{font-size:15px;margin:6px 0}.cmt b{font-weight:600}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid var(--line);vertical-align:-2px}
 @media(max-width:820px){.tee{grid-template-columns:1fr}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -111,6 +120,9 @@ const msg = (el, text, ok) => { el.innerHTML = text ? `<div class="msg ${ok?'ok'
 const toLocalInput = d => { const x = new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,16); };
 const LABEL = {yes:'Yes',no:'No',abstain:'Abstain'};
 let me = null, view = 'vote', SHIRTS = {};
+async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
+const FIELDS = [['proposed_date','Date'],['event_time','Time'],['location','Location'],['expected_attendance','Expected attendance'],['estimated_cost','Planning budget'],['historical_expense','Historical expense'],['volunteers_needed','Volunteers needed'],['event_lead','Event lead']];
+const facts = e => `<dl class="facts">${FIELDS.filter(([k])=>e[k]).map(([k,l])=>`<div><dt>${l}</dt><dd>${esc(e[k])}</dd></div>`).join('')}</dl>`;
 
 // ---------- Auth screens ----------
 function authView(mode='signin'){
@@ -155,7 +167,7 @@ async function boot(){
   if(error || !data || !data.active){ await sb.auth.signOut(); return authView(); }
   me = data;
   $('#who').hidden = false; $('#whoName').textContent = 'Signed in as ' + me.full_name;
-  const tabs = [['vote','Proposals & votes'],['calendar','Calendar'],['ideas','Suggestions'],['tshirts','T-shirts'],['notes','Meeting notes'],['account','My account']];
+  const tabs = [['vote','Proposals & votes'],['planning','Event planning'],['calendar','Calendar'],['ideas','Suggestions'],['tshirts','T-shirts'],['notes','Meeting notes'],['account','My account']];
   if(me.is_admin) tabs.push(['admin','Admin']);
   const nav = $('#nav'); nav.hidden = false;
   nav.innerHTML = tabs.map(([k,l]) => `<button data-v="${k}">${l}</button>`).join('');
@@ -165,10 +177,11 @@ async function boot(){
 function route(){
   if(!me) return;
   view = (location.hash.slice(1) || 'vote');
+  if(view!=='planning'){ planOpen = null; if(planChan){ sb.removeChannel(planChan); planChan = null; } }
   if(view==='admin' && !me.is_admin) view = 'vote';
   document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.v===view));
   ({vote:voteView, notes:()=>soon('Meeting notes','Minutes and notes from each committee meeting will be posted here.'),
-    calendar:calendarView, ideas:ideasView, tshirts:teeView,
+    calendar:calendarView, ideas:ideasView, tshirts:teeView, planning:planView,
     account:accountView, admin:adminView}[view] || voteView)();
 }
 window.addEventListener('hashchange', route);
@@ -190,9 +203,10 @@ function ballot(e){
   return `<article class="card ballot">
     ${outcomeStamp(e)}
     <h3 style="margin-top:10px">${esc(e.title)}</h3>
-    <div class="meta">${e.proposed_date?`<span>Proposed date: ${esc(e.proposed_date)}</span>`:''}${e.estimated_cost?`<span>Estimated cost: ${esc(e.estimated_cost)}</span>`:''}<span>Deadline: ${esc(fmt(e.vote_deadline))}</span></div>
+    ${e.purpose?`<p class="purpose">${esc(e.purpose)}</p>`:''}
+    ${facts(e)}
     ${SHIRTS[e.id]?`<div class="shirtpair">${SHIRTS[e.id].map(([u,l])=>`<figure><img src="${esc(u)}" alt="${l} of the shirt"><figcaption class="muted">${l}</figcaption></figure>`).join('')}</div>`:''}
-    <p class="summary">${esc(e.summary)}</p>
+    ${e.summary?`<p class="summary">${esc(e.summary)}</p>`:''}
     <div class="tear"></div>
     ${e.is_closed ? `<p class="muted">Voting closed. Your vote: <b>${e.my_vote?LABEL[e.my_vote]:'none (counted as abstain)'}</b></p>` :
       `<div class="choices" role="group" aria-label="Your vote">${['yes','no','abstain'].map(c=>`<button data-e="${esc(e.id)}" data-c="${c}" aria-pressed="${e.my_vote===c}">${LABEL[c]}</button>`).join('')}</div>
@@ -204,8 +218,9 @@ function ballot(e){
 }
 async function voteView(){
   const main = $('#main'); main.innerHTML = '<h2>Event proposals and votes</h2><div id="list"><p class="muted">Loading…</p></div>';
-  const {data, error} = await sb.rpc('event_summaries');
+  const {data:d0, error} = await sb.rpc('event_summaries');
   if(error) return msg($('#list'), errText(error));
+  const data = (await withDetails(d0)).sort((a,b)=>a.sort_order-b.sort_order);
   SHIRTS = {};
   const {data:links} = await sb.from('events').select('id,tshirt_design_id').not('tshirt_design_id','is',null);
   if(links && links.length){
@@ -214,7 +229,7 @@ async function voteView(){
     for(const l of links){ const d = (ds||[]).find(x=>x.id===l.tshirt_design_id); if(!d) continue;
       const pics = [[urls[d.preview_path],'Front'],[urls[d.back_preview_path],'Back']].filter(x=>x[0]); if(pics.length) SHIRTS[l.id] = pics; }
   }
-  const open = data.filter(e=>!e.is_closed).sort((a,b)=>new Date(a.vote_deadline)-new Date(b.vote_deadline)), closed = data.filter(e=>e.is_closed);
+  const open = data.filter(e=>!e.is_closed), closed = data.filter(e=>e.is_closed);
   $('#list').innerHTML = (open.length?open.map(ballot).join(''):'<div class="card empty">No events are open for voting right now.</div>')
     + (closed.length?'<h2 style="margin-top:28px">Past votes</h2>'+closed.map(ballot).join(''):'');
   $('#list').querySelectorAll('.choices button').forEach(b => b.onclick = async () => {
@@ -241,9 +256,13 @@ async function adminView(){
   main.innerHTML = `<h2>Admin</h2>
    <div class="card"><h3>Add an event for a vote</h3><form id="ef">
     <input type="hidden" id="eid"><label for="et">Event name</label><input id="et" required>
-    <label for="es">Summary</label><textarea id="es" required></textarea>
-    <div class="row2"><div><label for="ep">Proposed event date</label><input id="ep" placeholder="e.g. Sat, March 13, 2027, 10 AM"></div>
-    <div><label for="ec">Estimated cost</label><input id="ec" placeholder="e.g. $450"></div></div>
+    <label for="epu">Purpose (one or two sentences)</label><input id="epu">
+    <div class="row2"><div><label for="ep">Date or frequency</label><input id="ep" placeholder="e.g. Sat, March 13, 2027"></div>
+    <div><label for="eti">Time</label><input id="eti" placeholder="e.g. 2:00–4:00 PM"></div>
+    <div><label for="elo">Location</label><input id="elo"></div><div><label for="eat">Expected attendance</label><input id="eat"></div>
+    <div><label for="ec">Planning budget</label><input id="ec" placeholder="e.g. $450"></div><div><label for="ehi">Historical expense</label><input id="ehi"></div>
+    <div><label for="evo">Volunteers needed</label><input id="evo"></div><div><label for="ele">Event lead</label><input id="ele"></div></div>
+    <label for="es">Other details (optional)</label><textarea id="es" style="min-height:80px"></textarea>
     <label for="ed">Vote by (deadline)</label><input id="ed" type="datetime-local" required>
     <div id="em2"></div><div class="actions"><button class="btn" id="esave">Post event</button><button type="button" class="btn ghost" id="ecancel" hidden>Cancel edit</button></div></form></div>
    <div class="card"><h3>Events</h3><div id="evs"></div></div>
@@ -268,7 +287,8 @@ async function adminView(){
     <div class="actions" style="align-self:end"><button class="btn">Save</button></div></form><div id="qm"></div></div>`;
   const ef = $('#ef');
   ef.onsubmit = async ev => { ev.preventDefault();
-    const row = {title:$('#et').value.trim(), summary:$('#es').value.trim(), proposed_date:$('#ep').value.trim(), estimated_cost:$('#ec').value.trim(), vote_deadline:new Date($('#ed').value).toISOString()};
+    const row = {title:$('#et').value.trim(), summary:$('#es').value.trim(), proposed_date:$('#ep').value.trim(), estimated_cost:$('#ec').value.trim(), vote_deadline:new Date($('#ed').value).toISOString(),
+      purpose:$('#epu').value.trim(), event_time:$('#eti').value.trim(), location:$('#elo').value.trim(), expected_attendance:$('#eat').value.trim(), historical_expense:$('#ehi').value.trim(), volunteers_needed:$('#evo').value.trim(), event_lead:$('#ele').value.trim()};
     const id = $('#eid').value;
     const {error} = id ? await sb.from('events').update(row).eq('id',id) : await sb.from('events').insert(row);
     if(error) return msg($('#em2'), errText(error));
@@ -408,8 +428,8 @@ async function loadIdeas(){
     prefill = {title:s.title, details:s.details, timing:s.suggested_timing, author:s.author}; location.hash='admin'; });
 }
 async function loadEvents(){
-  const {data, error} = await sb.rpc('event_summaries'); const box = $('#evs');
-  if(error) return msg(box, errText(error));
+  const {data:d0, error} = await sb.rpc('event_summaries'); const box = $('#evs');
+  if(error) return msg(box, errText(error)); const data = await withDetails(d0);
   if(!data.length){ box.innerHTML = '<p class="muted">No events yet.</p>'; return; }
   box.innerHTML = `<table class="stack"><thead><tr><th>Event</th><th>Deadline</th><th>Votes</th><th>Status</th><th></th></tr></thead><tbody>${data.map(e=>`<tr>
     <td>${esc(e.title)}</td><td>${esc(fmt(e.vote_deadline))}</td><td>${e.votes_cast} (Y ${e.yes_count} · N ${e.no_count} · A ${e.abstain_count})</td>
@@ -424,6 +444,7 @@ async function loadEvents(){
   box.querySelectorAll('[data-ed]').forEach(b => b.onclick = async () => {
     const e = data.find(x=>x.id===b.dataset.ed);
     $('#eid').value=e.id; $('#et').value=e.title; $('#es').value=e.summary; $('#ep').value=e.proposed_date; $('#ec').value=e.estimated_cost; $('#ed').value=toLocalInput(e.vote_deadline);
+    $('#epu').value=e.purpose||''; $('#eti').value=e.event_time||''; $('#elo').value=e.location||''; $('#eat').value=e.expected_attendance||''; $('#ehi').value=e.historical_expense||''; $('#evo').value=e.volunteers_needed||''; $('#ele').value=e.event_lead||'';
     $('#esave').textContent='Save changes'; $('#ecancel').hidden=false; $('#ef').scrollIntoView({behavior:'smooth'});
   });
   box.querySelectorAll('[data-tocal]').forEach(b => b.onclick = () => { const e = data.find(x=>x.id===b.dataset.tocal);
@@ -455,7 +476,7 @@ const FONTS = ['Anton','Bebas Neue','Montserrat','Oswald','Playfair Display','Ro
 const SHIRT = n => 'M150,40 L200,24 Q250,'+n+' 300,24 L350,40 L470,112 L432,202 L382,176 L382,532 Q250,544 118,532 L118,176 L68,202 L30,112 Z';
 const NECK = {front:62, back:36};
 const PRINT = {left:165,top:110,width:170,height:300};
-let fab = null, teeTab = 'gallery', editing = null, teeSort = 'new';
+let fab = null, teeTab = 'gallery', editing = null, teeSort = 'new'; const openCm = new Set();
 const loadScript = src => new Promise((ok,no)=>{ const t=document.createElement('script'); t.src=src; t.onload=ok; t.onerror=()=>no(new Error('The designer could not load. Check your connection and try again.')); document.head.appendChild(t); });
 async function needFabric(){ if(!window.fabric) await loadScript('https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js'); }
 const signed = async paths => { const p = paths.filter(Boolean); if(!p.length) return {}; const {data} = await sb.storage.from('tshirts').createSignedUrls(p, 3600); return Object.fromEntries((data||[]).filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl])); };
@@ -474,7 +495,8 @@ function teeDraw(){
 }
 async function teeGallery(){
   const box = $('#tee'); box.innerHTML = '<p class="muted">Loading…</p>';
-  const {data:raw, error} = await sb.rpc('tshirt_designs_list'); if(error) return msg(box, errText(error));
+  const [{data:raw, error}, {data:cm}] = await Promise.all([sb.rpc('tshirt_designs_list'), sb.rpc('tshirt_comment_list')]); if(error) return msg(box, errText(error));
+  const CM = {}; for(const c of (cm||[])) (CM[c.design_id] ||= []).push(c);
   const data = teeSort==='liked' ? [...raw].sort((a,b)=>b.likes-a.likes) : raw;
   if(!data.length){ box.innerHTML = '<div class="card empty">No designs yet. Use “Design a shirt” or “Upload a design” to add the first one.</div>'; return; }
   const urls = await signed(data.flatMap(d=>[d.preview_path, d.back_preview_path, d.file_path, d.back_file_path]));
@@ -494,7 +516,16 @@ async function teeGallery(){
       ${d.file_path&&urls[d.file_path]?`<a class="btn ghost sm" href="${esc(urls[d.file_path])}" target="_blank" rel="noopener">Open ${d.back_file_path?'front ':''}file</a>`:''}
       ${d.back_file_path&&urls[d.back_file_path]?`<a class="btn ghost sm" href="${esc(urls[d.back_file_path])}" target="_blank" rel="noopener">Open back file</a>`:''}
       ${d.mine&&d.kind==='editor'?`<button class="btn ghost sm" data-tedit="${esc(d.id)}">Edit</button>`:''}
-      ${d.mine||me.is_admin?`<button class="btn danger sm" data-tdel="${esc(d.id)}">Delete</button>`:''}</div></article>`; }).join('')}</div>`;
+      ${d.mine||me.is_admin?`<button class="btn danger sm" data-tdel="${esc(d.id)}">Delete</button>`:''}</div>
+     <div class="cmts"><button class="btn ghost sm" data-cshow="${esc(d.id)}" aria-expanded="${openCm.has(d.id)}">💬 Comments · ${(CM[d.id]||[]).length}</button>
+      <div data-cbox="${esc(d.id)}" ${openCm.has(d.id)?'':'hidden'}>${(CM[d.id]||[]).map(c=>`<p class="cmt"><b>${esc(c.author)}</b> <span class="muted">${esc(new Date(c.created_at).toLocaleDateString())}</span><br>${esc(c.body)}
+        ${c.mine||me.is_admin?` <button class="btn danger sm" style="min-height:28px;padding:2px 8px" data-cdelc="${esc(c.id)}">Delete</button>`:''}</p>`).join('')||'<p class="muted">No comments yet.</p>'}
+       <form data-cform="${esc(d.id)}" class="actions" style="margin-top:6px"><input maxlength="1000" placeholder="Add a comment" aria-label="Add a comment" required style="flex:1 1 160px"><button class="btn sm">Post</button></form></div></div></article>`; }).join('')}</div>`;
+  box.querySelectorAll('[data-cshow]').forEach(b => b.onclick = () => { const id=b.dataset.cshow, x = box.querySelector(`[data-cbox="${id}"]`); x.hidden = !x.hidden; x.hidden ? openCm.delete(id) : openCm.add(id); b.setAttribute('aria-expanded', !x.hidden); });
+  box.querySelectorAll('[data-cform]').forEach(f => f.onsubmit = async ev => { ev.preventDefault(); const inp = f.querySelector('input'); const body = inp.value.trim(); if(!body) return;
+    f.querySelector('button').disabled = true; const {error} = await sb.from('tshirt_comments').insert({design_id:f.dataset.cform, body}); if(error) alertBox(errText(error)); openCm.add(f.dataset.cform); teeGallery(); });
+  box.querySelectorAll('[data-cdelc]').forEach(b => b.onclick = async () => { if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again'; return; }
+    const {error} = await sb.from('tshirt_comments').delete().eq('id', b.dataset.cdelc); if(error) alertBox(errText(error)); teeGallery(); });
   $('#tsort').onchange = e => { teeSort = e.target.value; teeGallery(); };
   box.querySelectorAll('[data-like]').forEach(b => b.onclick = async () => { b.disabled = true; const d = data.find(x=>x.id===b.dataset.like);
     const {error} = d.i_like ? await sb.from('tshirt_likes').delete().eq('design_id', d.id).eq('member_id', me.id) : await sb.from('tshirt_likes').insert({design_id:d.id});
@@ -642,6 +673,93 @@ function teeUpload(){
       if(error) throw error;
       teeTab = 'gallery'; teeDraw();
     }catch(e){ msg($('#um'), errText(e)); btn.disabled = false; } };
+}
+
+// ---------- Event planning ----------
+const SECTIONS = [['plan','Event plan'],['supplies','Supplies, food and vendors'],['volunteers','Volunteer roles and safety'],['flow','Event flow'],['deliverables','Deliverables and deadlines'],['success','Success measures'],['constraints','Constraints and open decisions']];
+const PSTAT = {planning:'Planning',ready:'Ready',done:'Done',on_hold:'On hold'};
+let planOpen = null, planChan = null;
+const money = n => n==null||n==='' ? '' : '$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+async function planView(){
+  if(planChan){ sb.removeChannel(planChan); planChan = null; }
+  if(planOpen) return planDetail(planOpen);
+  $('#main').innerHTML = '<h2>Event planning</h2><p class="muted">Events appear here once the committee approves them. Open one to plan it together. Changes show up for everyone right away.</p><div id="pl"><p class="muted">Loading…</p></div>';
+  const {data:d0, error} = await sb.rpc('event_summaries'); if(error) return msg($('#pl'), errText(error));
+  const evs = (await withDetails(d0)).filter(e=>e.outcome==='approved' && !e.tshirt_design_id).sort((a,b)=>a.sort_order-b.sort_order);
+  if(!evs.length){ $('#pl').innerHTML = '<div class="card empty">No approved events yet. When a proposal passes its vote, it moves here.</div>'; return; }
+  const ids = evs.map(e=>e.id);
+  const [{data:plans},{data:tasks}] = await Promise.all([sb.from('event_plans').select('event_id,lead,status,updated_at,updated_by').in('event_id',ids), sb.from('plan_tasks').select('event_id,done').in('event_id',ids)]);
+  $('#pl').innerHTML = evs.map(e=>{ const p = (plans||[]).find(x=>x.event_id===e.id) || {}; const t = (tasks||[]).filter(x=>x.event_id===e.id), dn = t.filter(x=>x.done).length;
+    return `<button class="card plancard" data-open="${esc(e.id)}"><span class="stamp ${p.status==='done'||p.status==='ready'?'ok':p.status==='on_hold'?'grey':''}">${PSTAT[p.status||'planning']}</span>
+      <h3 style="margin-top:10px">${esc(e.title)}</h3><div class="muted">${esc([e.proposed_date, e.location].filter(Boolean).join(' · '))}</div>
+      <div class="muted">Lead: ${esc(p.lead || e.event_lead || 'To be assigned')} · Tasks: ${dn} of ${t.length} done${p.updated_by?` · Last edit by ${esc(p.updated_by)}`:''}</div>
+      ${t.length?`<div class="meter" aria-hidden="true"><i style="width:${Math.round(100*dn/t.length)}%"></i></div>`:''}</button>`; }).join('');
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { planOpen = b.dataset.open; planView(); });
+}
+async function planDetail(id){
+  const main = $('#main'); main.innerHTML = '<p class="muted">Loading…</p>';
+  const {data:ev} = await sb.from('events').select('*').eq('id', id).maybeSingle();
+  if(!ev){ planOpen = null; return planView(); }
+  let {data:plan} = await sb.from('event_plans').select('*').eq('event_id', id).maybeSingle();
+  if(!plan){ const r = await sb.from('event_plans').insert({event_id:id, lead:ev.event_lead==='To be assigned'?'':ev.event_lead}).select().maybeSingle(); plan = r.data || {event_id:id, sections:{}, lead:'', status:'planning'}; }
+  main.innerHTML = `<button class="btn ghost sm" id="back">← All events</button>
+   <h2 style="margin-top:14px">${esc(ev.title)}</h2>${ev.purpose?`<p class="purpose">${esc(ev.purpose)}</p>`:''}${facts(ev)}
+   <div class="card"><div class="row2"><div><label for="plead">Event lead</label><input id="plead" value="${esc(plan.lead)}" placeholder="Who is leading this event?"></div>
+    <div><label for="pstat">Status</label><select id="pstat">${Object.entries(PSTAT).map(([k,l])=>`<option value="${k}" ${k===plan.status?'selected':''}>${l}</option>`).join('')}</select></div></div>
+    <div class="saved" id="pmeta"></div></div>
+   <div class="card"><h3>Tasks</h3><div id="ptasks"></div>
+    <form id="ptf" class="row2" style="margin-top:10px"><div><label for="ptt">New task</label><input id="ptt" required maxlength="300"></div><div class="row2" style="gap:0 10px"><div><label for="pto">Owner</label><input id="pto"></div><div><label for="ptd">Due</label><input id="ptd" type="date"></div></div>
+    <div class="actions" style="margin-top:0"><button class="btn sm">Add task</button></div></form></div>
+   <div class="card"><h3>Budget</h3><div id="pbud"></div>
+    <form id="pbf" class="row2" style="margin-top:10px"><div><label for="pbi">Item</label><input id="pbi" required maxlength="200"></div><div class="row2" style="gap:0 10px"><div><label for="pbe">Estimated $</label><input id="pbe" type="number" step="0.01" min="0"></div><div><label for="pba">Actual $</label><input id="pba" type="number" step="0.01" min="0"></div></div>
+    <div><label for="pbs">Status</label><select id="pbs"><option value="estimate">Estimate</option><option value="committed">Committed</option><option value="paid">Paid</option></select></div><div class="actions" style="align-self:end"><button class="btn sm">Add line</button></div></form></div>
+   <div class="card"><h3>Volunteers</h3><div id="pvol"></div>
+    <form id="pvf" class="actions"><input id="pvr" maxlength="200" placeholder="Role, e.g. check-in, setup" aria-label="Volunteer role" style="flex:1 1 200px"><button class="btn sm">Sign me up</button></form></div>
+   ${SECTIONS.map(([k,l])=>`<div class="card psec"><h3><label for="sec-${k}">${l}</label></h3><textarea id="sec-${k}" data-sec="${k}">${esc((plan.sections||{})[k]||'')}</textarea><div class="saved" data-saved="${k}"></div></div>`).join('')}`;
+  $('#back').onclick = () => { planOpen = null; planView(); };
+  const meta = p => $('#pmeta').textContent = p.updated_by ? `Last edited by ${p.updated_by}, ${new Date(p.updated_at).toLocaleString()}` : '';
+  meta(plan);
+  const savePlan = async (patch, el) => { const {data, error} = await sb.from('event_plans').update(patch).eq('event_id', id).select().maybeSingle();
+    if(error){ if(el) el.textContent = 'Could not save: '+errText(error); return; } plan = data; meta(plan); if(el) el.textContent = 'Saved'; };
+  $('#plead').onchange = e => savePlan({lead:e.target.value.trim()});
+  $('#pstat').onchange = e => savePlan({status:e.target.value});
+  document.querySelectorAll('[data-sec]').forEach(t => { let timer;
+    const go = async () => { const fresh = (await sb.from('event_plans').select('sections').eq('event_id', id).maybeSingle()).data?.sections || {};
+      await savePlan({sections:{...fresh, [t.dataset.sec]:t.value}}, document.querySelector(`[data-saved="${t.dataset.sec}"]`)); };
+    t.oninput = () => { document.querySelector(`[data-saved="${t.dataset.sec}"]`).textContent = 'Editing…'; clearTimeout(timer); timer = setTimeout(go, 1200); };
+    t.onblur = () => { clearTimeout(timer); if((plan.sections||{})[t.dataset.sec] !== t.value) go(); }; });
+  const loadTasks = async () => { const {data} = await sb.from('plan_tasks').select('*').eq('event_id', id).order('done').order('due_date',{nullsFirst:false}).order('created_at');
+    $('#ptasks').innerHTML = (data||[]).length ? data.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-tdone="${esc(t.id)}" ${t.done?'checked':''} aria-label="Done">
+      <div><div class="t">${esc(t.title)}</div><div class="muted">${esc([t.owner, t.due_date?'Due '+new Date(t.due_date+'T12:00').toLocaleDateString():''].filter(Boolean).join(' · '))}</div></div>
+      <button class="btn danger sm" data-tx="${esc(t.id)}" aria-label="Remove task">✕</button></div>`).join('') : '<p class="muted">No tasks yet.</p>';
+    document.querySelectorAll('[data-tdone]').forEach(c => c.onchange = async () => { await sb.from('plan_tasks').update({done:c.checked}).eq('id', c.dataset.tdone); loadTasks(); });
+    document.querySelectorAll('[data-tx]').forEach(b => b.onclick = async () => { if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Sure?'; return; } await sb.from('plan_tasks').delete().eq('id', b.dataset.tx); loadTasks(); }); };
+  const loadBud = async () => { const {data} = await sb.from('plan_budget').select('*').eq('event_id', id).order('created_at');
+    const sum = k => (data||[]).reduce((a,x)=>a+(+x[k]||0),0), byS = st => (data||[]).filter(x=>x.status===st).reduce((a,x)=>a+(+(x.actual??x.estimated)||0),0);
+    $('#pbud').innerHTML = (data||[]).length ? `<table class="stack"><thead><tr><th>Item</th><th style="text-align:right">Estimated</th><th style="text-align:right">Actual</th><th>Status</th><th></th></tr></thead><tbody>${data.map(x=>`<tr><td>${esc(x.item)}</td><td style="text-align:right">${money(x.estimated)}</td><td style="text-align:right">${money(x.actual)}</td>
+      <td><select data-bs="${esc(x.id)}" aria-label="Status">${['estimate','committed','paid'].map(v=>`<option value="${v}" ${v===x.status?'selected':''}>${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></td><td><button class="btn danger sm" data-bx="${esc(x.id)}" aria-label="Remove line">✕</button></td></tr>`).join('')}</tbody></table>
+      <div class="tally"><div><b>${money(sum('estimated'))}</b><span>Estimated total</span></div><div><b>${money(byS('committed'))}</b><span>Committed</span></div><div><b>${money(byS('paid'))}</b><span>Paid</span></div></div>
+      ${ev.estimated_cost?`<p class="muted">Planning budget from the proposal: ${esc(ev.estimated_cost)}</p>`:''}` : `<p class="muted">No budget lines yet.${ev.estimated_cost?' Planning budget from the proposal: '+esc(ev.estimated_cost):''}</p>`;
+    document.querySelectorAll('[data-bs]').forEach(sl => sl.onchange = async () => { await sb.from('plan_budget').update({status:sl.value}).eq('id', sl.dataset.bs); loadBud(); });
+    document.querySelectorAll('[data-bx]').forEach(b => b.onclick = async () => { if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Sure?'; return; } await sb.from('plan_budget').delete().eq('id', b.dataset.bx); loadBud(); }); };
+  const loadVol = async () => { const {data} = await sb.from('plan_volunteers').select('*').eq('event_id', id).order('created_at');
+    $('#pvol').innerHTML = (data||[]).length ? data.map(v=>`<div class="task" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(v.name)}</b>${v.role?` · ${esc(v.role)}`:''}</div>
+      ${v.member_id===me.id||me.is_admin?`<button class="btn danger sm" data-vx="${esc(v.id)}">Remove</button>`:'<span></span>'}</div>`).join('') : '<p class="muted">No one has signed up yet.</p>';
+    document.querySelectorAll('[data-vx]').forEach(b => b.onclick = async () => { await sb.from('plan_volunteers').delete().eq('id', b.dataset.vx); loadVol(); }); };
+  $('#ptf').onsubmit = async ev2 => { ev2.preventDefault(); const {error} = await sb.from('plan_tasks').insert({event_id:id, title:$('#ptt').value.trim(), owner:$('#pto').value.trim(), due_date:$('#ptd').value||null}); if(error) return alertBox(errText(error)); ev2.target.reset(); loadTasks(); };
+  $('#pbf').onsubmit = async ev2 => { ev2.preventDefault(); const n = v => v==='' ? null : +v;
+    const {error} = await sb.from('plan_budget').insert({event_id:id, item:$('#pbi').value.trim(), estimated:n($('#pbe').value), actual:n($('#pba').value), status:$('#pbs').value}); if(error) return alertBox(errText(error)); ev2.target.reset(); loadBud(); };
+  $('#pvf').onsubmit = async ev2 => { ev2.preventDefault(); const {error} = await sb.from('plan_volunteers').insert({event_id:id, name:me.full_name, role:$('#pvr').value.trim()}); if(error) return alertBox(errText(error)); ev2.target.reset(); loadVol(); };
+  loadTasks(); loadBud(); loadVol();
+  // live updates from other members
+  planChan = sb.channel('plan-'+id)
+    .on('postgres_changes', {event:'*', schema:'public', table:'plan_tasks', filter:`event_id=eq.${id}`}, loadTasks)
+    .on('postgres_changes', {event:'*', schema:'public', table:'plan_budget', filter:`event_id=eq.${id}`}, loadBud)
+    .on('postgres_changes', {event:'*', schema:'public', table:'plan_volunteers', filter:`event_id=eq.${id}`}, loadVol)
+    .on('postgres_changes', {event:'UPDATE', schema:'public', table:'event_plans', filter:`event_id=eq.${id}`}, p => { const n = p.new; if(!n) return; plan = {...plan, ...n}; meta(plan);
+      if(document.activeElement !== $('#plead')) $('#plead').value = n.lead||''; $('#pstat').value = n.status;
+      document.querySelectorAll('[data-sec]').forEach(t => { const v = (n.sections||{})[t.dataset.sec]||''; if(document.activeElement !== t && t.value !== v){ t.value = v; document.querySelector(`[data-saved="${t.dataset.sec}"]`).textContent = `Updated by ${n.updated_by}`; } }); })
+    .subscribe();
 }
 
 boot().catch(e => { $('#main').innerHTML = `<div class="msg err">${esc(errText(e))}</div>`; });
