@@ -119,6 +119,7 @@ const errText = e => (e && (e.message || e.error_description)) || 'Something wen
 const msg = (el, text, ok) => { el.innerHTML = text ? `<div class="msg ${ok?'ok':'err'}">${esc(text)}</div>` : ''; };
 const toLocalInput = d => { const x = new Date(d); x.setMinutes(x.getMinutes()-x.getTimezoneOffset()); return x.toISOString().slice(0,16); };
 const LABEL = {yes:'Yes',no:'No',abstain:'Abstain'};
+const FORM_URL = 'https://docs.google.com/forms/d/1Zz996FDZxugc1EKmg75MDObsPOnMFLGUyjxbjP5QiLY/viewform';
 let me = null, view = 'vote', SHIRTS = {};
 async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id,status_override'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
 const FIELDS = [['proposed_date','Date'],['event_time','Time'],['location','Location'],['expected_attendance','Expected attendance'],['estimated_cost','Planning budget (proposed)'],['historical_expense','Historical expense'],['volunteers_needed','Volunteers needed'],['event_lead','Event lead']];
@@ -134,7 +135,13 @@ function authView(mode='signin'){
    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
    <div id="m"></div><div class="actions"><button class="btn">Sign in</button></div>
    <p class="muted">Forgot your password? Ask the committee admin to reset it, then use “First time here” again.</p></form>` : `
-   <p class="muted">Enter your details exactly as the committee has them on file, then choose a password. <a href="guide/">See how the site works</a>.</p>
+   <div class="card" style="background:var(--bg);margin:0 0 14px;padding:14px">
+     <b>Step 1: Fill out the Member Profile form</b>
+     <p class="muted" style="margin:4px 0 10px">Everyone needs to complete it first. It puts you on the committee list and on Heidy's email list. If you've already filled it out, skip to step 2.</p>
+     <a class="btn ghost sm" href="${FORM_URL}" target="_blank" rel="noopener">Open the Member Profile form</a>
+     <p class="muted" style="margin:10px 0 0">After you submit it, you'll be added to the list within a day. Then come back here.</p></div>
+   <b>Step 2: Create your password</b>
+   <p class="muted" style="margin-top:4px">Enter your email, full name and street address the same way you entered them on the form. <a href="guide/">See how the site works</a>.</p>
    <form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
    <label for="nm">Full name</label><input id="nm" autocomplete="name" required>
    <label for="ad">Street address</label><input id="ad" autocomplete="street-address" placeholder="e.g. 123 Oak Street" required>
@@ -155,7 +162,8 @@ function authView(mode='signin'){
       const {error} = await sb.auth.signInWithPassword({email,password:pw});
       if(error) throw new Error(error.message==='Invalid login credentials' ? 'Email or password is incorrect.' : error.message);
       await boot();
-    }catch(e){ msg(m, errText(e)); btn.disabled = false; }
+    }catch(e){ msg(m, errText(e)); btn.disabled = false;
+      if(mode==='setup' && /do not match/.test(errText(e))) m.insertAdjacentHTML('beforeend', `<p class="muted">Haven't filled out the Member Profile form yet? <a href="${FORM_URL}" target="_blank" rel="noopener">Fill it out first</a>. You'll be added within a day.</p>`); }
   };
 }
 
