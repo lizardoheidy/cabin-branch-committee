@@ -136,11 +136,10 @@ function authView(mode='signin'){
    <div id="m"></div><div class="actions"><button class="btn">Sign in</button></div>
    <p class="muted">Forgot your password? Ask the committee admin to reset it, then use “First time here” again.</p></form>` : `
    <div class="card" style="background:var(--bg);margin:0 0 14px;padding:14px">
-     <b>Step 1: Fill out the Member Profile form</b>
-     <p class="muted" style="margin:4px 0 10px">Everyone needs to complete it first. It puts you on the committee list and on Heidy's email list. If you've already filled it out, skip to step 2.</p>
-     <a class="btn ghost sm" href="${FORM_URL}" target="_blank" rel="noopener">Open the Member Profile form</a>
-     <p class="muted" style="margin:10px 0 0">After you submit it, you'll be added to the list within a day. Then come back here.</p></div>
-   <b>Step 2: Create your password</b>
+     <b>Already filled out the Member Profile form?</b>
+     <p class="muted" style="margin:4px 0 0">You're all set. Just create your password below. No need to fill out the form again.</p>
+     <p class="muted" style="margin:10px 0 0"><b>Haven't filled it out yet?</b> <a href="${FORM_URL}" target="_blank" rel="noopener">Fill out the Member Profile form</a> first. It puts you on the committee list and Heidy's email list. You'll be added within a day, then come back here.</p></div>
+   <b>Create your password</b>
    <p class="muted" style="margin-top:4px">Enter your email, full name and street address the same way you entered them on the form. <a href="guide/">See how the site works</a>.</p>
    <form id="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
    <label for="nm">Full name</label><input id="nm" autocomplete="name" required>
