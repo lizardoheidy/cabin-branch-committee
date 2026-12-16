@@ -121,7 +121,7 @@ const toLocalInput = d => { const x = new Date(d); x.setMinutes(x.getMinutes()-x
 const LABEL = {yes:'Yes',no:'No',abstain:'Abstain'};
 const FORM_URL = 'https://docs.google.com/forms/d/1Zz996FDZxugc1EKmg75MDObsPOnMFLGUyjxbjP5QiLY/viewform';
 let me = null, view = 'vote', SHIRTS = {};
-async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id,status_override'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
+async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id,status_override,admin_approved'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
 const FIELDS = [['proposed_date','Date'],['event_time','Time'],['location','Location'],['expected_attendance','Expected attendance'],['estimated_cost','Planning budget (proposed)'],['historical_expense','Historical expense'],['volunteers_needed','Volunteers needed'],['event_lead','Event lead']];
 const facts = e => `<dl class="facts">${FIELDS.filter(([k])=>e[k]).map(([k,l])=>`<div><dt>${l}</dt><dd>${esc(e[k])}</dd></div>`).join('')}</dl>`;
 
@@ -215,12 +215,12 @@ function ballot(e){
     ${SHIRTS[e.id]?`<div class="shirtpair">${SHIRTS[e.id].map(([u,l])=>`<figure><img src="${esc(u)}" alt="${l} of the shirt"><figcaption class="muted">${l}</figcaption></figure>`).join('')}</div>`:''}
     ${e.summary?`<p class="summary">${esc(e.summary)}</p>`:''}
     <div class="tear"></div>
-    ${e.is_closed ? `<p class="muted">Voting closed. Your vote: <b>${e.my_vote?LABEL[e.my_vote]:'none (counted as abstain)'}</b></p>` :
+    ${e.admin_approved ? `<p><b>This event has been approved.</b> Voting is closed for it. See dates on the Calendar and planning in Event planning.</p>` : e.is_closed ? `<p class="muted">Voting closed. Your vote: <b>${e.my_vote?LABEL[e.my_vote]:'none (counted as abstain)'}</b></p>` :
       `<div class="choices" role="group" aria-label="Your vote">${['yes','no','abstain'].map(c=>`<button data-e="${esc(e.id)}" data-c="${c}" aria-pressed="${e.my_vote===c}">${LABEL[c]}</button>`).join('')}</div>
        <p class="muted">${e.my_vote?`You voted ${LABEL[e.my_vote]}. You can change it until the deadline.`:'You have not voted yet. If you don’t vote by the deadline, you are counted as abstaining.'}</p>`}
-    <div class="muted">${e.votes_cast} of ${e.roster_size} members have voted · quorum is ${e.quorum}</div>
+    ${e.admin_approved ? '' : `<div class="muted">${e.votes_cast} of ${e.roster_size} members have voted · quorum is ${e.quorum}</div>
     <div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div>
-    ${tallies}${!e.is_closed && !me.is_admin ? '<p class="muted">Yes / No totals are shown when voting closes.</p>':''}
+    ${tallies}`}${!e.is_closed && !me.is_admin ? '<p class="muted">Yes / No totals are shown when voting closes.</p>':''}
   </article>`;
 }
 async function voteView(){
@@ -382,7 +382,7 @@ async function calendarView(){
       const tag = c.status==='confirmed' ? '' : `<span class="stamp ${c.status==='cancelled'?'':'grey'}">${c.status==='cancelled'?'Cancelled':'Tentative'}</span> `;
       out += `<div class="card" style="display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;margin-bottom:10px${c.status==='cancelled'?';opacity:.6':''}">
         <div style="text-align:center;border-right:2px solid var(--line);padding-right:10px"><div class="muted" style="font-size:13px">${esc(d.toLocaleDateString(undefined,{weekday:'short'}))}</div><div style="font:700 28px/1 Fraunces,Georgia,serif">${d.getDate()}</div></div>
-        <div>${tag}<b>${esc(c.title)}</b><div class="muted">${esc(d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}${c.ends_at?' – '+esc(new Date(c.ends_at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}${c.location?' · '+esc(c.location):''} · ${esc({event:'Event',meeting:'Meeting',deadline:'Deadline'}[c.kind])}</div>
+        <div>${tag}<b>${esc(c.title)}</b><div class="muted">${d.getHours()===0&&d.getMinutes()===0&&!c.ends_at?'Time to be announced':esc(d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}${c.ends_at?' – '+esc(new Date(c.ends_at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}${c.location?' · '+esc(c.location):''} · ${esc({event:'Event',meeting:'Meeting',deadline:'Deadline'}[c.kind])}</div>
         ${c.details?`<p class="summary" style="margin:6px 0 0">${esc(c.details)}</p>`:''}</div></div>`;
     }
     $('#cal').innerHTML = out;
