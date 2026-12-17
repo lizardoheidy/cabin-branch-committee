@@ -223,8 +223,8 @@ function ballot(e){
     ${tallies}`}${!e.is_closed && !me.is_admin ? '<p class="muted">Yes / No totals are shown when voting closes.</p>':''}
   </article>`;
 }
-async function voteView(){
-  const main = $('#main'); main.innerHTML = '<h2>Event proposals and votes</h2><div id="list"><p class="muted">Loading…</p></div>';
+async function voteView(keep){
+  const main = $('#main'); if(!(keep && $('#list'))) main.innerHTML = '<h2>Event proposals and votes</h2><div id="list"><p class="muted">Loading…</p></div>';
   const {data:d0, error} = await sb.rpc('event_summaries');
   if(error) return msg($('#list'), errText(error));
   const data = (await withDetails(d0)).sort((a,b)=>a.sort_order-b.sort_order);
@@ -246,9 +246,12 @@ async function voteView(){
     + (dnp.length?`<h2 style="margin-top:28px">Did not pass</h2><div class="card">${dnp.map(e=>`<p style="margin:4px 0"><span class="stamp grey">Did not pass</span> ${esc(e.title)}</p>`).join('')}</div>`:'');
   $('#list').querySelectorAll('.choices button').forEach(b => b.onclick = async () => {
     b.parentElement.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const y = window.scrollY;
     const {error} = await sb.rpc('cast_vote',{p_event:b.dataset.e,p_choice:b.dataset.c});
-    if(error) alertBox(errText(error));
-    voteView();
+    await voteView(true);
+    window.scrollTo(0, y);
+    if(error){ const card = document.querySelector(`[data-e="${CSS.escape(b.dataset.e)}"]`)?.closest('article');
+      if(card){ const d=document.createElement('div'); d.className='msg err'; d.textContent=errText(error); card.append(d); } else alertBox(errText(error)); }
   });
 }
 function alertBox(t){ const d=document.createElement('div'); d.className='msg err'; d.textContent=t; $('#main').prepend(d); }
