@@ -270,6 +270,9 @@ function accountView(){
 async function adminView(){
   const main = $('#main');
   main.innerHTML = `<h2>Admin</h2>
+   <div class="card"><h3>To publish</h3><p class="muted">Plans for pages you'll publish later. Only you can see this. Open one to review or edit its details before it goes live.</p>
+    <div id="pubs"><p class="muted">Loading…</p></div>
+    <form id="pf2" class="row2" style="margin-top:12px"><div><label for="pt">New item</label><input id="pt" maxlength="160" required placeholder="e.g. Fall Yard Sale page"></div><div style="align-self:end"><button class="btn">Add</button></div></form><div id="pm2"></div></div>
    <div class="card"><h3>Add an event for a vote</h3><form id="ef">
     <input type="hidden" id="eid"><label for="et">Event name</label><input id="et" required>
     <label for="epu">Purpose (one or two sentences)</label><input id="epu">
@@ -341,7 +344,10 @@ async function adminView(){
     if(error) return msg($('#tsam'), errText(error));
     msg($('#tsam'), `${rows.length} ${rows.length===1?'design is':'designs are'} now in Proposals & votes.`, true); loadTsa(); loadEvents();
   };
-  loadEvents(); loadMembers(); loadCals(); loadTsa();
+  $('#pf2').onsubmit = async ev => { ev.preventDefault();
+    const {error} = await sb.from('publish_items').insert({title:$('#pt').value.trim()});
+    if(error) return msg($('#pm2'), errText(error)); ev.target.reset(); msg($('#pm2'),'Added. Open it below to add details.',true); loadPubs(); };
+  loadPubs(); loadEvents(); loadMembers(); loadCals(); loadTsa();
 }
 let TSA = [];
 async function loadTsa(){
@@ -366,6 +372,23 @@ async function loadCals(){
   box.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => {
     if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Tap again to delete'; return; }
     const {error} = await sb.from('calendar_items').delete().eq('id',b.dataset.cdel); if(error) alertBox(errText(error)); loadCals(); });
+}
+
+async function loadPubs(openId){
+  const box = $('#pubs'); if(!box) return;
+  const {data, error} = await sb.from('publish_items').select('*').order('sort_order').order('created_at');
+  if(error) return msg(box, errText(error));
+  if(!data.length){ box.innerHTML = '<p class="muted">Nothing here yet.</p>'; return; }
+  box.innerHTML = data.map(x=>`<details style="border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0"${x.id===openId?' open':''}>
+    <summary style="cursor:pointer;font-weight:700">${esc(x.title)} <span class="stamp grey" style="margin-left:6px">${x.status==='published'?'Published':'Not published yet'}</span></summary>
+    <label for="pd-${esc(x.id)}">Details</label><textarea id="pd-${esc(x.id)}" rows="18" style="width:100%;font:inherit">${esc(x.details)}</textarea>
+    <div class="actions"><button class="btn sm" data-psave="${esc(x.id)}">Save</button><button class="btn danger sm" data-pdel="${esc(x.id)}">Delete</button></div>
+    <p class="muted" style="margin:6px 0 0">Last updated ${esc(fmt(x.updated_at))}</p><div id="pmsg-${esc(x.id)}"></div></details>`).join('');
+  box.querySelectorAll('[data-psave]').forEach(b => b.onclick = async () => { const id=b.dataset.psave;
+    const {error} = await sb.from('publish_items').update({details:$('#pd-'+id).value, updated_at:new Date().toISOString()}).eq('id',id);
+    if(error) return msg($('#pmsg-'+id), errText(error)); loadPubs(id); });
+  box.querySelectorAll('[data-pdel]').forEach(b => b.onclick = async () => { if(!confirm('Delete this item and its details?')) return;
+    const {error} = await sb.from('publish_items').delete().eq('id',b.dataset.pdel); if(error) return alertBox(errText(error)); loadPubs(); });
 }
 
 // ---------- Calendar ----------
