@@ -121,7 +121,7 @@ const toLocalInput = d => { const x = new Date(d); x.setMinutes(x.getMinutes()-x
 const LABEL = {yes:'Yes',no:'No',abstain:'Abstain'};
 const FORM_URL = 'https://docs.google.com/forms/d/1Zz996FDZxugc1EKmg75MDObsPOnMFLGUyjxbjP5QiLY/viewform';
 let me = null, view = 'vote', SHIRTS = {};
-async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id,status_override,admin_approved'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
+async function withDetails(list){ const {data} = await sb.from('events').select('id,event_time,location,expected_attendance,historical_expense,volunteers_needed,purpose,event_lead,category,sort_order,tshirt_design_id,status_override,admin_approved,alternative'); const m = Object.fromEntries((data||[]).map(x=>[x.id,x])); return list.map(e=>({...e, ...(m[e.id]||{})})); }
 const FIELDS = [['proposed_date','Date'],['event_time','Time'],['location','Location'],['expected_attendance','Expected attendance'],['estimated_cost','Planning budget (proposed)'],['historical_expense','Historical expense'],['volunteers_needed','Volunteers needed'],['event_lead','Event lead']];
 const facts = e => `<dl class="facts">${FIELDS.filter(([k])=>e[k]).map(([k,l])=>`<div><dt>${l}</dt><dd>${esc(e[k])}</dd></div>`).join('')}</dl>`;
 
@@ -212,6 +212,7 @@ function ballot(e){
     <h3 style="margin-top:10px">${esc(e.title)}</h3>
     ${e.purpose?`<p class="purpose">${esc(e.purpose)}</p>`:''}
     ${facts(e)}
+    ${e.alternative?`<div style="border-left:4px solid var(--band);background:var(--bg);padding:10px 14px;margin:12px 0;border-radius:6px"><b>Alternatively</b><p style="margin:4px 0 0;white-space:pre-line">${esc(e.alternative)}</p></div>`:''}
     ${SHIRTS[e.id]?`<div class="shirtpair">${SHIRTS[e.id].map(([u,l])=>`<figure><img src="${esc(u)}" alt="${l} of the shirt"><figcaption class="muted">${l}</figcaption></figure>`).join('')}</div>`:''}
     ${e.summary?`<p class="summary">${esc(e.summary)}</p>`:''}
     <div class="tear"></div>
