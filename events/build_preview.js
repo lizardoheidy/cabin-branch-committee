@@ -1,0 +1,31 @@
+// Builds a stand-alone preview with example data that saves nothing: node build_preview.js out.html
+const fs = require('fs'), seed = fs.readFileSync(__dirname + '/db/seed.json', 'utf8');
+const mock = `<script>{
+const seed = ${seed.replace(/</g, '\\u003c')};
+const east = t => { const d = t.replace(' ', 'T'), g = new Date(d + ':00Z'), o = new Date(g.toLocaleString('en-US',{timeZone:'America/New_York'})) - new Date(g.toLocaleString('en-US',{timeZone:'UTC'})); return new Date(g - o).toISOString(); };
+let n = 0, me = null, users = []; const id = p => p + (++n), going = {};
+const evs = seed.map(e => ({id:id('e'), slug:e.slug, title:e.title, summary:e.summary, when_text:e.when, location:e.loc, groups:e.groups, sort_date:e.sort, tentative:e.tentative !== false, featured:!!e.featured, published:!e.hidden,
+  sessions:(e.sessions || []).map(([a,b,label,adults_only,capacity,rsvp_open]) => ({id:id('s'), starts_at:east(a), ends_at:east(b), label, adults_only, capacity, rsvp_open, max_party:10, cancelled:false}))}));
+const ses = i => evs.flatMap(e => e.sessions).find(s => s.id === i);
+const names = [['Sample Neighbor One','101 Example Street',2,0],['Sample Neighbor Two','102 Example Street',1,0],['Sample Neighbor Three','103 Example Street',3,0]];
+evs[0].sessions.forEach((s,i) => going[s.id] = names.slice(0, 3 - i % 3).map(([name,address,adults]) => ({name, address, email:'sample@example.com', adults, kids:s.adults_only ? 0 : 2})));
+const used = i => (going[i] || []).reduce((t,r) => t + r.adults + r.kids, 0), fail = m => { throw new Error(m); };
+const copy = v => JSON.parse(JSON.stringify(v));
+window.PORTAL_PREVIEW = {
+  list: async () => copy(evs.map(e => ({...e, sessions:e.sessions.map(s => ({...s, spots_left:s.capacity ? Math.max(0, s.capacity - used(s.id)) : null})).sort((a,b) => a.starts_at < b.starts_at ? -1 : 1)})).sort((a,b) => a.sort_date < b.sort_date ? -1 : 1)),
+  me: async () => me && copy({...me, organizer:true, rsvps:Object.entries(going).flatMap(([session_id, l]) => l.filter(r => r.email === me.email).map(r => ({session_id, adults:r.adults, kids:r.kids})))}),
+  register: async (email, full_name, address) => { if (!/^\\d+\\s+\\S*[a-z]/i.test(address.trim())) fail('Please enter your street address, starting with the house number.'); if (users.some(u => u.email === email)) fail('EMAIL_IN_USE'); users.push({email, full_name, address}); },
+  signIn: async email => { me = users.find(u => u.email === email) || fail('In this preview, use “I’m new here” first. Any details work.'); },
+  signOut: async () => { me = null; }, password: async () => {},
+  rsvp: async (i, adults, kids) => { const l = (going[i] ||= []), s = ses(i), o = l.find(r => r.email === me.email); if (s.capacity && used(i) - (o ? o.adults + o.kids : 0) + adults + kids > s.capacity) fail('Not enough spots left.'); if (o) Object.assign(o, {adults, kids}); else l.push({name:me.full_name, address:me.address, email:me.email, adults, kids}); },
+  cancel: async i => { going[i] = going[i].filter(r => r.email !== me.email); },
+  attendees: async i => copy(going[i] || []),
+  residents: async () => [...users.map(u => ({id:u.email, name:u.full_name, email:u.email, address:u.address, blocked:!!u.blocked, address_ok:null})), ...names.map(([name,address]) => ({id:name, name, email:'sample@example.com', address, blocked:false, address_ok:null}))],
+  block: async (i, b) => { const u = users.find(u => u.email === i); if (u) u.blocked = b; }, tempPassword: async () => 'cabin-example',
+  saveEvent: async p => { let e = evs.find(e => e.id === p.id); if (!e) evs.push(e = {slug:id('x'), sessions:[]}); Object.assign(e, p, {id:e.id || id('e')}); },
+  saveSession: async p => { let s = ses(p.id); if (!s) evs.find(e => e.id === p.event_id).sessions.push(s = {id:id('s')}); Object.assign(s, p, {id:s.id, starts_at:east(p.start), ends_at:p.end ? east(p.end) : null, capacity:+p.capacity || null, max_party:+p.max_party}); },
+};
+document.getElementById('notice').innerHTML = '<p style="background:#f2b134;color:#17271d;padding:10px max(5vw,16px)"><b>Private preview.</b> Sample sign-ups only, and nothing you enter is saved. Create a pretend account to try the RSVP. You will also see the Organizer page, which residents never see.</p>';
+}</script>`;
+const html = fs.readFileSync(__dirname + '/index.html', 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^>]*><\/script>\n/, '').replace('<!--PREVIEW-->', () => mock);
+fs.writeFileSync(process.argv[2], html);
