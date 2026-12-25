@@ -4,38 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cabin Branch events</title>
-<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It has an illustrated clubhouse at sunset, resident accounts, a My RSVPs page and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
+<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It has a month calendar, a year-ahead list, resident accounts, a My RSVPs page and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
- --bg:light-dark(#fff,#101a15);--soft:light-dark(#fdeee2,#1b2820);--ink:light-dark(#17271d,#eef3ea);--mute:light-dark(#55645a,#a9b8ac);
- --line:light-dark(#dcd6cc,#34453a);--green:light-dark(#1d5237,#8fd0a8);--on:light-dark(#fff,#0f1a14);--coral:light-dark(#b83f22,#ff9d7d);--band:#1d5237}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--soft:#f8f3f1;--ink:#3b3b3b;--mute:#636363;--line:#ded6d3;--red:#8a251b;--dark:#6b1b13;--on:#fff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Verdana,Geneva,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;color:var(--red);font-family:Georgia,"Times New Roman",serif;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}p{margin:0}
 .in{max-width:1080px;margin:auto}
 .band{padding:clamp(28px,4vw,52px) max(5vw,16px)}
-header{background:var(--band);color:#fff;padding:10px max(5vw,16px)}
-header .in{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
-header b{font:700 19px Fraunces,Georgia,serif}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin-inline:-12px}
-nav button{background:none;border:0;color:#fff;min-height:44px;padding:8px 12px;border-radius:8px}
-nav button[aria-current=true]{background:#fff;color:#1d5237;font-weight:700}
+.hoa{padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.hoa .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center;max-width:1240px}
+.hoa img{display:block;width:138px;height:auto}
+.hoa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
+.hoa li a{display:block;padding:7px 0;color:var(--ink);text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
+.hoa li a:hover,.hoa li a[aria-current]{color:var(--red);border-color:var(--red)}
+#menu{display:none}
+.title{background:var(--red);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px);text-align:center}
+.title h1{color:#fff;font-size:clamp(34px,5vw,48px)}.title p{margin-top:10px}
+.sub{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.sub nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;min-height:50px;padding:8px 14px}
+nav button[aria-current=true]{border-color:var(--red);color:var(--red);font-weight:700}
 button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
-:focus-visible{outline:3px solid #f29a5c;outline-offset:2px}
-.hero{position:relative;background:#f7b58a;color:#17271d;overflow:hidden}
-.hero svg{display:block;width:100%;height:clamp(300px,42vw,440px)}
-.hero .txt{position:absolute;inset:0;padding:clamp(22px,4vw,48px) max(5vw,16px)}
-.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.04;max-width:12em}
-.hero p{font-size:18px;margin-top:8px;max-width:26em}
-.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:var(--on);font-weight:700;text-decoration:none;display:inline-block;text-align:center}
-.btn.ghost{background:transparent;color:var(--green)}.btn.warn{background:transparent;color:var(--coral);border-color:var(--coral)}
+:focus-visible{outline:3px solid #d98c2b;outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:4px;border:1px solid var(--red);background:var(--red);color:var(--on);font-weight:700;text-decoration:none;display:inline-block;text-align:center}
+.btn.ghost{background:transparent;color:var(--red)}.btn.warn{background:transparent;color:var(--red);border-color:var(--red)}
 .btn:disabled{opacity:.55;cursor:default}
 .feat{background:var(--soft)}
 .feat .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px 48px;align-items:start}
@@ -44,61 +41,68 @@ dl div{padding:8px 0;border-top:1px solid var(--line)}dt{font-size:14px;color:va
 .dates{list-style:none;margin:0;padding:0}
 .dates li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .dates li:first-child{border-top:0}
-.day{text-align:center;font:700 26px/1 Fraunces,Georgia,serif;color:var(--coral)}.day small{display:block;font:600 14px/1.3 "Public Sans",sans-serif;color:var(--ink)}
+.day{text-align:center;font:700 26px/1 Georgia,"Times New Roman",serif;color:var(--red)}.day small{display:block;font:600 14px/1.3 Verdana,Geneva,sans-serif;color:var(--ink)}
 .what b{display:block}.what span{font-size:15px;color:var(--mute)}
-.going{color:var(--green)!important;font-weight:700}
-.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;max-width:220px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}
+.going{color:var(--red)!important;font-weight:700}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;max-width:220px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.bar2{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.bar2 label{margin-top:0}.bar2 select{width:auto;min-width:220px}
+.seg{display:flex}.seg button{min-height:46px;padding:8px 18px;border:1px solid var(--red);background:#fff;color:var(--red)}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-left:0;border-radius:0 4px 4px 0}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.mhead h3{font-size:clamp(22px,3vw,28px)}
+.mhead button{width:46px;height:46px;border:1px solid var(--red);border-radius:4px;background:#fff;color:var(--red);font-size:22px;line-height:1}.mhead button:disabled{opacity:.3;cursor:default}
+.cal{table-layout:fixed;margin:0;border:1px solid var(--line)}.cal th{text-align:center;padding:8px 2px;background:var(--soft);color:var(--ink);font-size:14px}
+.cal td{height:92px;padding:6px;border:1px solid var(--line);vertical-align:top;overflow-wrap:normal}
+.cal td.today{box-shadow:inset 0 0 0 2px var(--red)}.cal .n{font-size:14px;color:var(--mute)}
+.cal td button{display:block;width:100%;margin-top:4px;padding:5px 7px;border:0;border-radius:4px;background:var(--red);color:#fff;font-size:13px;line-height:1.3;text-align:left}
+.cal td button:hover{background:var(--dark)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
-.chips button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:transparent}
-.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on);font-weight:700}
+.chips button{min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid var(--line);background:transparent}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on);font-weight:700}
 .month{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px;border-top:2px solid var(--ink);padding-top:16px;margin-top:24px}
 .month h3{font-size:26px}
 .ev{padding:0 0 22px}.ev+.ev{border-top:1px solid var(--line);padding-top:18px}
-.ev .when{font-weight:600;color:var(--coral);margin-top:4px}.ev .loc{color:var(--mute);font-size:15px}.ev .sum{margin-top:6px;max-width:62ch}
+.ev .when{font-weight:600;color:var(--red);margin-top:4px}.ev .loc{color:var(--mute);font-size:15px}.ev .sum{margin-top:6px;max-width:62ch}
 .tag{display:inline-block;font-size:14px;color:var(--mute);margin:8px 14px 0 0}
-.tag.hid{color:var(--coral);font-weight:700}
+.tag.hid{color:var(--red);font-weight:700}
 .muted{color:var(--mute);font-size:15px}
-.msg{padding:10px 14px;border-radius:10px;margin-top:12px;background:var(--soft);font-weight:600}.msg.err{color:var(--coral)}
+.msg{padding:10px 14px;border-radius:4px;margin-top:12px;background:var(--soft);font-weight:600}.msg.err{color:var(--red)}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}
-input,textarea,select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+input,textarea,select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border-radius:4px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
 label.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:4px 0}label.ck input{width:22px;min-height:22px;height:22px;flex:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-dialog{border:0;border-radius:16px;padding:24px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:8px;padding:24px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
 dialog.wide{width:min(720px,calc(100vw - 24px))}
-dialog::backdrop{background:#0b1a11aa}
+dialog::backdrop{background:#2a1512aa}
 .step{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
 .step+.step{margin-top:0}
-.step div{display:flex;align-items:center;gap:8px}.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:24px;line-height:1}
-.step output{width:36px;text-align:center;font:700 24px Fraunces,Georgia,serif}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 4px}.tabs button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent}
-.tabs button[aria-pressed=true]{background:var(--green);color:var(--on);font-weight:700}
+.step div{display:flex;align-items:center;gap:8px}.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--red);background:transparent;color:var(--red);font-size:24px;line-height:1}
+.step output{width:36px;text-align:center;font:700 24px Georgia,"Times New Roman",serif}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 4px}.tabs button{min-height:44px;border:1px solid var(--line);border-radius:4px;background:transparent}
+.tabs button[aria-pressed=true]{background:var(--red);color:var(--on);font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:14px;color:var(--mute)}
-footer{background:var(--band);color:#fff}footer p+p{margin-top:8px}
+footer{background:var(--soft);border-top:4px solid var(--red);font-size:15px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px 40px}footer h2{font-size:21px;margin-bottom:8px}
+@media(max-width:980px){.hoa .in{grid-template-columns:minmax(0,1fr) auto auto}.hoa .in{gap:10px 12px}.hoa img{width:104px}.hoa .btn{padding:8px 12px;font-size:14px}#menu{display:block}.hoa ul{display:none;grid-column:1/-1;order:9}.hoa ul.open{display:block}.hoa li a{padding:12px 4px;font-size:16px;border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:14px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border-radius:0;font-size:0;text-align:center}.cal td button::before{content:attr(data-n);font-size:16px;font-weight:700}.cal td button+button{display:none}.bar2 select,.bar2>div,.seg,.seg button{width:100%}}
 @media(max-width:760px){.feat .in{grid-template-columns:minmax(0,1fr)}.month{grid-template-columns:minmax(0,1fr);gap:14px}}
-@media(max-width:700px){.hero svg{height:auto;aspect-ratio:1.5;margin-top:200px}.hero .txt{bottom:auto}}
-@media(max-width:600px){.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%}
+@media(max-width:600px){.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
 </style>
 </head>
 <body>
-<header><div class="in"><b>Cabin Branch events</b><nav id="nav" aria-label="Main"></nav></div></header>
+<header class="hoa"><div class="in"><a href="https://cabinbranchhoa.com/"><img src="logo.webp" width="402" height="279" alt="Cabin Branch Homeowners Association"></a>
+ <button class="btn ghost" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <ul id="links"><li><a href="https://cabinbranchhoa.com/">Home</a></li><li><a href="https://portal.tmgainc.com">Pay Assessment</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9516">Architectural Information</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8782">Calendar</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8768">Clubhouse</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8817">Clubhouse Rentals</a></li><li><a href="https://portal.tmgainc.com/community/documents/?c=519">Documents</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8588">News</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8766">Pool</a></li><li><a href="#main" aria-current="page">Social Events</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8735">Snow Removal</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8673">Trash and Recycling</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8549">Resale Forms</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9135">Contact Us</a></li></ul><a class="btn" href="https://portal.tmgainc.com">Owner Portal</a></div></header>
 <div id="notice"></div>
-<div class="hero" id="hero">
- <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f7b58a"/><stop offset="1" stop-color="#fde3bd"/></linearGradient></defs>
-  <rect width="1200" height="440" fill="url(#sky)"/><circle cx="935" cy="215" r="74" fill="#fff3d6"/>
-  <path d="M0 330Q170 235 370 300T760 275T1200 290V440H0Z" fill="#9dbb8f"/><path d="M0 372Q260 300 560 350T1200 335V440H0Z" fill="#4f8a62"/>
-  <g><path d="M560 262 700 178 905 178 1045 262Z" fill="#7c2d1b"/><path d="M700 178 800 262H560Z" fill="#a33f26"/><rect x="584" y="262" width="436" height="112" fill="#fff6e6"/><rect x="584" y="262" width="212" height="112" fill="#f3dcbd"/>
-   <path d="M655 262 690 238 725 262Z" fill="#fff6e6"/><g fill="#ffc861"><rect x="606" y="286" width="44" height="50"/><rect x="730" y="286" width="44" height="50"/><rect x="826" y="286" width="44" height="50"/><rect x="886" y="286" width="44" height="50"/><rect x="946" y="286" width="44" height="50"/></g><rect x="668" y="290" width="44" height="84" fill="#1d5237"/><circle cx="702" cy="334" r="3.5" fill="#ffc861"/><rect x="570" y="374" width="464" height="10" fill="#d3b48e"/></g>
-  <g fill="#1d5237"><path d="M1096 398q-62-20-46-84-12-70 48-88 62 20 48 88 18 62-50 84z"/><rect x="1090" y="360" width="13" height="50" fill="#5a3422"/><path d="M500 392q-40-14-31-58-8-48 32-60 42 14 32 60 12 42-33 58z" fill="#2c6b48"/><rect x="497" y="366" width="9" height="36" fill="#5a3422"/></g>
-  <path d="M0 410Q300 368 640 396T1200 388V440H0Z" fill="#1d5237"/>
-  <g id="folk"></g>
- </svg>
- <div class="txt"><div class="in"><h1>What’s on in Cabin Branch in 2027</h1><p>Free and low-cost events run by your neighbors. Find one, RSVP and come along.</p></div></div>
-</div>
+<div class="title"><h1>Social Events</h1><p>See what’s coming up in Cabin Branch and RSVP.</p></div>
+<div class="sub"><nav id="nav" aria-label="Social events"></nav></div>
 <main id="main"><p class="band">Loading events…</p></main>
-<footer class="band"><div class="in"><p><b>Cabin Branch Social Committee</b></p><p>Events are for Cabin Branch residents. Dates marked “planned” may still change.</p><p>Your name, email and address are used only to manage event sign-ups, and only event organizers can see them.</p></div></footer>
+<footer class="band"><div class="in">
+ <div><h2>On Site Office</h2><p>Toni Szajna, AMS, PCAM<br>22201 Fulmer Avenue<br>Clarksburg, MD 20871<br>Phone: 301-540-6010</p></div>
+ <div><h2>Managed By</h2><p>The Management Group Associates, Inc.<br>20440 Century Boulevard, Suite 100<br>Germantown, MD 20874<br>Phone: 301-948-6666</p></div>
+ <div><h2>About these events</h2><p>Run by the Cabin Branch Social Committee for Cabin Branch residents. Dates marked “planned” may still change. Your name, email and address are used only to manage sign-ups, and only event organizers can see them.</p></div></div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -114,7 +118,8 @@ const $ = s => document.querySelector(s), main = $('#main'), dlg = $('#dlg'), TZ
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f = (d, o) => new Intl.DateTimeFormat('en-US', {timeZone: TZ, ...o}).format(new Date(d));
 const longDay = d => f(d, {weekday:'long', month:'long', day:'numeric'});
-const times = s => { const a = f(s.starts_at, {hour:'numeric', minute:'2-digit'}), b = s.ends_at && f(s.ends_at, {hour:'numeric', minute:'2-digit'}); return !b ? a : a.slice(-2) === b.slice(-2) ? `${a.slice(0,-3)}–${b}` : `${a}–${b}`; };
+const tba = s => f(s.starts_at, {hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) === '00:00';   // midnight means the time isn’t set yet
+const times = s => { if (tba(s)) return 'time to be announced'; const a = f(s.starts_at, {hour:'numeric', minute:'2-digit'}), b = s.ends_at && f(s.ends_at, {hour:'numeric', minute:'2-digit'}); return !b ? a : a.slice(-2) === b.slice(-2) ? `${a.slice(0,-3)}–${b}` : `${a}–${b}`; };
 const local = d => d ? new Intl.DateTimeFormat('sv-SE', {timeZone: TZ, dateStyle:'short', timeStyle:'short'}).format(new Date(d)).replace(' ', 'T') : '';
 const people = r => [r.adults && `${r.adults} adult${r.adults > 1 ? 's' : ''}`, r.kids && `${r.kids} kid${r.kids > 1 ? 's' : ''}`].filter(Boolean).join(' and ');
 const help = CONTACT ? `Email ${esc(CONTACT)}.` : 'Contact the Social Committee.';
@@ -144,11 +149,12 @@ const live = () => {
     saveSession: p => call('admin_save_session', {p}),
   };
 };
-let api, events = [], me = null, view = 'events', filter = 'all', orgTab = 'events';
+let api, events = [], me = null, view = 'events', filter = 'all', layout = 'calendar', month = '', orgTab = 'events';
 const err = e => FRIENDLY[e?.message] || e?.message || 'Something went wrong. Please try again.';
 const find = id => { for (const e of events) for (const s of e.sessions) if (s.id === id) return {e, s}; return {}; };
 const mine = id => me?.rsvps.find(r => r.session_id === id);
-const past = s => new Date(s.starts_at) <= new Date();
+const past = s => +new Date(s.starts_at) + (tba(s) ? 864e5 : 0) <= Date.now();
+const inFilter = (e, s) => filter === 'all' || e.groups.includes('everyone') || (s && e.groups.length > 1 ? filter === (s.adults_only ? 'adults' : 'families') : e.groups.includes(filter));
 
 async function refresh(){ [events, me] = await Promise.all([api.list(), api.me()]); draw(); }
 async function boot(){
@@ -161,7 +167,6 @@ function draw(){
   if (view === 'org' && !me?.organizer || view === 'mine' && !me) view = 'events';
   const tabs = [['events','Events'], ...(me ? [['mine','My RSVPs']] : []), ...(me?.organizer ? [['org','Organizer']] : []), ['account', me ? 'Account' : 'Sign in']];
   $('#nav').innerHTML = tabs.map(([k,l]) => `<button id="nav-${k}" data-view="${k}" aria-current="${k === view}">${l}</button>`).join('');
-  $('#hero').hidden = view !== 'events';
   ({events: eventsPage, mine: minePage, org: orgPage, account: accountPage})[view]();
 }
 $('#nav').onclick = ev => { const v = ev.target.dataset.view; if (!v) return; if (v === 'account' && !me) return authDialog(); view = v; draw(); scrollTo(0,0); };
@@ -172,8 +177,7 @@ function dateRow(e, s, named){
   let note = '', act = '';
   if (s.cancelled) note = 'Cancelled';
   else if (past(s)) note = r ? 'You RSVP’d for this one' : 'This date has passed';
-  else if (!s.rsvp_open) note = 'RSVP opens closer to the date';
-  else if (s.capacity) note = left ? `${left} of ${s.capacity} spots left` : 'Full';
+  else if (s.rsvp_open && s.capacity) note = left ? `${left} of ${s.capacity} spots left` : 'Full';
   if (open) act = r ? `<button class="btn ghost" data-rsvp="${s.id}">Change or cancel</button>` : `<button class="btn" data-rsvp="${s.id}" ${left === 0 ? 'disabled' : ''}>${left === 0 ? 'Full' : 'RSVP'}</button>`;
   return `<li><div class="day"><small>${f(s.starts_at,{month:'short'})}</small>${f(s.starts_at,{day:'numeric'})}</div>
    <div class="what"><b>${esc(named ? e.title : s.label || f(s.starts_at,{weekday:'long'}))}</b><span>${f(s.starts_at,{weekday:'short'})}, ${times(s)}${named && s.label ? ', ' + esc(s.label) : ''}${note ? '. ' + note : ''}</span>
@@ -181,24 +185,47 @@ function dateRow(e, s, named){
    ${open && s.capacity ? `<div class="bar"><i style="width:${taken / s.capacity * 100}%"></i></div>` : ''}</div>
    <div class="do">${act}</div></li>`;
 }
-const GROUPS = {everyone:'Everyone', families:'Families and kids', adults:'Adults'};
+const GROUPS = {everyone:'Everyone', families:'Families and kids', adults:'Adults only'};
 function eventsPage(){
   const shown = events.filter(e => e.published), feat = shown.find(e => e.featured);
   const upcoming = feat ? feat.sessions.filter(s => !past(s)) : [];
-  const list = shown.filter(e => filter === 'all' || e.groups.includes(filter) || e.groups.includes('everyone'));
+  const list = shown.filter(e => inFilter(e));
   const months = Map.groupBy ? Map.groupBy(list, e => e.sort_date.slice(0,7)) : list.reduce((m,e) => (m.set(e.sort_date.slice(0,7), [...(m.get(e.sort_date.slice(0,7)) || []), e]), m), new Map());
   main.innerHTML = `${upcoming.length ? `<section class="band feat" id="featured"><div class="in"><div><h2>${esc(feat.title)}</h2><p>${esc(feat.summary)}</p>
     <dl><div><dt>When</dt><dd>${esc(feat.when_text)}</dd></div><div><dt>Where</dt><dd>${esc(feat.location)}</dd></div></dl></div>
     <ul class="dates">${upcoming.map(s => dateRow(feat, s)).join('')}</ul></div></section>` : ''}
-   <section class="band"><div class="in"><h2>The year ahead</h2>
-    <div class="chips" role="group" aria-label="Show events for">${[['all','All events'],['families','Families and kids'],['adults','Adults']].map(([k,l]) => `<button id="chip-${k}" data-filter="${k}" aria-pressed="${k === filter}">${l}</button>`).join('')}</div>
-    ${[...months].map(([m, es]) => `<div class="month"><h3>${f(m + '-15T12:00Z',{month:'long'})}</h3><div>${es.map(eventCard).join('')}</div></div>`).join('') || '<p class="muted">No events here yet.</p>'}
+   <section class="band"><div class="in"><div class="bar2"><div class="seg" role="group" aria-label="View">${[['calendar','Calendar'],['year','The year ahead']].map(([k,l]) => `<button id="lay-${k}" data-layout="${k}" aria-pressed="${k === layout}">${l}</button>`).join('')}</div>
+    <div><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+    ${layout === 'calendar' ? calendar(shown) : [...months].map(([m, es]) => `<div class="month"><h3>${f(m + '-15T12:00Z',{month:'long'})}</h3><div>${es.map(eventCard).join('')}</div></div>`).join('') || '<p class="muted">No events here yet.</p>'}
    </div></section>`;
+  $('#who').onchange = ev => { filter = ev.target.value; keep('#who'); };
+}
+const keep = sel => { const y = scrollY; draw(); scrollTo(0, y); $(sel)?.focus({preventScroll:true}); };
+const dayKey = d => local(d).slice(0, 10), addMonth = (m, n) => new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7) - 1 + n, 1)).toISOString().slice(0, 7);
+function calendar(shown){
+  const all = shown.flatMap(e => e.sessions.map(s => ({e, s, day:dayKey(s.starts_at)}))).sort((a,b) => a.s.starts_at < b.s.starts_at ? -1 : 1), today = dayKey(new Date());
+  const last = all.at(-1)?.day.slice(0,7) || today.slice(0,7), first = today.slice(0,7);
+  month ||= all.find(x => !past(x.s))?.day.slice(0,7) || first;
+  const rows = all.filter(x => x.day.startsWith(month) && inFilter(x.e, x.s)), lead = new Date(month + '-01T00:00Z').getUTCDay(), days = new Date(Date.parse(addMonth(month, 1) + '-01T00:00Z') - 864e5).getUTCDate(), next = all.find(x => x.day.slice(0,7) > month && inFilter(x.e, x.s));
+  const cells = [...Array(lead).fill(0), ...Array.from({length:days}, (_, i) => i + 1)]; while (cells.length % 7) cells.push(0);
+  const cell = n => { if (!n) return '<td></td>'; const k = `${month}-${String(n).padStart(2,'0')}`, xs = rows.filter(x => x.day === k);
+    return `<td class="${k === today ? 'today ' : ''}${xs.length ? 'has' : ''}"><span class="n">${n}</span>${xs.map(x => `<button data-info="${x.s.id}" data-n="${n}" aria-label="${esc(x.e.title)}, ${longDay(x.s.starts_at)}">${x.s.cancelled ? 'Cancelled: ' : ''}${esc(x.e.title)}${tba(x.s) ? '' : `<br>${f(x.s.starts_at,{hour:'numeric',minute:'2-digit'})}`}</button>`).join('')}</td>`; };
+  return `<div class="mhead"><button id="m-prev" data-month="-1" aria-label="Previous month" ${month <= first ? 'disabled' : ''}>‹</button><h3 aria-live="polite">${f(month + '-15T12:00Z',{month:'long', year:'numeric'})}</h3><button id="m-next" data-month="1" aria-label="Next month" ${month >= last ? 'disabled' : ''}>›</button></div>
+   <table class="cal"><thead><tr>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${Array.from({length:cells.length / 7}, (_, w) => `<tr>${cells.slice(w * 7, w * 7 + 7).map(cell).join('')}</tr>`).join('')}</tbody></table>
+   ${rows.length ? `<ul class="dates" style="margin-top:16px">${rows.map(x => dateRow(x.e, x.s, true)).join('')}</ul>` : `<p style="margin-top:16px">No events this month.</p>`}
+   ${next ? `<div class="acts"><button class="btn ghost" id="m-jump" data-goto="${next.day.slice(0,7)}">Next: ${esc(next.e.title)}, ${f(next.s.starts_at,{month:'long', day:'numeric'})}</button></div>` : ''}`;
+}
+function infoDialog(id){
+  const {e, s} = find(id), r = mine(id), can = s.rsvp_open && !s.cancelled && !past(s);
+  open(`<h2 id="dt" style="font-size:28px">${esc(e.title)}</h2><p style="margin-top:10px"><b>${longDay(s.starts_at)}, ${times(s)}</b>${s.label ? '<br>' + esc(s.label) : ''}<br>${esc(e.location || 'Location to be announced')}</p>${s.cancelled ? '<p class="msg err">This date is cancelled.</p>' : ''}${r ? `<p class="going" style="margin-top:8px">You’re going: ${people(r)}</p>` : ''}
+   <p style="margin-top:12px">${esc(e.summary)}</p>${e.tentative ? '<p class="muted" style="margin-top:8px">This is the planned date and may change.</p>' : ''}${e.sessions.length > 1 || /rain/i.test(e.when_text) ? `<p class="muted" style="margin-top:8px">Full schedule: ${esc(e.when_text)}</p>` : ''}
+   <div class="acts">${can ? `<button class="btn" id="i-go" ${!r && s.spots_left === 0 ? 'disabled' : ''}>${r ? 'Change or cancel' : s.spots_left === 0 ? 'Full' : 'RSVP'}</button>` : ''}<button class="btn ghost" data-close>Close</button></div>`);
+  if (can) $('#i-go').onclick = () => rsvpDialog(id);
 }
 function eventCard(e){
   return `<article class="ev"><h3>${esc(e.title)}</h3><p class="when">${esc(e.when_text || 'Date to be announced')}</p><p class="loc">${esc(e.location || 'Location to be announced')}</p>
    ${e.featured && e.sessions.some(s => !past(s)) ? '' : `<p class="sum">${esc(e.summary)}</p>`}<span class="tag">${e.groups.map(g => GROUPS[g]).filter(Boolean).join(', ')}</span>${e.tentative ? '<span class="tag">Planned date, may change</span>' : ''}
-   ${e.sessions.length && !e.featured ? `<ul class="dates">${e.sessions.map(s => dateRow(e, s)).join('')}</ul>` : ''}
+   ${!e.featured && e.sessions.some(s => s.rsvp_open || s.cancelled || mine(s.id)) ? `<ul class="dates">${e.sessions.map(s => dateRow(e, s)).join('')}</ul>` : ''}
    ${e.featured && e.sessions.some(s => !past(s)) ? '<div class="acts" style="margin-top:10px"><a class="btn ghost" href="#featured">See dates and RSVP</a></div>' : ''}</article>`;
 }
 function minePage(){
@@ -265,7 +292,7 @@ function doneDialog(id){
 }
 const stamp = d => new Date(d).toISOString().replace(/[-:]|\.\d+/g, '');
 const endOf = s => s.ends_at || new Date(+new Date(s.starts_at) + 36e5);
-const calLinks = (e, s) => `<a style="color:var(--green)" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE', text:e.title, dates:stamp(s.starts_at) + '/' + stamp(endOf(s)), location:e.location, details:s.label}))}">Add to Google Calendar</a>${window.PORTAL_PREVIEW ? '' : ' or <a style="color:var(--green)" href="#" id="ics">Apple or Outlook calendar</a>'}`;
+const calLinks = (e, s) => `<a style="color:var(--red)" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE', text:e.title, dates:stamp(s.starts_at) + '/' + stamp(endOf(s)), location:e.location, details:s.label}))}">Add to Google Calendar</a>${window.PORTAL_PREVIEW ? '' : ' or <a style="color:var(--red)" href="#" id="ics">Apple or Outlook calendar</a>'}`;
 function bindCal(e, s){ if ($('#ics')) $('#ics').onclick = ev => { ev.preventDefault(); const t = v => String(v).replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cabin Branch//Events//EN','BEGIN:VEVENT','UID:' + s.id + '@cabin-branch-events','DTSTAMP:' + stamp(new Date()),'DTSTART:' + stamp(s.starts_at),'DTEND:' + stamp(endOf(s)),'SUMMARY:' + t(e.title),'LOCATION:' + t(e.location),'DESCRIPTION:' + t(s.label),'END:VEVENT','END:VCALENDAR',''].join('\r\n')], {type:'text/calendar'})); a.download = e.slug + '.ics'; a.click(); }; }
 
@@ -284,7 +311,7 @@ async function peopleTab(){
   try {
     const rs = await api.residents(); if (!$('#ob') || orgTab !== 'people') return;
     $('#ob').innerHTML = `<p style="margin-top:12px">${rs.length} account${rs.length === 1 ? '' : 's'}.${rs.some(r => r.address_ok === null) ? ' Addresses can’t be checked until the official Cabin Branch address list is added, so look them over yourself.' : ''}</p><div id="om" aria-live="polite"></div>
-     <table class="stack"><thead><tr><th>Name</th><th>Address</th><th>Email</th><th></th></tr></thead><tbody>${rs.map(r => `<tr><td data-l="Name"><b>${esc(r.name)}</b>${r.blocked ? ' (blocked)' : ''}${r.committee ? '<br><span class="muted">Committee member</span>' : ''}</td><td data-l="Address">${esc(r.address)}${r.address_ok === false ? '<br><b style="color:var(--coral)">Not on the official list</b>' : ''}</td><td data-l="Email">${esc(r.email)}</td>
+     <table class="stack"><thead><tr><th>Name</th><th>Address</th><th>Email</th><th></th></tr></thead><tbody>${rs.map(r => `<tr><td data-l="Name"><b>${esc(r.name)}</b>${r.blocked ? ' (blocked)' : ''}${r.committee ? '<br><span class="muted">Committee member</span>' : ''}</td><td data-l="Address">${esc(r.address)}${r.address_ok === false ? '<br><b style="color:var(--red)">Not on the official list</b>' : ''}</td><td data-l="Email">${esc(r.email)}</td>
      <td>${r.committee ? '' : `<div class="acts" style="margin:0"><button class="btn ghost" data-pw="${esc(r.id)}">New password</button><button class="btn warn" data-block="${esc(r.id)}" data-on="${!r.blocked}">${r.blocked ? 'Unblock' : 'Block'}</button></div>`}</td></tr>`).join('')}</tbody></table>`;
   } catch(e){ $('#ob').innerHTML = `<p class="msg err">${esc(err(e))}</p>`; }
 }
@@ -318,7 +345,10 @@ function sessionDialog(e, s = {label:'', capacity:'', max_party:10}){
 main.onclick = async ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.rsvp) rsvpDialog(d.rsvp);
-  else if (d.filter) { filter = d.filter; const y = scrollY; draw(); scrollTo(0, y); $('#chip-' + filter).focus({preventScroll:true}); }
+  else if (d.info) infoDialog(d.info);
+  else if (d.layout) { layout = d.layout; keep('#lay-' + layout); }
+  else if (d.month) { month = addMonth(month, +d.month); keep('#' + b.id); }
+  else if (d.goto) { month = d.goto; keep('#m-next'); }
   else if (d.org) { orgTab = d.org; draw(); }
   else if (d.who) whoDialog(d.who);
   else if (d.date) { const x = find(d.date); sessionDialog(x.e, x.s); }
@@ -329,9 +359,7 @@ main.onclick = async ev => {
   else if (d.block) busy(b, '#om', async () => { await api.block(d.block, d.on === 'true'); await peopleTab(); });
 };
 
-// neighbors heading to the clubhouse
-$('#folk').innerHTML = [[250,392,1,'#b83f22','#f0c7a0'],[292,394,.95,'#f2b134','#8d5a3c'],[330,398,.62,'#fff3d6','#8d5a3c'],[420,386,1,'#2b5f8a','#5a3422'],[458,392,.66,'#e8795a','#5a3422'],[884,404,1,'#f2b134','#f0c7a0'],[926,404,1,'#fff3d6','#c98f66']]
- .map(([x,y,k,c,h]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-7 0-5-30H5L8 0H3L0-20-3 0Z" fill="#17271d"/><path d="M-11-28Q-13-58 0-59 13-58 11-28Z" fill="${c}"/><circle cy="-69" r="10" fill="${h}"/><path d="M-10-69Q-10-81 0-81 10-81 10-69 4-75-10-69Z" fill="#3a2418"/></g>`).join('');
+$('#menu').onclick = ev => { const on = $('#links').classList.toggle('open'); ev.target.setAttribute('aria-expanded', on); };
 boot();
 }
 </script>
