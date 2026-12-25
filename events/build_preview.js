@@ -5,7 +5,7 @@ const seed = ${seed.replace(/</g, '\\u003c')};
 const east = t => { const d = t.replace(' ', 'T'), g = new Date(d + ':00Z'), o = new Date(g.toLocaleString('en-US',{timeZone:'America/New_York'})) - new Date(g.toLocaleString('en-US',{timeZone:'UTC'})); return new Date(g - o).toISOString(); };
 let n = 0, me = null, users = []; const id = p => p + (++n), going = {};
 const evs = seed.map(e => ({id:id('e'), slug:e.slug, title:e.title, summary:e.summary, when_text:e.when, location:e.loc, groups:e.groups, sort_date:e.sort, tentative:e.tentative !== false, featured:!!e.featured, published:!e.hidden,
-  sessions:(e.sessions || []).map(([a,b,label,adults_only,capacity,rsvp_open]) => ({id:id('s'), starts_at:east(a), ends_at:east(b), label, adults_only, capacity, rsvp_open, max_party:10, cancelled:false}))}));
+  sessions:(e.sessions || []).map(([a,b,label,adults_only,capacity,rsvp_open]) => ({id:id('s'), starts_at:east(a), ends_at:b && east(b), label, adults_only, capacity, rsvp_open, max_party:10, cancelled:false}))}));
 const ses = i => evs.flatMap(e => e.sessions).find(s => s.id === i);
 const names = [['Sample Neighbor One','101 Example Street',2,0],['Sample Neighbor Two','102 Example Street',1,0],['Sample Neighbor Three','103 Example Street',3,0]];
 evs[0].sessions.forEach((s,i) => going[s.id] = names.slice(0, 3 - i % 3).map(([name,address,adults]) => ({name, address, email:'sample@example.com', adults, kids:s.adults_only ? 0 : 2})));
@@ -25,7 +25,8 @@ window.PORTAL_PREVIEW = {
   saveEvent: async p => { let e = evs.find(e => e.id === p.id); if (!e) evs.push(e = {slug:id('x'), sessions:[]}); Object.assign(e, p, {id:e.id || id('e')}); },
   saveSession: async p => { let s = ses(p.id); if (!s) evs.find(e => e.id === p.event_id).sessions.push(s = {id:id('s')}); Object.assign(s, p, {id:s.id, starts_at:east(p.start), ends_at:p.end ? east(p.end) : null, capacity:+p.capacity || null, max_party:+p.max_party}); },
 };
-document.getElementById('notice').innerHTML = '<p style="background:#f2b134;color:#17271d;padding:10px max(5vw,16px)"><b>Private preview.</b> Sample sign-ups only, and nothing you enter is saved. Create a pretend account to try the RSVP. You will also see the Organizer page, which residents never see.</p>';
+document.getElementById('notice').innerHTML = '<p style="background:#f6e3b4;color:#3a2a10;padding:10px max(5vw,16px)"><b>Private preview.</b> Sample sign-ups only, and nothing you enter is saved. Create a pretend account to try the RSVP. You will also see the Organizer page, which residents never see.</p>';
 }</script>`;
-const html = fs.readFileSync(__dirname + '/index.html', 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^>]*><\/script>\n/, '').replace('<!--PREVIEW-->', () => mock);
+const html = fs.readFileSync(__dirname + '/index.html', 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^>]*><\/script>\n/, '').replace('<!--PREVIEW-->', () => mock)
+  .replaceAll('src="logo.webp"', () => 'src="data:image/webp;base64,' + fs.readFileSync(__dirname + '/logo.webp', 'base64') + '"');
 fs.writeFileSync(process.argv[2], html);
