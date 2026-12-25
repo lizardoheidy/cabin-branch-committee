@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabin Branch events</title>
+<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It has an illustrated clubhouse at sunset, resident accounts, a My RSVPs page and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#101a15);--soft:light-dark(#fdeee2,#1b2820);--ink:light-dark(#17271d,#eef3ea);--mute:light-dark(#55645a,#a9b8ac);
+ --line:light-dark(#dcd6cc,#34453a);--green:light-dark(#1d5237,#8fd0a8);--on:light-dark(#fff,#0f1a14);--coral:light-dark(#b83f22,#ff9d7d);--band:#1d5237}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}p{margin:0}
+.in{max-width:1080px;margin:auto}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}
+header{background:var(--band);color:#fff;padding:10px max(5vw,16px)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+header b{font:700 19px Fraunces,Georgia,serif}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-inline:-12px}
+nav button{background:none;border:0;color:#fff;min-height:44px;padding:8px 12px;border-radius:8px}
+nav button[aria-current=true]{background:#fff;color:#1d5237;font-weight:700}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #f29a5c;outline-offset:2px}
+.hero{position:relative;background:#f7b58a;color:#17271d;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(300px,42vw,440px)}
+.hero .txt{position:absolute;inset:0;padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.04;max-width:12em}
+.hero p{font-size:18px;margin-top:8px;max-width:26em}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--green);background:var(--green);color:var(--on);font-weight:700;text-decoration:none;display:inline-block;text-align:center}
+.btn.ghost{background:transparent;color:var(--green)}.btn.warn{background:transparent;color:var(--coral);border-color:var(--coral)}
+.btn:disabled{opacity:.55;cursor:default}
+.feat{background:var(--soft)}
+.feat .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px 48px;align-items:start}
+.feat p{margin-top:12px}.feat dl{margin:18px 0 0}
+dl div{padding:8px 0;border-top:1px solid var(--line)}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-weight:600}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.dates li:first-child{border-top:0}
+.day{text-align:center;font:700 26px/1 Fraunces,Georgia,serif;color:var(--coral)}.day small{display:block;font:600 14px/1.3 "Public Sans",sans-serif;color:var(--ink)}
+.what b{display:block}.what span{font-size:15px;color:var(--mute)}
+.going{color:var(--green)!important;font-weight:700}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;max-width:220px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.chips button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:transparent}
+.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on);font-weight:700}
+.month{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px;border-top:2px solid var(--ink);padding-top:16px;margin-top:24px}
+.month h3{font-size:26px}
+.ev{padding:0 0 22px}.ev+.ev{border-top:1px solid var(--line);padding-top:18px}
+.ev .when{font-weight:600;color:var(--coral);margin-top:4px}.ev .loc{color:var(--mute);font-size:15px}.ev .sum{margin-top:6px;max-width:62ch}
+.tag{display:inline-block;font-size:14px;color:var(--mute);margin:8px 14px 0 0}
+.tag.hid{color:var(--coral);font-weight:700}
+.muted{color:var(--mute);font-size:15px}
+.msg{padding:10px 14px;border-radius:10px;margin-top:12px;background:var(--soft);font-weight:600}.msg.err{color:var(--coral)}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}
+input,textarea,select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+label.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:4px 0}label.ck input{width:22px;min-height:22px;height:22px;flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+dialog{border:0;border-radius:16px;padding:24px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog.wide{width:min(720px,calc(100vw - 24px))}
+dialog::backdrop{background:#0b1a11aa}
+.step{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
+.step+.step{margin-top:0}
+.step div{display:flex;align-items:center;gap:8px}.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:24px;line-height:1}
+.step output{width:36px;text-align:center;font:700 24px Fraunces,Georgia,serif}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 4px}.tabs button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent}
+.tabs button[aria-pressed=true]{background:var(--green);color:var(--on);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:14px;color:var(--mute)}
+footer{background:var(--band);color:#fff}footer p+p{margin-top:8px}
+@media(max-width:760px){.feat .in{grid-template-columns:minmax(0,1fr)}.month{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:700px){.hero svg{height:auto;aspect-ratio:1.5;margin-top:200px}.hero .txt{bottom:auto}}
+@media(max-width:600px){.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><b>Cabin Branch events</b><nav id="nav" aria-label="Main"></nav></div></header>
+<div id="notice"></div>
+<div class="hero" id="hero">
+ <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f7b58a"/><stop offset="1" stop-color="#fde3bd"/></linearGradient></defs>
+  <rect width="1200" height="440" fill="url(#sky)"/><circle cx="935" cy="215" r="74" fill="#fff3d6"/>
+  <path d="M0 330Q170 235 370 300T760 275T1200 290V440H0Z" fill="#9dbb8f"/><path d="M0 372Q260 300 560 350T1200 335V440H0Z" fill="#4f8a62"/>
+  <g><path d="M560 262 700 178 905 178 1045 262Z" fill="#7c2d1b"/><path d="M700 178 800 262H560Z" fill="#a33f26"/><rect x="584" y="262" width="436" height="112" fill="#fff6e6"/><rect x="584" y="262" width="212" height="112" fill="#f3dcbd"/>
+   <path d="M655 262 690 238 725 262Z" fill="#fff6e6"/><g fill="#ffc861"><rect x="606" y="286" width="44" height="50"/><rect x="730" y="286" width="44" height="50"/><rect x="826" y="286" width="44" height="50"/><rect x="886" y="286" width="44" height="50"/><rect x="946" y="286" width="44" height="50"/></g><rect x="668" y="290" width="44" height="84" fill="#1d5237"/><circle cx="702" cy="334" r="3.5" fill="#ffc861"/><rect x="570" y="374" width="464" height="10" fill="#d3b48e"/></g>
+  <g fill="#1d5237"><path d="M1096 398q-62-20-46-84-12-70 48-88 62 20 48 88 18 62-50 84z"/><rect x="1090" y="360" width="13" height="50" fill="#5a3422"/><path d="M500 392q-40-14-31-58-8-48 32-60 42 14 32 60 12 42-33 58z" fill="#2c6b48"/><rect x="497" y="366" width="9" height="36" fill="#5a3422"/></g>
+  <path d="M0 410Q300 368 640 396T1200 388V440H0Z" fill="#1d5237"/>
+  <g id="folk"></g>
+ </svg>
+ <div class="txt"><div class="in"><h1>What’s on in Cabin Branch in 2027</h1><p>Free and low-cost events run by your neighbors. Find one, RSVP and come along.</p></div></div>
+</div>
+<main id="main"><p class="band">Loading events…</p></main>
+<footer class="band"><div class="in"><p><b>Cabin Branch Social Committee</b></p><p>Events are for Cabin Branch residents. Dates marked “planned” may still change.</p><p>Your name, email and address are used only to manage event sign-ups, and only event organizers can see them.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<!--PREVIEW-->
+<script>
+{
+// ===== SETTINGS: the only lines to change when moving this page =====
+const SUPABASE_URL = 'https://okrdyopykvopkhuzvywa.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_grnq8lHCYLKb3y_m-X6Qgw_RIfGR3pm'; // public key; data is protected by database rules
+const CONTACT = ''; // Social Committee email shown to residents who need help; empty until it exists
+// ====================================================================
+const $ = s => document.querySelector(s), main = $('#main'), dlg = $('#dlg'), TZ = 'America/New_York';
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f = (d, o) => new Intl.DateTimeFormat('en-US', {timeZone: TZ, ...o}).format(new Date(d));
+const longDay = d => f(d, {weekday:'long', month:'long', day:'numeric'});
+const times = s => { const a = f(s.starts_at, {hour:'numeric', minute:'2-digit'}), b = s.ends_at && f(s.ends_at, {hour:'numeric', minute:'2-digit'}); return !b ? a : a.slice(-2) === b.slice(-2) ? `${a.slice(0,-3)}–${b}` : `${a}–${b}`; };
+const local = d => d ? new Intl.DateTimeFormat('sv-SE', {timeZone: TZ, dateStyle:'short', timeStyle:'short'}).format(new Date(d)).replace(' ', 'T') : '';
+const people = r => [r.adults && `${r.adults} adult${r.adults > 1 ? 's' : ''}`, r.kids && `${r.kids} kid${r.kids > 1 ? 's' : ''}`].filter(Boolean).join(' and ');
+const help = CONTACT ? `Email ${esc(CONTACT)}.` : 'Contact the Social Committee.';
+const FRIENDLY = {EMAIL_IN_USE: 'That email already has an account. Use “Sign in” instead. Committee members: use your committee site password.',
+  ADDRESS_NOT_FOUND: 'We could not find that address on the Cabin Branch list. Check the house number and street name. If it is right, ' + help.replace(/^./, c => c.toLowerCase())};
+
+// ---------- data ----------
+const live = () => {
+  if (!window.supabase) throw new Error('The site could not load. Check your internet connection and refresh the page.');
+  // own storage key, so signing in here never touches a committee-site sign-in on the same address
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: {storageKey: 'cb-events-auth'}});
+  const call = async (n, a) => { const {data, error} = await sb.rpc('portal_' + n, a); if (error) throw error; return data; };
+  return {
+    list: () => call('list'),
+    me: async () => { const {data:{session}} = await sb.auth.getSession(); if (!session) return null; const m = await call('me'); if (!m) await sb.auth.signOut({scope:'local'}); return m; },
+    signIn: async (email, password) => { const {error} = await sb.auth.signInWithPassword({email, password}); if (error) throw new Error(/invalid/i.test(error.message) ? 'Email or password is incorrect.' : error.message); },
+    register: (p_email, p_name, p_address, p_password) => call('register', {p_email, p_name, p_address, p_password}),
+    signOut: () => sb.auth.signOut({scope:'local'}),
+    password: async password => { const {error} = await sb.auth.updateUser({password}); if (error) throw error; },
+    rsvp: (p_session, p_adults, p_kids) => call('rsvp', {p_session, p_adults, p_kids}),
+    cancel: p_session => call('cancel', {p_session}),
+    attendees: p_session => call('admin_attendees', {p_session}),
+    residents: () => call('admin_residents'),
+    block: (p_resident, p_blocked) => call('admin_block', {p_resident, p_blocked}),
+    tempPassword: p_resident => call('admin_temp_password', {p_resident}),
+    saveEvent: p => call('admin_save_event', {p}),
+    saveSession: p => call('admin_save_session', {p}),
+  };
+};
+let api, events = [], me = null, view = 'events', filter = 'all', orgTab = 'events';
+const err = e => FRIENDLY[e?.message] || e?.message || 'Something went wrong. Please try again.';
+const find = id => { for (const e of events) for (const s of e.sessions) if (s.id === id) return {e, s}; return {}; };
+const mine = id => me?.rsvps.find(r => r.session_id === id);
+const past = s => new Date(s.starts_at) <= new Date();
+
+async function refresh(){ [events, me] = await Promise.all([api.list(), api.me()]); draw(); }
+async function boot(){
+  try { api = window.PORTAL_PREVIEW || live(); await refresh(); }
+  catch(e){ main.innerHTML = `<div class="band"><div class="in"><p class="msg err">The events could not load. ${esc(err(e))}</p><div class="acts"><button class="btn" id="again">Try again</button></div></div></div>`; $('#again').onclick = boot; }
+}
+
+// ---------- pages ----------
+function draw(){
+  if (view === 'org' && !me?.organizer || view === 'mine' && !me) view = 'events';
+  const tabs = [['events','Events'], ...(me ? [['mine','My RSVPs']] : []), ...(me?.organizer ? [['org','Organizer']] : []), ['account', me ? 'Account' : 'Sign in']];
+  $('#nav').innerHTML = tabs.map(([k,l]) => `<button id="nav-${k}" data-view="${k}" aria-current="${k === view}">${l}</button>`).join('');
+  $('#hero').hidden = view !== 'events';
+  ({events: eventsPage, mine: minePage, org: orgPage, account: accountPage})[view]();
+}
+$('#nav').onclick = ev => { const v = ev.target.dataset.view; if (!v) return; if (v === 'account' && !me) return authDialog(); view = v; draw(); scrollTo(0,0); };
+
+function dateRow(e, s, named){
+  const r = mine(s.id), left = s.spots_left, taken = s.capacity ? s.capacity - left : 0;
+  const open = s.rsvp_open && !s.cancelled && !past(s) && e.published;
+  let note = '', act = '';
+  if (s.cancelled) note = 'Cancelled';
+  else if (past(s)) note = r ? 'You RSVP’d for this one' : 'This date has passed';
+  else if (!s.rsvp_open) note = 'RSVP opens closer to the date';
+  else if (s.capacity) note = left ? `${left} of ${s.capacity} spots left` : 'Full';
+  if (open) act = r ? `<button class="btn ghost" data-rsvp="${s.id}">Change or cancel</button>` : `<button class="btn" data-rsvp="${s.id}" ${left === 0 ? 'disabled' : ''}>${left === 0 ? 'Full' : 'RSVP'}</button>`;
+  return `<li><div class="day"><small>${f(s.starts_at,{month:'short'})}</small>${f(s.starts_at,{day:'numeric'})}</div>
+   <div class="what"><b>${esc(named ? e.title : s.label || f(s.starts_at,{weekday:'long'}))}</b><span>${f(s.starts_at,{weekday:'short'})}, ${times(s)}${named && s.label ? ', ' + esc(s.label) : ''}${note ? '. ' + note : ''}</span>
+   ${r && !s.cancelled && !past(s) ? `<span class="going"><br>You’re going: ${people(r)}</span>` : ''}
+   ${open && s.capacity ? `<div class="bar"><i style="width:${taken / s.capacity * 100}%"></i></div>` : ''}</div>
+   <div class="do">${act}</div></li>`;
+}
+const GROUPS = {everyone:'Everyone', families:'Families and kids', adults:'Adults'};
+function eventsPage(){
+  const shown = events.filter(e => e.published), feat = shown.find(e => e.featured);
+  const upcoming = feat ? feat.sessions.filter(s => !past(s)) : [];
+  const list = shown.filter(e => filter === 'all' || e.groups.includes(filter) || e.groups.includes('everyone'));
+  const months = Map.groupBy ? Map.groupBy(list, e => e.sort_date.slice(0,7)) : list.reduce((m,e) => (m.set(e.sort_date.slice(0,7), [...(m.get(e.sort_date.slice(0,7)) || []), e]), m), new Map());
+  main.innerHTML = `${upcoming.length ? `<section class="band feat" id="featured"><div class="in"><div><h2>${esc(feat.title)}</h2><p>${esc(feat.summary)}</p>
+    <dl><div><dt>When</dt><dd>${esc(feat.when_text)}</dd></div><div><dt>Where</dt><dd>${esc(feat.location)}</dd></div></dl></div>
+    <ul class="dates">${upcoming.map(s => dateRow(feat, s)).join('')}</ul></div></section>` : ''}
+   <section class="band"><div class="in"><h2>The year ahead</h2>
+    <div class="chips" role="group" aria-label="Show events for">${[['all','All events'],['families','Families and kids'],['adults','Adults']].map(([k,l]) => `<button id="chip-${k}" data-filter="${k}" aria-pressed="${k === filter}">${l}</button>`).join('')}</div>
+    ${[...months].map(([m, es]) => `<div class="month"><h3>${f(m + '-15T12:00Z',{month:'long'})}</h3><div>${es.map(eventCard).join('')}</div></div>`).join('') || '<p class="muted">No events here yet.</p>'}
+   </div></section>`;
+}
+function eventCard(e){
+  return `<article class="ev"><h3>${esc(e.title)}</h3><p class="when">${esc(e.when_text || 'Date to be announced')}</p><p class="loc">${esc(e.location || 'Location to be announced')}</p>
+   ${e.featured && e.sessions.some(s => !past(s)) ? '' : `<p class="sum">${esc(e.summary)}</p>`}<span class="tag">${e.groups.map(g => GROUPS[g]).filter(Boolean).join(', ')}</span>${e.tentative ? '<span class="tag">Planned date, may change</span>' : ''}
+   ${e.sessions.length && !e.featured ? `<ul class="dates">${e.sessions.map(s => dateRow(e, s)).join('')}</ul>` : ''}
+   ${e.featured && e.sessions.some(s => !past(s)) ? '<div class="acts" style="margin-top:10px"><a class="btn ghost" href="#featured">See dates and RSVP</a></div>' : ''}</article>`;
+}
+function minePage(){
+  const rows = me.rsvps.map(r => ({...find(r.session_id), r})).filter(x => x.s && x.e.published).sort((a,b) => a.s.starts_at < b.s.starts_at ? -1 : 1), next = rows.filter(x => !past(x.s));
+  main.innerHTML = `<section class="band"><div class="in"><h2>My RSVPs</h2>${next.length
+    ? `<ul class="dates" style="margin-top:12px">${next.map(x => dateRow(x.e, x.s, true)).join('')}</ul>` : `<p style="margin-top:12px">You have no upcoming RSVPs.</p><div class="acts"><button class="btn" id="browse">See events</button></div>`}
+    <p class="muted" style="margin-top:18px">We don’t send reminder emails yet. Open an RSVP to add it to your calendar.</p></div></section>`;
+  if ($('#browse')) $('#browse').onclick = () => { view = 'events'; draw(); };
+}
+function accountPage(){
+  main.innerHTML = `<section class="band"><div class="in" style="max-width:520px;margin-inline:auto"><h2>Account</h2><dl style="margin-top:14px"><div><dt>Name</dt><dd>${esc(me.full_name)}</dd></div><div><dt>Email</dt><dd>${esc(me.email)}</dd></div><div><dt>Address</dt><dd>${esc(me.address)}</dd></div></dl>
+   <p class="muted">Something wrong here? ${help}</p>
+   <form id="pf"><label for="np">New password (8 or more characters)</label><input id="np" type="password" minlength="8" autocomplete="new-password" required><div id="pm" aria-live="polite"></div>
+   <div class="acts"><button class="btn">Change password</button><button type="button" class="btn ghost" id="so">Sign out</button></div></form></div></section>`;
+  $('#pf').onsubmit = async ev => { ev.preventDefault(); try { await api.password($('#np').value); $('#np').value = ''; say('#pm', 'Password changed.', 1); } catch(e){ say('#pm', err(e)); } };
+  $('#so').onclick = async () => { await api.signOut(); view = 'events'; refresh(); };
+}
+const say = (sel, t, ok) => { $(sel).innerHTML = t ? `<p class="msg ${ok ? '' : 'err'}">${esc(t)}</p>` : ''; };
+
+// ---------- dialogs ----------
+function open(html, wide){ dlg.className = wide ? 'wide' : ''; dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close()); }
+dlg.onclick = ev => { if (ev.target === dlg && !dlg.querySelector('form')) dlg.close(); };
+async function busy(btn, box, fn){ btn.disabled = true; say(box, ''); try { await fn(); } catch(e){ if ($(box)) say(box, err(e)); if (btn.isConnected) btn.disabled = false; } }
+
+function authDialog(then, mode = 'new', keep = {}){
+  const {e, s} = then ? find(then) : {};
+  open(`<h2 id="dt" style="font-size:28px">${mode === 'new' ? 'Create your account' : 'Sign in'}</h2>${s ? `<p class="muted" style="margin-top:6px">Then you can RSVP for ${esc(e.title)} on ${longDay(s.starts_at)}.</p>` : ''}
+   <div class="tabs"><button id="tab-new" data-m="new" aria-pressed="${mode === 'new'}">I’m new here</button><button id="tab-in" data-m="in" aria-pressed="${mode === 'in'}">I have an account</button></div>
+   <form id="af">${mode === 'new' ? `<label for="nm">Full name</label><input id="nm" autocomplete="name" required maxlength="100">
+    <label for="ad">Cabin Branch street address</label><input id="ad" autocomplete="street-address" required maxlength="200" placeholder="House number and street">` : ''}
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email" required value="${esc(keep.em)}">
+    <label for="pw">Password${mode === 'new' ? ' (8 or more characters)' : ''}</label><input id="pw" type="password" ${mode === 'new' ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'} required>
+    <div id="am" aria-live="polite"></div><div class="acts"><button class="btn" id="go">${mode === 'new' ? 'Create account' : 'Sign in'}</button><button type="button" class="btn ghost" data-close>Not now</button></div>
+    <p class="muted" style="margin-top:14px">${mode === 'new' ? 'One account per household is enough. Social Committee members can sign in with their committee password.' : `Forgot your password? ${help} They can give you a temporary one.`}</p></form>`);
+  dlg.querySelectorAll('[data-m]').forEach(b => b.onclick = () => authDialog(then, b.dataset.m, {em: $('#em').value}));
+  $('#af').onsubmit = ev => { ev.preventDefault(); busy($('#go'), '#am', async () => {
+    const em = $('#em').value.trim().toLowerCase(), pw = $('#pw').value;
+    if (mode === 'new') await api.register(em, $('#nm').value, $('#ad').value, pw);
+    await api.signIn(em, pw); await refresh(); dlg.close();
+    if (then && me) rsvpDialog(then);
+  }); };
+}
+
+function rsvpDialog(id){
+  const {e, s} = find(id), r = mine(id); if (!s) return;
+  if (!me) return authDialog(id);
+  const n = {adults: r?.adults || 1, kids: r?.kids || 0}, room = Math.min(s.max_party, s.capacity ? s.spots_left + (r ? r.adults + r.kids : 0) : Infinity);
+  const step = (k, l) => `<div class="step"><span id="l-${k}">${l}</span><div role="group" aria-labelledby="l-${k}"><button type="button" id="${k}-less" data-k="${k}" data-d="-1" aria-label="Fewer ${k}">−</button><output id="n-${k}">${n[k]}</output><button type="button" id="${k}-more" data-k="${k}" data-d="1" aria-label="More ${k}">+</button></div></div>`;
+  open(`<h2 id="dt" style="font-size:28px">${r ? 'Your RSVP' : 'Who’s coming?'}</h2><p style="margin-top:8px"><b>${esc(e.title)}${s.label ? ', ' + esc(s.label) : ''}</b><br>${longDay(s.starts_at)}, ${times(s)}<br>${esc(e.location)}</p>
+   ${step('adults','Adults')}${s.adults_only ? '' : step('kids','Kids')}
+   <p class="muted">${s.adults_only ? 'This date is for adults only. ' : ''}Count everyone from your household, including yourself.</p><div id="rm" aria-live="polite"></div>
+   <div class="acts"><button class="btn" id="save">${r ? 'Save changes' : 'Confirm RSVP'}</button>${r ? '<button class="btn warn" id="cx">Cancel my RSVP</button>' : ''}<button class="btn ghost" data-close>Close</button></div>${r ? `<p style="margin-top:14px">${calLinks(e,s)}</p>` : ''}`);
+  const paint = () => { for (const k of ['adults','kids']) if ($('#n-' + k)) { $('#n-' + k).textContent = n[k]; $(`#${k}-less`).disabled = n[k] <= (k === 'adults' ? 1 : 0); $(`#${k}-more`).disabled = n.adults + n.kids >= room; } };
+  paint(); bindCal(e, s);
+  dlg.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { n[b.dataset.k] += +b.dataset.d; paint(); });
+  $('#save').onclick = ev => busy(ev.target, '#rm', async () => { try { await api.rsvp(id, n.adults, n.kids); } catch(x){ await refresh(); throw x; } await refresh(); doneDialog(id); });
+  if (r) $('#cx').onclick = ev => { if (ev.target.dataset.sure) return busy(ev.target, '#rm', async () => { await api.cancel(id); await refresh(); dlg.close(); }); ev.target.dataset.sure = 1; ev.target.textContent = 'Yes, give up my spot'; };
+}
+function doneDialog(id){
+  const {e, s} = find(id), r = mine(id);
+  open(`<h2 id="dt" style="font-size:28px">You’re on the list</h2><p style="margin-top:10px"><b>${esc(e.title)}</b><br>${longDay(s.starts_at)}, ${times(s)}<br>${esc(e.location)}<br>${people(r)}</p>
+   <p style="margin-top:12px">We don’t send emails yet, so add it to your calendar. If plans change, cancel under My RSVPs so a neighbor can have the spot.</p><p style="margin-top:12px">${calLinks(e,s)}</p><div class="acts"><button class="btn" data-close>Done</button></div>`);
+  bindCal(e, s);
+}
+const stamp = d => new Date(d).toISOString().replace(/[-:]|\.\d+/g, '');
+const endOf = s => s.ends_at || new Date(+new Date(s.starts_at) + 36e5);
+const calLinks = (e, s) => `<a style="color:var(--green)" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?${esc(new URLSearchParams({action:'TEMPLATE', text:e.title, dates:stamp(s.starts_at) + '/' + stamp(endOf(s)), location:e.location, details:s.label}))}">Add to Google Calendar</a>${window.PORTAL_PREVIEW ? '' : ' or <a style="color:var(--green)" href="#" id="ics">Apple or Outlook calendar</a>'}`;
+function bindCal(e, s){ if ($('#ics')) $('#ics').onclick = ev => { ev.preventDefault(); const t = v => String(v).replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cabin Branch//Events//EN','BEGIN:VEVENT','UID:' + s.id + '@cabin-branch-events','DTSTAMP:' + stamp(new Date()),'DTSTART:' + stamp(s.starts_at),'DTEND:' + stamp(endOf(s)),'SUMMARY:' + t(e.title),'LOCATION:' + t(e.location),'DESCRIPTION:' + t(s.label),'END:VEVENT','END:VCALENDAR',''].join('\r\n')], {type:'text/calendar'})); a.download = e.slug + '.ics'; a.click(); }; }
+
+// ---------- organizer ----------
+function orgPage(){
+  main.innerHTML = `<section class="band"><div class="in"><h2>Organizer</h2><p class="muted" style="margin-top:6px">Only you can see this page.</p>
+   <div class="chips">${[['events','Events and sign-ups'],['people','Residents']].map(([k,l]) => `<button id="org-${k}" data-org="${k}" aria-pressed="${k === orgTab}">${l}</button>`).join('')}</div><div id="ob"></div></div></section>`;
+  if (orgTab === 'people') return peopleTab();
+  $('#ob').innerHTML = `<div class="acts"><button class="btn" id="newev">Add an event</button></div>${events.map(e => `<article class="ev" style="border-top:1px solid var(--line);padding-top:16px;margin-top:16px"><h3>${esc(e.title)}</h3><p class="when">${esc(e.when_text)}</p>
+    <span class="tag ${e.published ? '' : 'hid'}">${e.published ? 'Residents can see this' : 'Hidden from residents'}</span>
+    ${e.sessions.length ? `<ul class="dates">${e.sessions.map(s => `<li><div class="day"><small>${f(s.starts_at,{month:'short'})}</small>${f(s.starts_at,{day:'numeric'})}</div><div class="what"><b>${esc(s.label || f(s.starts_at,{weekday:'long'}))}</b><span>${times(s)}. ${s.cancelled ? 'Cancelled' : s.rsvp_open ? 'RSVP open' : 'RSVP not open'}${s.capacity ? `. ${s.capacity - s.spots_left} of ${s.capacity} taken` : ''}</span></div><div class="do acts" style="margin:0"><button class="btn" data-who="${s.id}">Who’s coming</button><button class="btn ghost" data-date="${s.id}">Edit date</button></div></li>`).join('')}</ul>` : ''}
+    <div class="acts"><button class="btn ghost" data-ev="${e.id}">Edit event</button><button class="btn ghost" data-add="${e.id}">Add a date</button></div></article>`).join('')}`;
+}
+async function peopleTab(){
+  $('#ob').innerHTML = '<p>Loading…</p>';
+  try {
+    const rs = await api.residents(); if (!$('#ob') || orgTab !== 'people') return;
+    $('#ob').innerHTML = `<p style="margin-top:12px">${rs.length} account${rs.length === 1 ? '' : 's'}.${rs.some(r => r.address_ok === null) ? ' Addresses can’t be checked until the official Cabin Branch address list is added, so look them over yourself.' : ''}</p><div id="om" aria-live="polite"></div>
+     <table class="stack"><thead><tr><th>Name</th><th>Address</th><th>Email</th><th></th></tr></thead><tbody>${rs.map(r => `<tr><td data-l="Name"><b>${esc(r.name)}</b>${r.blocked ? ' (blocked)' : ''}${r.committee ? '<br><span class="muted">Committee member</span>' : ''}</td><td data-l="Address">${esc(r.address)}${r.address_ok === false ? '<br><b style="color:var(--coral)">Not on the official list</b>' : ''}</td><td data-l="Email">${esc(r.email)}</td>
+     <td>${r.committee ? '' : `<div class="acts" style="margin:0"><button class="btn ghost" data-pw="${esc(r.id)}">New password</button><button class="btn warn" data-block="${esc(r.id)}" data-on="${!r.blocked}">${r.blocked ? 'Unblock' : 'Block'}</button></div>`}</td></tr>`).join('')}</tbody></table>`;
+  } catch(e){ $('#ob').innerHTML = `<p class="msg err">${esc(err(e))}</p>`; }
+}
+async function whoDialog(id){
+  const {e, s} = find(id);
+  open(`<h2 id="dt" style="font-size:28px">Who’s coming</h2><p style="margin-top:6px">${esc(e.title)}, ${longDay(s.starts_at)}</p><div id="wb"><p>Loading…</p></div><div class="acts"><button class="btn" id="copy" disabled>Copy list for a spreadsheet</button><button class="btn ghost" data-close>Close</button></div><div id="wm" aria-live="polite"></div>`, true);
+  try {
+    const a = await api.attendees(id), sum = k => a.reduce((t, r) => t + r[k], 0); if (!$('#wb')) return;
+    $('#wb').innerHTML = a.length ? `<p style="margin-top:8px"><b>${sum('adults') + sum('kids')} people</b> from ${a.length} RSVP${a.length > 1 ? 's' : ''} (${sum('adults')} adults, ${sum('kids')} kids)</p>
+     <table class="stack"><thead><tr><th>Name</th><th>Adults</th><th>Kids</th><th>Address</th><th>Email</th></tr></thead><tbody>${a.map(r => `<tr><td data-l="Name"><b>${esc(r.name)}</b></td><td data-l="Adults">${r.adults}</td><td data-l="Kids">${r.kids}</td><td data-l="Address">${esc(r.address)}</td><td data-l="Email">${esc(r.email)}</td></tr>`).join('')}</tbody></table>` : '<p style="margin-top:8px">No RSVPs yet.</p>';
+    // a leading = + - @ would run as a formula once pasted into a spreadsheet
+    const cell = v => String(v).replace(/[\t\r\n]/g, ' ').replace(/^[=+\-@]/, "'$&");
+    $('#copy').disabled = !a.length; $('#copy').onclick = async () => { try { await navigator.clipboard.writeText([['Name','Adults','Kids','Address','Email'], ...a.map(r => [r.name, r.adults, r.kids, r.address, r.email])].map(r => r.map(cell).join('\t')).join('\n')); say('#wm', 'Copied. Paste it into Google Sheets or Excel.', 1); } catch { say('#wm', 'Copying was blocked. Select the table and copy it instead.'); } };
+  } catch(x){ $('#wb').innerHTML = `<p class="msg err">${esc(err(x))}</p>`; }
+}
+const ck = (id, l, on) => `<label class="ck"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}>${l}</label>`;
+function eventDialog(e = {title:'', summary:'', when_text:'', location:'', sort_date:'', groups:['everyone'], tentative:true, published:false}){
+  open(`<h2 id="dt" style="font-size:28px">${e.id ? 'Edit event' : 'Add an event'}</h2><form id="ef"><label for="e-t">Name</label><input id="e-t" required value="${esc(e.title)}"><label for="e-s">Description</label><textarea id="e-s" rows="3">${esc(e.summary)}</textarea>
+   <label for="e-w">When, in words</label><input id="e-w" value="${esc(e.when_text)}" placeholder="Saturday, June 5, 9:00–11:00 AM"><div class="two"><div><label for="e-l">Where</label><input id="e-l" value="${esc(e.location)}"></div><div><label for="e-d">Date for sorting</label><input id="e-d" type="date" required value="${esc(e.sort_date)}"></div></div>
+   <label for="e-g">Who it’s for</label><select id="e-g">${[['everyone','Everyone'],['families','Families and kids'],['adults','Adults'],['adults,families','Some dates for adults, some for families']].map(([v,l]) => `<option value="${v}" ${v === [...e.groups].sort().join() ? 'selected' : ''}>${l}</option>`).join('')}</select>
+   ${ck('e-n','Date is planned and may change',e.tentative)}${ck('e-p','Residents can see this event',e.published)}<div id="em2" aria-live="polite"></div><div class="acts"><button class="btn" id="es">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`, true);
+  $('#ef').onsubmit = ev => { ev.preventDefault(); busy($('#es'), '#em2', async () => { await api.saveEvent({id:e.id, title:$('#e-t').value, summary:$('#e-s').value, when_text:$('#e-w').value, location:$('#e-l').value, sort_date:$('#e-d').value, groups:$('#e-g').value.split(','), tentative:$('#e-n').checked, published:$('#e-p').checked}); await refresh(); dlg.close(); }); };
+}
+function sessionDialog(e, s = {label:'', capacity:'', max_party:10}){
+  open(`<h2 id="dt" style="font-size:28px">${s.id ? 'Edit date' : 'Add a date'}</h2><p style="margin-top:6px">${esc(e.title)}</p><form id="sf"><div class="two"><div><label for="s-a">Starts</label><input id="s-a" type="datetime-local" required value="${local(s.starts_at)}"></div><div><label for="s-b">Ends</label><input id="s-b" type="datetime-local" value="${local(s.ends_at)}"></div>
+   <div><label for="s-c">Total spots (empty for no limit)</label><input id="s-c" type="number" min="1" value="${esc(s.capacity)}"></div><div><label for="s-m">Most people per household</label><input id="s-m" type="number" min="1" max="50" required value="${esc(s.max_party)}"></div></div>
+   <label for="s-l">Short label</label><input id="s-l" value="${esc(s.label)}" placeholder="Family Zumba">${ck('s-o','Adults only',s.adults_only)}${ck('s-r','RSVP is open',s.rsvp_open)}${s.id ? ck('s-x','This date is cancelled',s.cancelled) : ''}
+   ${s.id ? '<p class="muted">People who already RSVP’d are not told about changes, because the site doesn’t send emails yet. “Who’s coming” has their addresses.</p>' : ''}<div id="sm" aria-live="polite"></div><div class="acts"><button class="btn" id="ss">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`, true);
+  $('#sf').onsubmit = ev => { ev.preventDefault(); busy($('#ss'), '#sm', async () => { await api.saveSession({id:s.id, event_id:e.id, start:$('#s-a').value, end:$('#s-b').value, capacity:$('#s-c').value, max_party:$('#s-m').value, label:$('#s-l').value, adults_only:$('#s-o').checked, rsvp_open:$('#s-r').checked, cancelled:!!$('#s-x')?.checked}); await refresh(); dlg.close(); }); };
+}
+main.onclick = async ev => {
+  const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.rsvp) rsvpDialog(d.rsvp);
+  else if (d.filter) { filter = d.filter; const y = scrollY; draw(); scrollTo(0, y); $('#chip-' + filter).focus({preventScroll:true}); }
+  else if (d.org) { orgTab = d.org; draw(); }
+  else if (d.who) whoDialog(d.who);
+  else if (d.date) { const x = find(d.date); sessionDialog(x.e, x.s); }
+  else if (d.ev) eventDialog(events.find(e => e.id === d.ev));
+  else if (d.add) sessionDialog(events.find(e => e.id === d.add));
+  else if (b.id === 'newev') eventDialog();
+  else if (d.pw) busy(b, '#om', async () => { const p = await api.tempPassword(d.pw); say('#om', `Temporary password: ${p} . Pass it on, and ask them to change it under Account.`, 1); $('#om').scrollIntoView({block:'center'}); b.disabled = false; });
+  else if (d.block) busy(b, '#om', async () => { await api.block(d.block, d.on === 'true'); await peopleTab(); });
+};
+
+// neighbors heading to the clubhouse
+$('#folk').innerHTML = [[250,392,1,'#b83f22','#f0c7a0'],[292,394,.95,'#f2b134','#8d5a3c'],[330,398,.62,'#fff3d6','#8d5a3c'],[420,386,1,'#2b5f8a','#5a3422'],[458,392,.66,'#e8795a','#5a3422'],[884,404,1,'#f2b134','#f0c7a0'],[926,404,1,'#fff3d6','#c98f66']]
+ .map(([x,y,k,c,h]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-7 0-5-30H5L8 0H3L0-20-3 0Z" fill="#17271d"/><path d="M-11-28Q-13-58 0-59 13-58 11-28Z" fill="${c}"/><circle cy="-69" r="10" fill="${h}"/><path d="M-10-69Q-10-81 0-81 10-81 10-69 4-75-10-69Z" fill="#3a2418"/></g>`).join('');
+boot();
+}
+</script>
+</body>
+</html>

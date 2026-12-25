@@ -1,0 +1,10 @@
+# Resident events portal
+
+Public page where Cabin Branch residents see the 2027 events and RSVP (Zumba first). Separate from the members-only voting site in the folder above, but it uses the same Supabase project.
+
+- `index.html`: the whole site. The SETTINGS block near the bottom is all that changes when it moves to another address.
+- `db/01_portal.sql`: tables and functions. Only adds `portal_*` objects.
+- `db/seed.json`: the committee-approved events. `node db/seed_to_sql.js > db/02_seed.sql` turns it into the one-time load. After launch, edit events on the Organizer page instead.
+- `build_preview.js`: makes a stand-alone preview with sample data that saves nothing.
+
+Organizer access follows the committee site's admin setting. The site sends no email, so there is no waitlist yet.
