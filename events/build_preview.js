@@ -6,6 +6,10 @@ const east = t => { const d = t.replace(' ', 'T'), g = new Date(d + ':00Z'), o =
 let n = 0, me = null, users = []; const id = p => p + (++n), going = {};
 const evs = seed.map(e => ({id:id('e'), slug:e.slug, title:e.title, summary:e.summary, when_text:e.when, location:e.loc, groups:e.groups, sort_date:e.sort, tentative:e.tentative !== false, featured:!!e.featured, published:!e.hidden,
   sessions:(e.sessions || []).map(([a,b,label,adults_only,capacity,rsvp_open]) => ({id:id('s'), starts_at:east(a), ends_at:b && east(b), label, adults_only, capacity, rsvp_open, max_party:10, cancelled:false}))}));
+// a pretend past event, so the survey can be tried
+const old = {id:id('s'), starts_at:new Date(Date.now() - 6 * 864e5).toISOString(), ends_at:new Date(Date.now() - 6 * 864e5 + 72e5).toISOString(), label:'', adults_only:false, capacity:null, rsvp_open:false, max_party:10, cancelled:false};
+evs.push({id:id('e'), slug:'sample', title:'Sample past event', summary:'Only here so you can try the survey.', when_text:'Last week', location:'Cabin Branch Clubhouse', groups:['everyone'], sort_date:old.starts_at.slice(0,10), tentative:false, featured:false, published:true, sessions:[old]});
+const polls = [[true,5,'','yes','Sample comment: more music next time.'],[true,4,'','yes',''],[true,4,'','maybe',''],[false,null,'I didn’t know about it','yes','Sample comment: please post it earlier.'],[false,null,'The date or time didn’t work','maybe','']].map(([attended,rating,reason,again,comment]) => ({session_id:old.id, attended, rating, reason, again, comment}));
 const ses = i => evs.flatMap(e => e.sessions).find(s => s.id === i);
 const names = [['Sample Neighbor One','101 Example Street',2,0],['Sample Neighbor Two','102 Example Street',1,0],['Sample Neighbor Three','103 Example Street',3,0]];
 evs[0].sessions.forEach((s,i) => going[s.id] = names.slice(0, 3 - i % 3).map(([name,address,adults]) => ({name, address, email:'sample@example.com', adults, kids:s.adults_only ? 0 : 2})));
@@ -19,14 +23,17 @@ window.PORTAL_PREVIEW = {
   signOut: async () => { me = null; }, password: async () => {},
   rsvp: async (i, adults, kids) => { const l = (going[i] ||= []), s = ses(i), o = l.find(r => r.email === me.email); if (s.capacity && used(i) - (o ? o.adults + o.kids : 0) + adults + kids > s.capacity) fail('Not enough spots left.'); if (o) Object.assign(o, {adults, kids}); else l.push({name:me.full_name, address:me.address, email:me.email, adults, kids}); },
   cancel: async i => { going[i] = going[i].filter(r => r.email !== me.email); },
+  mySurveys: async () => copy(polls.filter(p => p.by === me.email)),
+  saveSurvey: async p => { const o = polls.find(x => x.by === me.email && x.session_id === p.session_id); o ? Object.assign(o, p) : polls.push({...p, by:me.email}); },
+  surveys: async i => copy(polls.filter(p => p.session_id === i)),
   attendees: async i => copy(going[i] || []),
   residents: async () => [...users.map(u => ({id:u.email, name:u.full_name, email:u.email, address:u.address, blocked:!!u.blocked, address_ok:null})), ...names.map(([name,address]) => ({id:name, name, email:'sample@example.com', address, blocked:false, address_ok:null}))],
   block: async (i, b) => { const u = users.find(u => u.email === i); if (u) u.blocked = b; }, tempPassword: async () => 'cabin-example',
   saveEvent: async p => { let e = evs.find(e => e.id === p.id); if (!e) evs.push(e = {slug:id('x'), sessions:[]}); Object.assign(e, p, {id:e.id || id('e')}); },
   saveSession: async p => { let s = ses(p.id); if (!s) evs.find(e => e.id === p.event_id).sessions.push(s = {id:id('s')}); Object.assign(s, p, {id:s.id, starts_at:east(p.start), ends_at:p.end ? east(p.end) : null, capacity:+p.capacity || null, max_party:+p.max_party}); },
 };
-document.getElementById('notice').innerHTML = '<p style="background:#f6e3b4;color:#3a2a10;padding:10px max(5vw,16px)"><b>Private preview.</b> Sample sign-ups only, and nothing you enter is saved. Create a pretend account to try the RSVP. You will also see the Organizer page, which residents never see.</p>';
+document.getElementById('notice').innerHTML = '<p style="background:#f6e3b4;color:#3a2a10;padding:10px max(5vw,16px)"><b>Private preview.</b> Sample sign-ups only, and nothing you enter is saved. Create a pretend account to try the RSVP and the survey. You will also see the Organizer page, which residents never see.</p>';
 }</script>`;
 const html = fs.readFileSync(__dirname + '/index.html', 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^>]*><\/script>\n/, '').replace('<!--PREVIEW-->', () => mock)
-  .replaceAll('src="logo.webp"', () => 'src="data:image/webp;base64,' + fs.readFileSync(__dirname + '/logo.webp', 'base64') + '"');
+  .replace(/src="(logo|homes)\.webp"/g, (_, n) => 'src="data:image/webp;base64,' + fs.readFileSync(`${__dirname}/${n}.webp`, 'base64') + '"');
 fs.writeFileSync(process.argv[2], html);
