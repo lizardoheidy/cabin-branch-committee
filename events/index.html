@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cabin Branch events</title>
-<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It opens with the HOA website menu and a picture card for each event, then a month calendar. It has resident accounts, a My RSVPs page, a short survey after each event and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
+<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It opens with the HOA website menu and a picture card for each event, then a month calendar. It has resident accounts, a My RSVPs page, a short survey after each event, a resident photo gallery with likes and comments and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap">
@@ -71,6 +71,11 @@ dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12p
 .big h3{font-size:28px}.big .cb,.card:last-child:nth-child(even) .cb{justify-content:center}.big .btn,.card:last-child:nth-child(even) .btn{margin-top:0}
 .pager{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}.pager button{width:50px;height:50px;border-radius:50%;border:1px solid var(--red);background:#fff;color:var(--red);font-size:28px;line-height:1}.pager button:hover:enabled{background:var(--red);color:#fff}.pager button:disabled{opacity:.35;cursor:default}
 @media(min-width:1000px){.duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}.pic{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left}.pic:hover{border-color:var(--red)}
+.pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}.pt{display:block;padding:10px 14px 12px}.pt b,.pt small{display:block}.pt b{font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt small{font-size:15px;color:var(--mute);margin-top:2px}
+.shot{position:relative;background:#1f1412}.shot img{display:block;width:100%;height:auto;min-height:200px;max-height:min(56vh,520px);object-fit:contain}.shot button{position:absolute;top:calc(50% - 24px);width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--red);font-size:28px;line-height:1}.shot .pv{left:12px}.shot .nx{right:12px}
+.cmt{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.cmt p{overflow-wrap:anywhere;white-space:pre-line}.cmt button{flex:none;background:none;border:0;min-height:44px;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.rev p{margin-top:8px;overflow-wrap:anywhere}.rev .acts{margin-top:10px}
 .mh{margin:28px 0 10px;font-size:22px}.more{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .more button{display:flex;gap:14px;align-items:center;width:100%;height:100%;padding:0 12px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden}.more button:hover{border-color:var(--red)}
 .more img{width:92px;height:100%;min-height:84px;object-fit:cover;flex:none}.more b,.more small{display:block}.more b{line-height:1.25}.more small{font-size:15px;color:var(--mute);margin-top:3px}
@@ -115,7 +120,7 @@ footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))
 .bar2 select,.who{width:100%}}
 @media(max-width:760px),(min-width:1000px){.cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}}
 @media(max-width:700px){.more{grid-template-columns:minmax(0,1fr)}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
-@media(max-width:560px){.cards{gap:12px}.card.big,.card:not(.big):last-child:nth-child(even){display:flex}.big .cp img{min-height:0}.cp img{height:104px}.cb{padding:12px 12px 14px}.cb h3{font-size:18px}.big h3{font-size:26px}.cb .btn{width:100%;padding-inline:10px}.card:not(.big) p{font-size:15px;line-height:1.4}.duo{gap:36px}}
+@media(max-width:560px){.pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pt{padding:8px 10px 10px}.cards{gap:12px}.card.big,.card:not(.big):last-child:nth-child(even){display:flex}.big .cp img{min-height:0}.cp img{height:104px}.cb{padding:12px 12px 14px}.cb h3{font-size:18px}.big h3{font-size:26px}.cb .btn{width:100%;padding-inline:10px}.card:not(.big) p{font-size:15px;line-height:1.4}.duo{gap:36px}}
 @media(max-width:600px){body{font-size:16px}dialog{padding:22px 20px}.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}.dates .do:empty{display:none}.res{grid-template-columns:96px minmax(0,1fr) 28px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -131,7 +136,7 @@ footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))
 <footer class="band"><div class="in">
  <div><h2>On Site Office</h2><p>Toni Szajna, AMS, PCAM<br>22201 Fulmer Avenue<br>Clarksburg, MD 20871<br>Phone: 301-540-6010</p></div>
  <div><h2>Managed By</h2><p>The Management Group Associates, Inc.<br>20440 Century Boulevard, Suite 100<br>Germantown, MD 20874<br>Phone: 301-948-6666</p></div>
- <div><h2>About these events</h2><p>Run by the Cabin Branch Social Committee for Cabin Branch residents. Dates marked “planned” may still change. Your name, email and address are used only to manage sign-ups, and only event organizers can see them.</p></div></div></footer>
+ <div><h2>About these events</h2><p>Run by the Cabin Branch Social Committee for Cabin Branch residents. Dates marked “planned” may still change. Your name, email and address are used only to manage sign-ups, and only event organizers can see them. If you share a photo or comment, signed-in neighbors see your first name and last initial.</p></div></div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -161,6 +166,7 @@ const live = () => {
   // own storage key, so signing in here never touches a committee-site sign-in on the same address
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth: {storageKey: 'cb-events-auth'}});
   const call = async (n, a) => { const {data, error} = await sb.rpc('portal_' + n, a); if (error) throw error; return data; };
+  const bucket = sb.storage.from('portal-photos'), wipe = p => bucket.remove([p.path + '.jpg', p.path + '-s.jpg']);   // the record is already closed, so a failed wipe never shows the photo again
   return {
     list: () => call('list'),
     me: async () => { const {data:{session}} = await sb.auth.getSession(); if (!session) return null; const m = await call('me'); if (!m) await sb.auth.signOut({scope:'local'}); return m; },
@@ -179,9 +185,22 @@ const live = () => {
     tempPassword: p_resident => call('admin_temp_password', {p_resident}),
     saveEvent: p => call('admin_save_event', {p}),
     saveSession: p => call('admin_save_session', {p}),
+    gallery: () => call('gallery'),
+    photoUrls: async names => { if (!names.length) return {}; const {data, error} = await bucket.createSignedUrls(names, 7200); if (error) throw error; return Object.fromEntries(data.filter(x => x.signedUrl).map(x => [x.path, x.signedUrl])); },
+    addPhoto: async (big, small, p) => {
+      const {data:{session}} = await sb.auth.getSession(); if (!session) throw new Error('Please sign in again to share photos.');
+      const path = `${session.user.id}/${crypto.randomUUID()}`;
+      for (const [n, b] of [['.jpg', big], ['-s.jpg', small]]) { const {error} = await bucket.upload(path + n, b, {contentType:'image/jpeg', cacheControl:'31536000'}); if (error) throw new Error('A photo did not upload. Please try again.'); }
+      return call('photo_add', {p:{...p, path}});
+    },
+    like: (p_photo, p_on) => call('photo_like', {p_photo, p_on}),
+    comment: (p_photo, p_body) => call('photo_comment', {p_photo, p_body}),
+    hideComment: p_comment => call('comment_hide', {p_comment}),
+    removePhoto: async p => { await call('photo_remove', {p_photo:p.id}); await wipe(p); },
+    reviewPhoto: async (p, p_ok) => { await call('admin_photo', {p_photo:p.id, p_ok}); if (!p_ok) await wipe(p); },
   };
 };
-let api, events = [], me = null, answers = [], view = 'events', filter = 'all', at = 0, month = '', orgTab = 'events';
+let api, events = [], me = null, answers = [], view = 'events', filter = 'all', at = 0, month = '', orgTab = 'events', photos = [], locked = true, urls = {}, shownPhotos = 24;
 const err = e => FRIENDLY[e?.message] || e?.message || 'Something went wrong. Please try again.';
 const find = id => { for (const e of events) for (const s of e.sessions) if (s.id === id) return {e, s}; return {}; };
 const mine = id => me?.rsvps.find(r => r.session_id === id);
@@ -192,7 +211,9 @@ const surveyable = () => events.filter(e => e.published).flatMap(e => e.sessions
 const answered = id => answers.find(a => a.session_id === id);
 const inFilter = (e, s) => filter === 'all' || e.groups.includes('everyone') || (s && e.groups.length > 1 ? filter === (s.adults_only ? 'adults' : 'families') : e.groups.includes(filter));
 
-async function refresh(){ [events, me] = await Promise.all([api.list(), api.me()]); answers = me ? await api.mySurveys() : []; draw(); }
+async function refresh(){ [events, me] = await Promise.all([api.list(), api.me()]); answers = me ? await api.mySurveys() : []; await loadPhotos(); draw(); }
+// the gallery must never keep the events from showing
+async function loadPhotos(){ try { const g = await api.gallery(); photos = g.photos; locked = g.locked; const need = photos.map(p => p.path + '-s.jpg').filter(n => !urls[n]); if (need.length) Object.assign(urls, await api.photoUrls(need)); } catch { photos = []; locked = !me; } }
 async function boot(){
   try { api = window.PORTAL_PREVIEW || live(); await refresh(); }
   catch(e){ main.innerHTML = `<div class="band"><div class="in"><p class="msg err">The events could not load. ${esc(err(e))}</p><div class="acts"><button class="btn" id="again">Try again</button></div></div></div>`; $('#again').onclick = boot; }
@@ -201,9 +222,10 @@ async function boot(){
 // ---------- pages ----------
 function draw(){
   if (view === 'org' && !me?.organizer || view === 'mine' && !me) view = 'events';
-  const tabs = [['events','Events'], ...(me ? [['mine','My RSVPs']] : []), ['surveys','Surveys'], ...(me?.organizer ? [['org','Organizer']] : []), ['account', me ? 'Account' : 'Sign in']];
+  const waiting = me?.organizer ? photos.filter(p => p.status === 'waiting').length : 0;
+  const tabs = [['events','Events'], ['gallery','Gallery'], ...(me ? [['mine','My RSVPs']] : []), ['surveys','Surveys'], ...(me?.organizer ? [['org','Organizer' + (waiting ? ` (${waiting})` : '')]] : []), ['account', me ? 'Account' : 'Sign in']];
   $('#nav').innerHTML = tabs.map(([k,l]) => `<button id="nav-${k}" data-view="${k}" aria-current="${k === view}">${l}</button>`).join('');
-  ({events: eventsPage, mine: minePage, surveys: surveysPage, org: orgPage, account: accountPage})[view]();
+  ({events: eventsPage, gallery: galleryPage, mine: minePage, surveys: surveysPage, org: orgPage, account: accountPage})[view]();
 }
 $('#nav').onclick = ev => { const v = ev.target.dataset.view; if (!v) return; if (v === 'account' && !me) return authDialog(); view = v; draw(); scrollTo(0,0); };
 
@@ -291,7 +313,8 @@ function eventsPage(){
     <div><div class="bar2"><h2>The year ahead</h2><div class="who"><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
      <div class="cards">${list.slice(n, n + PER_PAGE).map(eventCard).join('') || '<p class="muted">No events here yet.</p>'}</div>
      ${last ? `<div class="pager" role="group" aria-label="More events"><button id="ev-prev" data-page="-1" aria-label="Earlier events" ${n ? '' : 'disabled'}>‹</button><span aria-live="polite">${n + 1}–${n + PER_PAGE} of ${list.length} events</span><button id="ev-next" data-page="1" aria-label="Later events" ${n < last ? '' : 'disabled'}>›</button></div>` : ''}</div>
-    <div><div class="bar2"><h2>Calendar</h2></div>${calendar(shown)}</div></div></section>`;
+    <div><div class="bar2"><h2>Calendar</h2></div>${calendar(shown)}</div></div></section>
+   <section class="band alt"><div class="in" style="max-width:1400px"><div class="bar2"><h2>Photo gallery</h2>${seen().length ? '<button class="btn ghost" id="g-all">See all photos</button>' : ''}</div>${seen().length ? `<div class="pics">${seen().slice(0, 4).map(photoTile).join('')}</div>` : galleryNote()}</div></section>`;
   $('#who').onchange = ev => { filter = ev.target.value; at = 0; keep('#who'); };
 }
 function eventDetails(id){
@@ -343,6 +366,70 @@ function accountPage(){
 }
 const say = (sel, t, ok) => { $(sel).innerHTML = t ? `<p class="msg ${ok ? '' : 'err'}">${esc(t)}</p>` : ''; };
 
+// ---------- photo gallery ----------
+const canPost = () => me && !me.blocked;
+const seen = () => photos.filter(p => p.status === 'approved');
+const photoTile = p => `<button type="button" class="pic" data-photo="${p.id}"><img src="${esc(urls[p.path + '-s.jpg'])}" alt="${esc(p.caption || (p.event ? 'Photo from ' + p.event : 'Neighborhood photo'))}" loading="lazy"><span class="pt">${p.status === 'waiting' ? '<b>Waiting for approval</b>' : `<b>${esc(p.caption || p.event || 'Cabin Branch')}</b><small>${p.likes} like${p.likes === 1 ? '' : 's'}${canPost() ? `, ${p.comments.length} comment${p.comments.length === 1 ? '' : 's'}` : ''}</small>`}</span></button>`;
+const galleryNote = () => locked ? '<p>The photos could not load. Please refresh the page.</p>' : '<p>No photos yet. Be the first to share one from the neighborhood.</p><div class="acts"><button class="btn" data-share="1">Share photos</button></div>';
+function galleryPage(){
+  const mineWaiting = photos.filter(p => p.status === 'waiting' && p.mine), l = seen();
+  main.innerHTML = `<section class="band"><div class="in" style="max-width:1400px"><div class="bar2"><div><h2>Photo gallery</h2><p class="sub">Moments from Cabin Branch, shared by neighbors.</p></div>${!locked && l.length + mineWaiting.length ? '<button class="btn" data-share="1">Share photos</button>' : ''}</div>
+   ${mineWaiting.length ? `<h3 style="margin-bottom:6px">Your photos waiting for approval</h3><p class="muted" style="margin-bottom:14px">Only you and the organizers can see these for now.</p><div class="pics" style="margin-bottom:36px">${mineWaiting.map(photoTile).join('')}</div>` : ''}
+   ${l.length ? `<div class="pics">${l.slice(0, shownPhotos).map(photoTile).join('')}</div>${l.length > shownPhotos ? '<div class="acts" style="justify-content:center"><button class="btn ghost" id="g-more">Show more photos</button></div>' : ''}` : mineWaiting.length ? '<p>No approved photos yet.</p>' : galleryNote()}</div></section>`;
+}
+async function photoDialog(id){
+  const p = photos.find(x => x.id === id); if (!p) return dlg.close();
+  const l = seen(), i = l.indexOf(p), can = p.mine || me?.organizer, big = p.path + '.jpg';
+  open(`<div class="shot"><img id="ph" src="${esc(urls[big] || urls[p.path + '-s.jpg'])}" alt="${esc(p.caption || (p.event ? 'Photo from ' + p.event : 'Neighborhood photo'))}">${i > 0 ? `<button class="pv" data-to="${l[i - 1].id}" aria-label="Newer photo">‹</button>` : ''}${i >= 0 && i < l.length - 1 ? `<button class="nx" data-to="${l[i + 1].id}" aria-label="Older photo">›</button>` : ''}</div>
+   <div class="ebody"><h2 id="dt" style="font-size:26px;overflow-wrap:anywhere">${esc(p.caption || p.event || 'Cabin Branch')}</h2><p class="muted" style="margin-top:4px">${[p.caption && p.event && esc(p.event), p.by && 'Shared by ' + esc(p.by), f(p.created_at, {month:'long', day:'numeric', year:'numeric'})].filter(Boolean).join('. ')}</p>
+   ${p.status === 'waiting' ? '<p class="msg">Waiting for approval. Nobody else can see it yet, except the organizers.</p>' : `<div class="acts" style="margin-top:14px"><button class="btn ${p.liked ? '' : 'ghost'}" id="lk" aria-pressed="${p.liked}">${p.liked ? '♥ Liked' : '♡ Like'}</button><span style="align-self:center">${p.likes} like${p.likes === 1 ? '' : 's'}</span></div>
+    ${canPost() ? `<h3 style="margin:24px 0 8px;font-size:21px">Comments</h3>${p.comments.map(c => `<div class="cmt"><p><b>${esc(c.by)}</b> <span class="muted">${f(c.created_at, {month:'short', day:'numeric'})}</span><br>${esc(c.body)}</p>${c.mine || me.organizer ? `<button data-cx="${c.id}" aria-label="Delete the comment by ${esc(c.by)}">Delete</button>` : ''}</div>`).join('') || '<p class="muted">No comments yet.</p>'}
+    <form id="cf"><label for="cb">Add a comment</label><textarea id="cb" rows="2" maxlength="500" required></textarea><p class="muted">Signed-in neighbors see your first name and last initial.</p><div class="acts" style="margin-top:10px"><button class="btn" id="cs">Post comment</button></div></form>` : me ? '' : '<p style="margin-top:16px">Sign in to like this photo, or to read and write comments.</p><div class="acts" style="margin-top:10px"><button class="btn ghost" id="p-in">Sign in</button></div>'}`}
+   <div id="pm2" aria-live="polite"></div><div class="acts">${p.status === 'waiting' && me?.organizer ? '<button class="btn" id="p-ok">Approve</button>' : ''}${can ? '<button class="btn warn" id="p-rm">Delete photo</button>' : ''}<button class="btn ghost" data-close>Close</button></div></div>`, 'wide evd');
+  const again = async () => { await loadPhotos(); draw(); photoDialog(id); };
+  dlg.querySelectorAll('[data-to]').forEach(b => b.onclick = () => photoDialog(b.dataset.to));
+  if ($('#p-in')) $('#p-in').onclick = () => authDialog(null, 'in');
+  if ($('#lk')) $('#lk').onclick = ev => me ? busy(ev.target, '#pm2', async () => { await api.like(id, !p.liked); await again(); $('#lk')?.focus(); }) : authDialog();
+  if ($('#cf')) $('#cf').onsubmit = ev => { ev.preventDefault(); busy($('#cs'), '#pm2', async () => { await api.comment(id, $('#cb').value); await again(); $('#cb')?.focus(); }); };
+  dlg.querySelectorAll('[data-cx]').forEach(b => b.onclick = () => sure(b, 'Yes, delete', () => busy(b, '#pm2', async () => { await api.hideComment(b.dataset.cx); await again(); })));
+  if ($('#p-ok')) $('#p-ok').onclick = ev => busy(ev.target, '#pm2', async () => { await api.reviewPhoto(p, true); await again(); });
+  if ($('#p-rm')) $('#p-rm').onclick = ev => sure(ev.target, 'Yes, delete this photo', () => busy(ev.target, '#pm2', async () => { await api.removePhoto(p); await loadPhotos(); draw(); dlg.close(); }));
+  if (!urls[big]) try { Object.assign(urls, await api.photoUrls([big])); const im = $('#ph'), n = new Image(); n.onload = () => { if (im?.isConnected) im.src = n.src; }; n.src = urls[big]; } catch {}   // the small copy stays on screen
+}
+function sure(b, text, fn){ if (b.dataset.sure) return fn(); b.dataset.sure = 1; b.textContent = text; }
+// Smaller copy made on the resident's device. Drawing it again also drops hidden details such as where the photo was taken.
+async function shrink(file){
+  const im = new Image(), u = URL.createObjectURL(file); im.src = u;
+  try { await im.decode(); } catch { throw new Error(`“${file.name}” can’t be opened here. Please use a JPEG or PNG photo.`); }
+  const make = (max, q) => new Promise((ok, no) => { const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+    c.toBlob(b => b ? ok(b) : no(new Error('This photo could not be prepared. Please try another one.')), 'image/jpeg', q); });
+  try { return [await make(1800, .84), await make(640, .78)]; } finally { URL.revokeObjectURL(u); }
+}
+function shareDialog(){
+  if (!me) return authDialog();
+  const done = new Set();
+  open(`<h2 id="dt" style="font-size:30px">Share photos</h2><p style="margin-top:8px">${me.organizer ? 'You’re an organizer, so your photos appear right away.' : 'An organizer looks at every photo before it appears on the site.'}</p><form id="gf">
+   <label for="g-f">Photos (up to 10 at a time)</label><input id="g-f" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+   <label for="g-e">Which event is it from?</label><select id="g-e"><option value="">Another moment in Cabin Branch</option>${events.filter(e => e.published).map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('')}</select>
+   <label for="g-c">Caption (optional)</label><input id="g-c" maxlength="200">
+   <label class="ck" style="align-items:flex-start;margin-top:14px"><input type="checkbox" id="g-k" required><span>I agree that these photos can be used on the Cabin Branch website, where anyone with the link can see them. I have permission from the people in them, and from a parent for any child.</span></label>
+   <p class="muted">Signed-in neighbors see your first name and last initial. You can sign in and delete your photos at any time, even after they’re approved.</p>
+   <div id="gm" aria-live="polite"></div><div class="acts"><button class="btn" id="gs">Send photos</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`);
+  $('#gf').onsubmit = ev => { ev.preventDefault(); busy($('#gs'), '#gm', async () => {
+    const files = [...$('#g-f').files], p = {event_id:$('#g-e').value, caption:$('#g-c').value.trim(), agreed:$('#g-k').checked};
+    if (files.length > 10) throw new Error('Please choose up to 10 photos at a time.');
+    for (const [i, file] of files.entries()) { if (done.has(file)) continue; if ($('#gm')) say('#gm', `Sending photo ${i + 1} of ${files.length}…`, 1); const [big, small] = await shrink(file); await api.addPhoto(big, small, p); done.add(file); }
+    await loadPhotos(); if (view !== 'gallery') view = 'gallery'; draw();
+    open(`<h2 id="dt" style="font-size:30px">Thank you</h2><p style="margin-top:10px">${me.organizer ? 'Your photos are in the gallery.' : 'We got your photos. They’ll show in the gallery once an organizer approves them.'}</p><div class="acts"><button class="btn" data-close>Done</button></div>`); }); };
+}
+function photosTab(){
+  const w = photos.filter(p => p.status === 'waiting'), cs = photos.flatMap(p => p.comments.map(c => ({p, c}))).sort((a,b) => a.c.created_at < b.c.created_at ? 1 : -1).slice(0, 20);
+  $('#ob').innerHTML = `<div id="om" aria-live="polite"></div><h3 style="margin-top:20px">Waiting for your approval</h3>${w.length ? `<div class="pics" style="margin-top:14px">${w.map(p => `<div class="rev">${photoTile(p)}<p><b>${esc(p.by)}</b>${p.event ? '<br>' + esc(p.event) : ''}${p.caption ? '<br>' + esc(p.caption) : ''}</p><div class="acts"><button class="btn" data-ok="${p.id}">Approve</button><button class="btn warn" data-no="${p.id}">Don’t approve</button></div></div>`).join('')}</div>` : '<p style="margin-top:8px">Nothing is waiting.</p>'}
+   <p class="muted" style="margin-top:14px">Photos you don’t approve are deleted. To take down an approved photo, open it in the gallery.</p>
+   <h3 style="margin-top:32px">Latest comments</h3>${cs.map(({p, c}) => `<div class="cmt"><p><b>${esc(c.by)}</b> <span class="muted">${f(c.created_at, {month:'short', day:'numeric'})}</span><br>${esc(c.body)}</p><button data-photo="${p.id}">See photo</button></div>`).join('') || '<p style="margin-top:8px">No comments yet.</p>'}`;
+}
+
 // ---------- dialogs ----------
 function open(html, wide){ dlg.className = wide === true ? 'wide' : wide || ''; dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close()); }
 dlg.onclick = ev => { if (ev.target === dlg && !dlg.querySelector('form')) dlg.close(); };
@@ -350,7 +437,7 @@ async function busy(btn, box, fn){ btn.disabled = true; say(box, ''); try { awai
 
 function authDialog(then, mode = 'new', keep = {}, survey){
   const {e, s} = then ? find(then) : {};
-  open(`<div class="au"><div class="side"><img src="homes.webp" alt=""><div><h3>Your neighborhood, all year</h3><p>One account for your household to RSVP for events, change your plans and share feedback.</p></div></div><div class="form"><img class="lg" src="logo.webp" width="402" height="279" alt="Cabin Branch">
+  open(`<div class="au"><div class="side"><img src="homes.webp" alt=""><div><h3>Your neighborhood, all year</h3><p>One account for your household to RSVP for events, share photos and give feedback.</p></div></div><div class="form"><img class="lg" src="logo.webp" width="402" height="279" alt="Cabin Branch">
    <h2 id="dt" style="font-size:32px">${mode === 'new' ? 'Create your account' : 'Sign in'}</h2>${s ? `<p class="muted" style="margin-top:6px">Then you can ${survey ? 'answer the survey about' : 'RSVP for'} ${esc(e.title)} on ${longDay(s.starts_at)}.</p>` : ''}
    <div class="tabs"><button id="tab-new" data-m="new" aria-pressed="${mode === 'new'}">I’m new here</button><button id="tab-in" data-m="in" aria-pressed="${mode === 'in'}">I have an account</button></div>
    <form id="af">${mode === 'new' ? `<label for="nm">Full name</label><input id="nm" autocomplete="name" required maxlength="100">
@@ -398,8 +485,9 @@ function bindCal(e, s){ if ($('#ics')) $('#ics').onclick = ev => { ev.preventDef
 // ---------- organizer ----------
 function orgPage(){
   main.innerHTML = `<section class="band"><div class="in"><h2>Organizer</h2><p class="muted" style="margin-top:6px">Only you can see this page.</p>
-   <div class="chips">${[['events','Events and sign-ups'],['people','Residents']].map(([k,l]) => `<button id="org-${k}" data-org="${k}" aria-pressed="${k === orgTab}">${l}</button>`).join('')}</div><div id="ob"></div></div></section>`;
+   <div class="chips">${[['events','Events and sign-ups'],['photos',`Photos${photos.some(p => p.status === 'waiting') ? ` (${photos.filter(p => p.status === 'waiting').length} to approve)` : ''}`],['people','Residents']].map(([k,l]) => `<button id="org-${k}" data-org="${k}" aria-pressed="${k === orgTab}">${l}</button>`).join('')}</div><div id="ob"></div></div></section>`;
   if (orgTab === 'people') return peopleTab();
+  if (orgTab === 'photos') return photosTab();
   $('#ob').innerHTML = `<div class="acts"><button class="btn" id="newev">Add an event</button></div>${events.map(e => `<article class="ev" style="border-top:1px solid var(--line);padding-top:16px;margin-top:16px"><h3>${esc(e.title)}</h3><p class="when">${esc(e.when_text)}</p>
     <span class="tag ${e.published ? '' : 'hid'}">${e.published ? 'Residents can see this' : 'Hidden from residents'}</span>
     ${e.sessions.length ? `<ul class="dates">${e.sessions.map(s => `<li><div class="day"><small>${f(s.starts_at,{month:'short'})}</small>${f(s.starts_at,{day:'numeric'})}</div><div class="what"><b>${esc(s.label || f(s.starts_at,{weekday:'long'}))}</b><span>${times(s)}. ${s.cancelled ? 'Cancelled' : s.rsvp_open ? 'RSVP open' : 'RSVP not open'}${s.capacity ? `. ${s.capacity - s.spots_left} of ${s.capacity} taken` : ''}</span></div><div class="do acts" style="margin:0">${ended(s) ? `<button class="btn" data-res="${s.id}">Survey answers</button>` : ''}<button class="btn ${ended(s) ? 'ghost' : ''}" data-who="${s.id}">Who’s coming</button><button class="btn ghost" data-date="${s.id}">Edit date</button></div></li>`).join('')}</ul>` : ''}
@@ -451,6 +539,13 @@ main.onclick = async ev => {
   else if (d.page) { at = Math.max(0, at + d.page * PER_PAGE); keep('#' + b.id); if ($('#all').getBoundingClientRect().top < 0) $('#all').scrollIntoView(); if (document.activeElement === document.body) $('.pager button:enabled')?.focus({preventScroll:true}); }
   else if (d.month) { month = addMonth(month, +d.month); keep('#' + b.id); }
   else if (d.goto) { month = d.goto; keep('#m-next'); }
+  else if (d.photo) photoDialog(d.photo);
+  else if (d.share) shareDialog();
+  else if (d.signin) authDialog(null, 'in');
+  else if (b.id === 'g-all') { view = 'gallery'; draw(); scrollTo(0,0); }
+  else if (b.id === 'g-more') { shownPhotos += 24; const y = scrollY; draw(); scrollTo(0, y); }
+  else if (d.ok) busy(b, '#om', async () => { await api.reviewPhoto(photos.find(p => p.id === d.ok), true); await loadPhotos(); draw(); });
+  else if (d.no) sure(b, 'Yes, delete it', () => busy(b, '#om', async () => { await api.reviewPhoto(photos.find(p => p.id === d.no), false); await loadPhotos(); draw(); }));
   else if (d.org) { orgTab = d.org; draw(); }
   else if (d.who) whoDialog(d.who);
   else if (d.date) { const x = find(d.date); sessionDialog(x.e, x.s); }
