@@ -63,13 +63,14 @@ dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12p
 .chips button{min-height:46px;padding:8px 18px;border-radius:4px;border:1px solid var(--line);background:#fff;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .ask{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:center;padding:14px max(5vw,18px);background:var(--soft)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.cp img{display:block;width:100%;height:250px;object-fit:cover}.cb{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
-.cb h3{font-size:28px}.cb p{margin-top:6px}.cb .cw{font-weight:600;font-size:18px}.cb .btn{margin-top:auto}.cb p:last-of-type{margin-bottom:18px}
-.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}.big .cp,.big .cb{align-self:stretch}.big .cp img{height:100%;min-height:270px;object-fit:contain}
-.big h3{font-size:36px}.big .cb{border-left:1px solid var(--line);justify-content:center}.big .cb .btn{margin-top:0}
-.card:not(.big):last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.card:not(.big):last-child:nth-child(even) .cb{justify-content:center}.card:not(.big):last-child:nth-child(even) .btn{margin-top:0}
-.card:not(.big):last-child:nth-child(even) .cp img{height:100%;min-height:250px}
+.duo{max-width:1400px;display:grid;gap:44px}.duo>div>.bar2{min-height:48px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cp img{display:block;width:100%;height:150px;object-fit:cover}.cb{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.cb h3{font-size:22px}.cb p{margin-top:4px}.cb .cw{font-weight:600}.cb .btn{margin-top:auto}.cb p:last-of-type{margin-bottom:14px}
+.card.big,.card:not(.big):last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.big .cp{display:flex;align-items:center}.big .cp img{height:100%;min-height:190px;object-fit:contain}.big .cp img[src*="svg"],.big .cp img[src*="story"],.card:not(.big):last-child:nth-child(even) .cp img{height:100%;object-fit:cover}
+.big h3{font-size:28px}.big .cb,.card:last-child:nth-child(even) .cb{justify-content:center}.big .btn,.card:last-child:nth-child(even) .btn{margin-top:0}
+.pager{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}.pager button{width:50px;height:50px;border-radius:50%;border:1px solid var(--red);background:#fff;color:var(--red);font-size:28px;line-height:1}.pager button:hover:enabled{background:var(--red);color:#fff}.pager button:disabled{opacity:.35;cursor:default}
+@media(min-width:1000px){.duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 .mh{margin:28px 0 10px;font-size:22px}.more{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .more button{display:flex;gap:14px;align-items:center;width:100%;height:100%;padding:0 12px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden}.more button:hover{border-color:var(--red)}
 .more img{width:92px;height:100%;min-height:84px;object-fit:cover;flex:none}.more b,.more small{display:block}.more b{line-height:1.25}.more small{font-size:15px;color:var(--mute);margin-top:3px}
@@ -111,9 +112,10 @@ footer{background:var(--dark);color:#fff;font-size:16px}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 56px}footer h2{font-size:22px;margin-bottom:10px}footer a{color:#fff}
 @media(max-width:980px){.hoa .in{grid-template-columns:minmax(0,1fr) auto auto;gap:10px 12px}.hoa img{width:104px}.hoa .btn{padding:8px 12px;font-size:14px}#menu{display:block}.hoa ul{display:none;grid-column:1/-1;order:9}.hoa ul.open{display:block}.hoa li a{padding:12px 4px;font-size:16px;border-bottom:1px solid #ded6d3}}
 @media(max-width:760px){.au{grid-template-columns:minmax(0,1fr)}.au .side{display:none}.au .form{padding:22px 20px 26px}
-.cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}.bar2 select,.who{width:100%}}
-@media(max-width:900px){.card.big{grid-template-columns:minmax(0,1fr)}.big .cb{border-left:0}.big .cp img{min-height:0;height:auto}}
-@media(max-width:700px){.card:not(.big):last-child:nth-child(even) .cp img{height:200px;min-height:0}.more{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr);gap:20px}.card:not(.big):last-child:nth-child(even){display:flex}.cp img{height:200px}.big h3{font-size:28px}.cb{padding:18px 20px 22px}.cb .btn{width:100%}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
+.bar2 select,.who{width:100%}}
+@media(max-width:760px),(min-width:1000px){.cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}}
+@media(max-width:700px){.more{grid-template-columns:minmax(0,1fr)}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
+@media(max-width:560px){.cards{gap:12px}.card.big,.card:not(.big):last-child:nth-child(even){display:flex}.big .cp img{min-height:0}.cp img{height:104px}.cb{padding:12px 12px 14px}.cb h3{font-size:18px}.big h3{font-size:26px}.cb .btn{width:100%;padding-inline:10px}.card:not(.big) p{font-size:15px;line-height:1.4}.duo{gap:36px}}
 @media(max-width:600px){body{font-size:16px}dialog{padding:22px 20px}.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}.dates .do:empty{display:none}.res{grid-template-columns:96px minmax(0,1fr) 28px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -179,7 +181,7 @@ const live = () => {
     saveSession: p => call('admin_save_session', {p}),
   };
 };
-let api, events = [], me = null, answers = [], view = 'events', filter = 'all', month = '', orgTab = 'events';
+let api, events = [], me = null, answers = [], view = 'events', filter = 'all', at = 0, month = '', orgTab = 'events';
 const err = e => FRIENDLY[e?.message] || e?.message || 'Something went wrong. Please try again.';
 const find = id => { for (const e of events) for (const s of e.sessions) if (s.id === id) return {e, s}; return {}; };
 const mine = id => me?.rsvps.find(r => r.session_id === id);
@@ -273,19 +275,24 @@ function daysOf(e){
   return (l.every(s => wd(s) === wd(l[0])) ? wd(l[0]) + 's, starting ' : 'Starting ') + md(l[0]);
 }
 function eventCard(e, i){
-  const l = coming(e), going = l.filter(s => mine(s.id)).length;
-  return `<article class="card ${i ? '' : 'big'}"><div class="cp">${pic(e)}</div><div class="cb"><h3>${esc(e.title)}</h3><p class="cw">${esc(daysOf(e))}</p><p>${l.length ? (l.every(s => times(s) === times(l[0])) ? cap(times(l[0])) : 'Times are different for each date') + '<br>' : ''}${esc(e.location || 'Location to be announced')}</p>
+  const l = coming(e), going = l.filter(s => mine(s.id)).length, big = !i;
+  return `<article class="card ${big ? 'big' : ''}"><div class="cp">${pic(e)}</div><div class="cb"><h3>${esc(e.title).replace(/\S+-\S+/g, '<span style="white-space:nowrap">$&</span>')}</h3><p class="cw">${esc(daysOf(e))}</p><p>${l.length ? (l.every(s => times(s) === times(l[0])) ? cap(times(l[0])) : 'Times are different for each date') : ''}${big ? `<br>${esc(e.location || 'Location to be announced')}` : ''}</p>
    ${e.tentative ? '<p class="muted">Planned date, may change</p>' : ''}${going ? `<p class="going">You’re going${l.length > 1 ? ` to ${going} date${going > 1 ? 's' : ''}` : ''}</p>` : ''}
-   <button class="btn ${canRsvp(e) ? '' : 'ghost'}" id="open-${e.id}" data-open="${e.id}">${canRsvp(e) ? 'Pick your dates and RSVP' : 'See details'}</button></div></article>`;
+   <button class="btn ${canRsvp(e) ? '' : 'ghost'}" id="open-${e.id}" data-open="${e.id}">${canRsvp(e) ? big ? 'Pick your dates and RSVP' : 'RSVP' : 'See details'}</button></div></article>`;
 }
+const PER_PAGE = 5;
 function eventsPage(){
   const shown = events.filter(e => e.published), list = shown.filter(e => inFilter(e) && !(e.sessions.length && e.sessions.every(past)));
   const ask = surveyable().filter(x => !answered(x.s.id))[0];
+  // five at a time; the last page is always full, so it may repeat an event or two
+  const last = Math.max(0, list.length - PER_PAGE), n = at = Math.min(at, last);
   main.innerHTML = `${ask ? `<section class="ask"><p><b>How was ${esc(ask.e.title)}?</b> Tell us, even if you couldn’t make it.</p><button class="btn ghost" data-survey="${ask.s.id}">Take the survey</button></section>` : ''}
-   <section class="band" id="all"><div class="in"><div class="bar2"><h2>The year ahead</h2><div class="who"><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
-    <div class="cards">${list.map(eventCard).join('') || '<p class="muted">No events here yet.</p>'}</div></div></section>
-   <section class="band alt"><div class="in"><h2 style="margin-bottom:22px">Calendar</h2>${calendar(shown)}</div></section>`;
-  $('#who').onchange = ev => { filter = ev.target.value; keep('#who'); };
+   <section class="band" id="all"><div class="in duo">
+    <div><div class="bar2"><h2>The year ahead</h2><div class="who"><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+     <div class="cards">${list.slice(n, n + PER_PAGE).map(eventCard).join('') || '<p class="muted">No events here yet.</p>'}</div>
+     ${last ? `<div class="pager" role="group" aria-label="More events"><button id="ev-prev" data-page="-1" aria-label="Earlier events" ${n ? '' : 'disabled'}>‹</button><span aria-live="polite">${n + 1}–${n + PER_PAGE} of ${list.length} events</span><button id="ev-next" data-page="1" aria-label="Later events" ${n < last ? '' : 'disabled'}>›</button></div>` : ''}</div>
+    <div><div class="bar2"><h2>Calendar</h2></div>${calendar(shown)}</div></div></section>`;
+  $('#who').onchange = ev => { filter = ev.target.value; at = 0; keep('#who'); };
 }
 function eventDetails(id){
   const e = events.find(x => x.id === id), l = e.sessions.filter(s => !past(s)), more = events.filter(x => x.published && x !== e && (!x.sessions.length || coming(x).length));
@@ -441,6 +448,7 @@ main.onclick = async ev => {
   else if (d.res) resultsDialog(d.res);
   else if (d.info) infoDialog(d.info);
   else if (d.open) eventDetails(d.open);
+  else if (d.page) { at = Math.max(0, at + d.page * PER_PAGE); keep('#' + b.id); if ($('#all').getBoundingClientRect().top < 0) $('#all').scrollIntoView(); if (document.activeElement === document.body) $('.pager button:enabled')?.focus({preventScroll:true}); }
   else if (d.month) { month = addMonth(month, +d.month); keep('#' + b.id); }
   else if (d.goto) { month = d.goto; keep('#m-next'); }
   else if (d.org) { orgTab = d.org; draw(); }
