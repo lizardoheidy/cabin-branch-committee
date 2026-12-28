@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cabin Branch events</title>
-<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It opens with a watercolor picnic scene and a picture card for each event, then a month calendar. It has resident accounts, a My RSVPs page, a short survey after each event and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
+<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It opens with the HOA website menu and a picture card for each event, then a month calendar. It has resident accounts, a My RSVPs page, a short survey after each event and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap">
@@ -21,25 +21,26 @@ h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:23px}p{margin:0}
 .sub{color:var(--mute);margin-top:8px;max-width:64ch}
 button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid #d98c2b;outline-offset:2px}
-.top{background:#fff;color:var(--mute);border-bottom:1px solid var(--line);font-size:15px;padding:0 max(5vw,18px)}
-.top .in{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;min-height:44px;flex-wrap:wrap;max-width:1240px}
-.top a,.top button{color:var(--mute);text-decoration:none;background:none;border:0;padding:10px 0;min-height:44px;display:inline-block}
-.top a:hover,.top button:hover{text-decoration:underline;text-underline-offset:4px}
-.top .r{display:flex;gap:24px}
-#menu::after{content:"";display:inline-block;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
-#links{list-style:none;margin:0;padding:10px 0 20px;display:none;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 24px;flex:1 0 100%;border-top:1px solid var(--line)}
-#links.open{display:grid}
-.main{padding:14px max(5vw,18px)}
-.main .in{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;max-width:1240px}
-.main img{display:block;width:140px;height:auto}
-nav{display:flex;align-items:center;gap:4px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;min-height:48px;padding:8px 16px;font-weight:600}
-nav button:hover{color:var(--red)}nav button[aria-current=true]{border-color:var(--red);color:var(--red)}
-nav #nav-account.go{background:var(--red);color:#fff;border:0;border-radius:99px;margin-left:12px;padding:8px 24px}nav #nav-account.go:hover{background:var(--dark)}
 .btn{min-height:46px;padding:10px 24px;border-radius:99px;border:1px solid var(--red);background:var(--red);color:var(--on);font-weight:600;text-decoration:none;display:inline-block;text-align:center}
 .btn:hover{background:var(--dark);border-color:var(--dark);color:#fff}
 .btn.ghost,.btn.warn{background:#fff;color:var(--red);border-color:#8a251b80}.btn.ghost:hover,.btn.warn:hover{background:#8a251b0f;color:var(--dark);border-color:var(--red)}
 .btn:disabled{background:#e5e8ea;border-color:#e5e8ea;color:var(--mute);cursor:default}
+/* Top of the page: same menu, red band and lettering as the HOA website. Keep as is. */
+.hoa,.title,.subnav{font:16px/1.6 Verdana,Geneva,sans-serif;color:#3b3b3b}
+.hoa{padding:14px max(5vw,16px);border-bottom:1px solid #ded6d3}
+.hoa .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center;max-width:1240px}
+.hoa img{display:block;width:138px;height:auto}
+.hoa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
+.hoa li a{display:block;padding:7px 0;color:inherit;text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
+.hoa li a:hover,.hoa li a[aria-current]{color:var(--red);border-color:var(--red)}
+.hoa .btn{min-height:44px;padding:10px 18px;border-radius:4px;font-weight:700}.hoa .btn.ghost{border-color:var(--red)}
+#menu{display:none}
+.title{background:var(--red);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px);text-align:center}
+.title h1{font-family:Georgia,"Times New Roman",serif;line-height:1.08;font-size:clamp(34px,5vw,48px)}.title p{margin-top:10px}
+.subnav{border-bottom:1px solid #ded6d3;padding:0 max(5vw,16px)}
+.subnav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;min-height:50px;padding:8px 14px}
+nav button:hover{color:var(--red)}nav button[aria-current=true]{border-color:var(--red);color:var(--red);font-weight:700}
 dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .dates{list-style:none;margin:0;padding:0}
 .dates li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
@@ -61,9 +62,6 @@ dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12p
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
 .chips button{min-height:46px;padding:8px 18px;border-radius:4px;border:1px solid var(--line);background:#fff;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.hero{background:linear-gradient(#cfe3ee,#e9f2f2);text-align:center;overflow:hidden}.hero .in{padding:clamp(34px,5vw,64px) 18px 6px}
-.hero h1{font-size:clamp(36px,5.4vw,62px);color:var(--red);max-width:16ch;margin:auto}.hero p{font-size:20px;margin:14px 0 20px}
-.hero img{display:block;width:100%;height:clamp(210px,34vw,470px);object-fit:cover;object-position:50% 40%;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
 .ask{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:center;padding:14px max(5vw,18px);background:var(--soft)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .cp img{display:block;width:100%;height:250px;object-fit:cover}.cb{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
@@ -111,26 +109,22 @@ blockquote{margin:0;padding:12px 0;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:15px;color:var(--mute)}
 footer{background:var(--dark);color:#fff;font-size:16px}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 56px}footer h2{font-size:22px;margin-bottom:10px}footer a{color:#fff}
-@media(max-width:760px){.main .in{flex-wrap:wrap;justify-content:center}.main img{width:128px}nav{width:100%;justify-content:center;flex-wrap:wrap;gap:0}nav button{padding:8px 11px}nav #nav-account.go{margin-left:8px;padding:8px 18px}
-.au{grid-template-columns:minmax(0,1fr)}.au .side{display:none}.au .form{padding:22px 20px 26px}
+@media(max-width:980px){.hoa .in{grid-template-columns:minmax(0,1fr) auto auto;gap:10px 12px}.hoa img{width:104px}.hoa .btn{padding:8px 12px;font-size:14px}#menu{display:block}.hoa ul{display:none;grid-column:1/-1;order:9}.hoa ul.open{display:block}.hoa li a{padding:12px 4px;font-size:16px;border-bottom:1px solid #ded6d3}}
+@media(max-width:760px){.au{grid-template-columns:minmax(0,1fr)}.au .side{display:none}.au .form{padding:22px 20px 26px}
 .cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}.bar2 select,.who{width:100%}}
 @media(max-width:900px){.card.big{grid-template-columns:minmax(0,1fr)}.big .cb{border-left:0}.big .cp img{min-height:0;height:auto}}
 @media(max-width:700px){.card:not(.big):last-child:nth-child(even) .cp img{height:200px;min-height:0}.more{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr);gap:20px}.card:not(.big):last-child:nth-child(even){display:flex}.cp img{height:200px}.big h3{font-size:28px}.cb{padding:18px 20px 22px}.cb .btn{width:100%}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
-@media(max-width:600px){body{font-size:16px}.top .in>a{display:none}.top .r{flex:1;justify-content:space-between}dialog{padding:22px 20px}.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}.dates .do:empty{display:none}.res{grid-template-columns:96px minmax(0,1fr) 28px}
+@media(max-width:600px){body{font-size:16px}dialog{padding:22px 20px}.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}.dates .do:empty{display:none}.res{grid-template-columns:96px minmax(0,1fr) 28px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
 </style>
 </head>
 <body>
-<header>
- <div class="top"><div class="in"><a href="https://cabinbranchhoa.com/">Cabin Branch Homeowners Association</a>
-  <div class="r"><button id="menu" aria-expanded="false" aria-controls="links">HOA pages</button><a href="https://portal.tmgainc.com">Owner Portal</a></div>
-  <ul id="links"><li><a href="https://cabinbranchhoa.com/">Home</a></li><li><a href="https://portal.tmgainc.com">Pay Assessment</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9516">Architectural Information</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8782">Calendar</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8768">Clubhouse</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8817">Clubhouse Rentals</a></li><li><a href="https://portal.tmgainc.com/community/documents/?c=519">Documents</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8588">News</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8766">Pool</a></li><li><a href="#main" aria-current="page">Social Events</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8735">Snow Removal</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8673">Trash and Recycling</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8549">Resale Forms</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9135">Contact Us</a></li></ul></div></div>
- <div class="main"><div class="in"><a href="https://cabinbranchhoa.com/"><img src="logo.webp" width="402" height="279" alt="Cabin Branch Homeowners Association"></a>
-  <nav id="nav" aria-label="Social events"></nav></div></div>
-</header>
+<header class="hoa"><div class="in"><a href="https://cabinbranchhoa.com/"><img src="logo.webp" width="402" height="279" alt="Cabin Branch Homeowners Association"></a>
+ <button class="btn ghost" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <ul id="links"><li><a href="https://cabinbranchhoa.com/">Home</a></li><li><a href="https://portal.tmgainc.com">Pay Assessment</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9516">Architectural Information</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8782">Calendar</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8768">Clubhouse</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8817">Clubhouse Rentals</a></li><li><a href="https://portal.tmgainc.com/community/documents/?c=519">Documents</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8588">News</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8766">Pool</a></li><li><a href="#main" aria-current="page">Social Events</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8735">Snow Removal</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8673">Trash and Recycling</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8549">Resale Forms</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9135">Contact Us</a></li></ul><a class="btn" href="https://portal.tmgainc.com">Owner Portal</a></div></header>
 <div id="notice"></div>
-<section class="hero" id="hero"><div class="in"><h1>What’s happening in Cabin Branch</h1><p>Events for neighbors, all year long.</p><a class="btn" href="#all">See the events</a></div>
- <img src="art/picnic.webp" width="1900" height="528" alt="Neighbors reading together on a picnic blanket"></section>
+<div class="title"><h1>Social Events</h1><p>See what’s coming up in Cabin Branch and RSVP.</p></div>
+<div class="subnav"><nav id="nav" aria-label="Social events"></nav></div>
 <main id="main"><p class="band">Loading events…</p></main>
 <footer class="band"><div class="in">
  <div><h2>On Site Office</h2><p>Toni Szajna, AMS, PCAM<br>22201 Fulmer Avenue<br>Clarksburg, MD 20871<br>Phone: 301-540-6010</p></div>
@@ -206,8 +200,7 @@ async function boot(){
 function draw(){
   if (view === 'org' && !me?.organizer || view === 'mine' && !me) view = 'events';
   const tabs = [['events','Events'], ...(me ? [['mine','My RSVPs']] : []), ['surveys','Surveys'], ...(me?.organizer ? [['org','Organizer']] : []), ['account', me ? 'Account' : 'Sign in']];
-  $('#nav').innerHTML = tabs.map(([k,l]) => `<button id="nav-${k}" data-view="${k}" class="${k === 'account' && !me ? 'go' : ''}" aria-current="${k === view}">${l}</button>`).join('');
-  $('#hero').hidden = view !== 'events';
+  $('#nav').innerHTML = tabs.map(([k,l]) => `<button id="nav-${k}" data-view="${k}" aria-current="${k === view}">${l}</button>`).join('');
   ({events: eventsPage, mine: minePage, surveys: surveysPage, org: orgPage, account: accountPage})[view]();
 }
 $('#nav').onclick = ev => { const v = ev.target.dataset.view; if (!v) return; if (v === 'account' && !me) return authDialog(); view = v; draw(); scrollTo(0,0); };
