@@ -70,6 +70,11 @@ dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12p
 .cb h3{font-size:28px}.cb p{margin-top:6px}.cb .cw{font-weight:600;font-size:18px}.cb .btn{margin-top:auto}.cb p:last-of-type{margin-bottom:18px}
 .card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}.big .cp,.big .cb{align-self:stretch}.big .cp img{height:100%;min-height:270px;object-fit:contain}
 .big h3{font-size:36px}.big .cb{border-left:1px solid var(--line);justify-content:center}.big .cb .btn{margin-top:0}
+.card:not(.big):last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.card:not(.big):last-child:nth-child(even) .cb{justify-content:center}.card:not(.big):last-child:nth-child(even) .btn{margin-top:0}
+.card:not(.big):last-child:nth-child(even) .cp img{height:100%;min-height:250px}
+.mh{margin:28px 0 10px;font-size:22px}.more{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.more button{display:flex;gap:14px;align-items:center;width:100%;height:100%;padding:0 12px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow:hidden}.more button:hover{border-color:var(--red)}
+.more img{width:92px;height:100%;min-height:84px;object-fit:cover;flex:none}.more b,.more small{display:block}.more b{line-height:1.25}.more small{font-size:15px;color:var(--mute);margin-top:3px}
 dialog.evd{padding:0}.epic img{display:block;width:100%;height:230px;object-fit:cover}.ebody{padding:26px 30px 30px}
 .ev{padding:0 0 28px}.ev+.ev{border-top:1px solid var(--line);padding-top:24px}
 .ev .when{font-weight:600;margin-top:6px}.ev .loc{color:var(--mute)}.ev .sum{margin-top:8px;max-width:66ch}
@@ -110,7 +115,7 @@ footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))
 .au{grid-template-columns:minmax(0,1fr)}.au .side{display:none}.au .form{padding:22px 20px 26px}
 .cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}.bar2 select,.who{width:100%}}
 @media(max-width:900px){.card.big{grid-template-columns:minmax(0,1fr)}.big .cb{border-left:0}.big .cp img{min-height:0;height:auto}}
-@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr);gap:20px}.cp img{height:200px}.big h3{font-size:28px}.cb{padding:18px 20px 22px}.cb .btn{width:100%}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
+@media(max-width:700px){.card:not(.big):last-child:nth-child(even) .cp img{height:200px;min-height:0}.more{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr);gap:20px}.card:not(.big):last-child:nth-child(even){display:flex}.cp img{height:200px}.big h3{font-size:28px}.cb{padding:18px 20px 22px}.cb .btn{width:100%}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
 @media(max-width:600px){body{font-size:16px}.top .in>a{display:none}.top .r{flex:1;justify-content:space-between}dialog{padding:22px 20px}.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}.dates .do:empty{display:none}.res{grid-template-columns:96px minmax(0,1fr) 28px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -261,15 +266,22 @@ async function resultsDialog(id){
 }
 const GROUPS = {everyone:'Everyone', families:'Families and kids', adults:'Adults only'};
 // Pictures by event address name; anything new gets the general one until art/<name> is added here.
-const ART = {zumba:'zumba.webp', 'story-time':'story-time.webp', 'business-networking':'business-networking.svg', 'spring-yard-sale':'spring-yard-sale.svg', 'fall-yard-sale':'fall-yard-sale.svg'};
+const ART = {zumba:'zumba.webp', 'story-time':'story-time.webp', 'business-networking':'business-networking.svg', 'spring-yard-sale':'spring-yard-sale.svg', 'fall-yard-sale':'fall-yard-sale.svg', 'cleanup-days':'cleanup-days.svg'};
 const pic = e => `<img src="art/${ART[e.slug] || 'community-event.svg'}" alt="">`;
 const cap = t => t.replace(/^./, c => c.toUpperCase());
 const coming = e => e.sessions.filter(s => !past(s) && !s.cancelled);
 const canRsvp = e => coming(e).some(s => s.rsvp_open);
+const md = s => f(s.starts_at,{month:'long',day:'numeric'}), wd = s => f(s.starts_at,{weekday:'long'});
+function daysOf(e){
+  const l = coming(e);
+  if (!l.length) return e.when_text || 'Date to be announced';
+  if (l.length < 3) return l.map(s => longDay(s.starts_at)).join(' and ');
+  if (l.length < 5) return l.slice(0, -1).map(md).join(', ') + ' and ' + md(l.at(-1));
+  return (l.every(s => wd(s) === wd(l[0])) ? wd(l[0]) + 's, starting ' : 'Starting ') + md(l[0]);
+}
 function eventCard(e, i){
   const l = coming(e), going = l.filter(s => mine(s.id)).length;
-  const days = !l.length ? (e.when_text || 'Date to be announced') : l.length > 2 ? `${l.every(s => f(s.starts_at,{weekday:'long'}) === f(l[0].starts_at,{weekday:'long'})) ? f(l[0].starts_at,{weekday:'long'}) + 's, starting' : 'Starting'} ${f(l[0].starts_at,{month:'long',day:'numeric'})}` : l.map(s => longDay(s.starts_at)).join(' and ');
-  return `<article class="card ${i ? '' : 'big'}"><div class="cp">${pic(e)}</div><div class="cb"><h3>${esc(e.title)}</h3><p class="cw">${esc(days)}</p><p>${l.length ? cap(times(l[0])) + '<br>' : ''}${esc(e.location || 'Location to be announced')}</p>
+  return `<article class="card ${i ? '' : 'big'}"><div class="cp">${pic(e)}</div><div class="cb"><h3>${esc(e.title)}</h3><p class="cw">${esc(daysOf(e))}</p><p>${l.length ? (l.every(s => times(s) === times(l[0])) ? cap(times(l[0])) : 'Times are different for each date') + '<br>' : ''}${esc(e.location || 'Location to be announced')}</p>
    ${e.tentative ? '<p class="muted">Planned date, may change</p>' : ''}${going ? `<p class="going">You’re going${l.length > 1 ? ` to ${going} date${going > 1 ? 's' : ''}` : ''}</p>` : ''}
    <button class="btn ${canRsvp(e) ? '' : 'ghost'}" id="open-${e.id}" data-open="${e.id}">${canRsvp(e) ? 'Pick your dates and RSVP' : 'See details'}</button></div></article>`;
 }
@@ -283,10 +295,13 @@ function eventsPage(){
   $('#who').onchange = ev => { filter = ev.target.value; keep('#who'); };
 }
 function eventDetails(id){
-  const e = events.find(x => x.id === id), l = e.sessions.filter(s => !past(s));
+  const e = events.find(x => x.id === id), l = e.sessions.filter(s => !past(s)), more = events.filter(x => x.published && x !== e && (!x.sessions.length || coming(x).length));
   open(`<div class="epic">${pic(e)}</div><div class="ebody"><h2 id="dt">${esc(e.title)}</h2><p style="margin-top:8px">${esc(e.summary)}</p><dl style="margin-top:16px"><div><dt>When</dt><dd>${esc(e.when_text || 'Date to be announced')}</dd></div><div><dt>Where</dt><dd>${esc(e.location || 'To be announced')}</dd></div><div><dt>For</dt><dd>${e.groups.map(g => GROUPS[g]).filter(Boolean).join(', ')}</dd></div></dl>
    ${e.tentative ? '<p class="muted" style="margin-top:8px">This is the planned date and may change.</p>' : ''}${l.some(s => s.rsvp_open || s.cancelled || mine(s.id)) ? `<h3 style="margin:22px 0 6px">Choose a date</h3><ul class="dates">${l.map(s => dateRow(e, s)).join('')}</ul>` : ''}
+   ${more.length ? `<h3 class="mh">More upcoming events</h3><ul class="more">${more.map(x => `<li><button type="button" data-more="${x.id}">${pic(x)}<span><b>${esc(x.title)}</b><small>${esc(daysOf(x))}</small></span></button></li>`).join('')}</ul>` : ''}
    <div class="acts"><button class="btn ghost" data-close>Close</button></div></div>`, 'wide evd');
+  dlg.scrollTop = 0;
+  dlg.querySelectorAll('[data-more]').forEach(b => b.onclick = () => eventDetails(b.dataset.more));
   dlg.querySelectorAll('[data-rsvp]').forEach(b => b.onclick = () => rsvpDialog(b.dataset.rsvp));
 }
 const keep = sel => { const y = scrollY; draw(); scrollTo(0, y); $(sel)?.focus({preventScroll:true}); };
