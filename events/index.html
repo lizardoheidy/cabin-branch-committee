@@ -4,100 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cabin Branch events</title>
-<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It has a month calendar, a year-ahead list, resident accounts, a My RSVPs page and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
+<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It opens with a watercolor picnic scene and a picture card for each event, then a month calendar. It has resident accounts, a My RSVPs page, a short survey after each event and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--soft:#f8f3f1;--ink:#3b3b3b;--mute:#636363;--line:#ded6d3;--red:#8a251b;--dark:#6b1b13;--on:#fff}
+:root{color-scheme:light;--bg:#fff;--soft:#f4f5f6;--ink:#1f2427;--mute:#59626a;--line:#dce0e3;--red:#8a251b;--dark:#5c150e;--on:#fff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Verdana,Geneva,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:400;color:var(--red);font-family:Georgia,"Times New Roman",serif;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}p{margin:0}
-.in{max-width:1080px;margin:auto}
-.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}
-.hoa{padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
-.hoa .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:center;max-width:1240px}
-.hoa img{display:block;width:138px;height:auto}
-.hoa ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
-.hoa li a{display:block;padding:7px 0;color:var(--ink);text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
-.hoa li a:hover,.hoa li a[aria-current]{color:var(--red);border-color:var(--red)}
-#menu{display:none}
-.title{background:var(--red);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px);text-align:center}
-.title h1{color:#fff;font-size:clamp(34px,5vw,48px)}.title p{margin-top:10px}
-.sub{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.sub nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;min-height:50px;padding:8px 14px}
-nav button[aria-current=true]{border-color:var(--red);color:var(--red);font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;font-family:Marcellus,Georgia,"Times New Roman",serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:23px}p{margin:0}
+.in{max-width:1160px;margin:auto}
+.band{padding:clamp(36px,5vw,68px) max(5vw,18px)}
+.sub{color:var(--mute);margin-top:8px;max-width:64ch}
 button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid #d98c2b;outline-offset:2px}
-.btn{min-height:44px;padding:10px 18px;border-radius:4px;border:1px solid var(--red);background:var(--red);color:var(--on);font-weight:700;text-decoration:none;display:inline-block;text-align:center}
-.btn.ghost{background:transparent;color:var(--red)}.btn.warn{background:transparent;color:var(--red);border-color:var(--red)}
-.btn:disabled{opacity:.55;cursor:default}
-.feat{background:var(--soft)}
-.feat .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px 48px;align-items:start}
-.feat p{margin-top:12px}.feat dl{margin:18px 0 0}
-dl div{padding:8px 0;border-top:1px solid var(--line)}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-weight:600}
+.top{background:#fff;color:var(--mute);border-bottom:1px solid var(--line);font-size:15px;padding:0 max(5vw,18px)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;min-height:44px;flex-wrap:wrap;max-width:1240px}
+.top a,.top button{color:var(--mute);text-decoration:none;background:none;border:0;padding:10px 0;min-height:44px;display:inline-block}
+.top a:hover,.top button:hover{text-decoration:underline;text-underline-offset:4px}
+.top .r{display:flex;gap:24px}
+#menu::after{content:"";display:inline-block;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
+#links{list-style:none;margin:0;padding:10px 0 20px;display:none;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 24px;flex:1 0 100%;border-top:1px solid var(--line)}
+#links.open{display:grid}
+.main{padding:14px max(5vw,18px)}
+.main .in{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;max-width:1240px}
+.main img{display:block;width:140px;height:auto}
+nav{display:flex;align-items:center;gap:4px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;min-height:48px;padding:8px 16px;font-weight:600}
+nav button:hover{color:var(--red)}nav button[aria-current=true]{border-color:var(--red);color:var(--red)}
+nav #nav-account.go{background:var(--red);color:#fff;border:0;border-radius:99px;margin-left:12px;padding:8px 24px}nav #nav-account.go:hover{background:var(--dark)}
+.btn{min-height:46px;padding:10px 24px;border-radius:99px;border:1px solid var(--red);background:var(--red);color:var(--on);font-weight:600;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn.ghost,.btn.warn{background:#fff;color:var(--red);border-color:#8a251b80}.btn.ghost:hover,.btn.warn:hover{background:#8a251b0f;color:var(--dark);border-color:var(--red)}
+.btn:disabled{background:#e5e8ea;border-color:#e5e8ea;color:var(--mute);cursor:default}
+dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .dates{list-style:none;margin:0;padding:0}
-.dates li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.dates li:first-child{border-top:0}
-.day{text-align:center;font:700 26px/1 Georgia,"Times New Roman",serif;color:var(--red)}.day small{display:block;font:600 14px/1.3 Verdana,Geneva,sans-serif;color:var(--ink)}
-.what b{display:block}.what span{font-size:15px;color:var(--mute)}
-.going{color:var(--red)!important;font-weight:700}
-.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;max-width:220px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
-.bar2{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
-.bar2 label{margin-top:0}.bar2 select{width:auto;min-width:220px}
-.seg{display:flex}.seg button{min-height:46px;padding:8px 18px;border:1px solid var(--red);background:#fff;color:var(--red)}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-left:0;border-radius:0 4px 4px 0}
-.seg button[aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
-.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.mhead h3{font-size:clamp(22px,3vw,28px)}
-.mhead button{width:46px;height:46px;border:1px solid var(--red);border-radius:4px;background:#fff;color:var(--red);font-size:22px;line-height:1}.mhead button:disabled{opacity:.3;cursor:default}
-.cal{table-layout:fixed;margin:0;border:1px solid var(--line)}.cal th{text-align:center;padding:8px 2px;background:var(--soft);color:var(--ink);font-size:14px}
-.cal td{height:92px;padding:6px;border:1px solid var(--line);vertical-align:top;overflow-wrap:normal}
-.cal td.today{box-shadow:inset 0 0 0 2px var(--red)}.cal .n{font-size:14px;color:var(--mute)}
-.cal td button{display:block;width:100%;margin-top:4px;padding:5px 7px;border:0;border-radius:4px;background:var(--red);color:#fff;font-size:13px;line-height:1.3;text-align:left}
-.cal td button:hover{background:var(--dark)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
-.chips button{min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid var(--line);background:transparent}
-.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on);font-weight:700}
-.month{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 24px;border-top:2px solid var(--ink);padding-top:16px;margin-top:24px}
-.month h3{font-size:26px}
-.ev{padding:0 0 22px}.ev+.ev{border-top:1px solid var(--line);padding-top:18px}
-.ev .when{font-weight:600;color:var(--red);margin-top:4px}.ev .loc{color:var(--mute);font-size:15px}.ev .sum{margin-top:6px;max-width:62ch}
-.tag{display:inline-block;font-size:14px;color:var(--mute);margin:8px 14px 0 0}
-.tag.hid{color:var(--red);font-weight:700}
-.muted{color:var(--mute);font-size:15px}
-.msg{padding:10px 14px;border-radius:4px;margin-top:12px;background:var(--soft);font-weight:600}.msg.err{color:var(--red)}
-label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}
-input,textarea,select{width:100%;font-size:16px;min-height:44px;padding:10px 12px;border-radius:4px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+.dates li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.day{text-align:center;font:400 32px/1 Marcellus,Georgia,serif;color:var(--red)}.day small{display:block;font:600 15px/1.3 "Source Sans 3",Arial,sans-serif;color:var(--mute)}
+.what b{display:block;font-weight:600;font-size:18px;line-height:1.35}.what span{font-size:16px;color:var(--mute)}
+.going{color:#1d6b3a!important;font-weight:600}
+.bar{height:5px;border-radius:9px;background:var(--line);margin-top:8px;max-width:220px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.alt{background:var(--soft)}
+.bar2{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:0 0 26px}
+.bar2 label{margin:0;flex:none}.bar2 select{width:auto;min-width:210px}.who{display:flex;align-items:center;gap:12px}
+.calw{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.4vw,28px)}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.mhead h3{font-size:clamp(24px,3vw,30px)}
+.mhead button{width:46px;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--red);font-size:24px;line-height:1}.mhead button:disabled{opacity:.35;cursor:default}
+.cal{table-layout:fixed;margin:0}.cal th{text-align:left;padding:6px 8px;font-size:15px;font-weight:600;border-bottom:2px solid var(--ink)}
+.cal td{height:94px;padding:8px;border:1px solid var(--line);vertical-align:top;overflow-wrap:normal}
+.cal td.today{box-shadow:inset 0 0 0 2px var(--red)}.cal .n{font-size:15px;color:var(--mute)}
+.cal td button{display:block;width:100%;margin-top:4px;padding:6px 8px;border:0;border-left:3px solid var(--red);border-radius:3px;background:#8a251b14;color:var(--dark);font-size:14px;font-weight:600;line-height:1.3;text-align:left}
+.cal td button:hover{background:var(--red);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.chips button{min-height:46px;padding:8px 18px;border-radius:4px;border:1px solid var(--line);background:#fff;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.hero{background:linear-gradient(#cfe3ee,#e9f2f2);text-align:center;overflow:hidden}.hero .in{padding:clamp(34px,5vw,64px) 18px 6px}
+.hero h1{font-size:clamp(36px,5.4vw,62px);color:var(--red);max-width:16ch;margin:auto}.hero p{font-size:20px;margin:14px 0 20px}
+.hero img{display:block;width:100%;height:clamp(210px,34vw,470px);object-fit:cover;object-position:50% 40%;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
+.ask{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:center;padding:14px max(5vw,18px);background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cp img{display:block;width:100%;height:250px;object-fit:cover}.cb{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.cb h3{font-size:28px}.cb p{margin-top:6px}.cb .cw{font-weight:600;font-size:18px}.cb .btn{margin-top:auto}.cb p:last-of-type{margin-bottom:18px}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}.big .cp,.big .cb{align-self:stretch}.big .cp img{height:100%;min-height:270px;object-fit:contain}
+.big h3{font-size:36px}.big .cb{border-left:1px solid var(--line);justify-content:center}.big .cb .btn{margin-top:0}
+dialog.evd{padding:0}.epic img{display:block;width:100%;height:230px;object-fit:cover}.ebody{padding:26px 30px 30px}
+.ev{padding:0 0 28px}.ev+.ev{border-top:1px solid var(--line);padding-top:24px}
+.ev .when{font-weight:600;margin-top:6px}.ev .loc{color:var(--mute)}.ev .sum{margin-top:8px;max-width:66ch}
+.tag{display:inline-block;font-size:15px;color:var(--ink);background:#e7eaec;border-radius:3px;padding:2px 10px;margin:12px 8px 0 0}
+.tag.hid,.tag.pl{background:#8a251b14;color:var(--dark)}
+.muted{color:var(--mute);font-size:16px}
+.msg{padding:12px 16px;border-radius:4px;margin-top:12px;background:var(--soft);font-weight:600}.msg.err{background:#8a251b14;color:var(--dark)}
+label{display:block;font-weight:600;font-size:16px;margin:16px 0 5px}
+input,textarea,select{width:100%;font-size:17px;min-height:48px;padding:10px 13px;border-radius:4px;border:1px solid #87919a;background:#fff;color:var(--ink)}
 label.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:4px 0}label.ck input{width:22px;min-height:22px;height:22px;flex:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-dialog{border:0;border-radius:8px;padding:24px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+dialog{border:0;border-radius:12px;padding:30px;width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
 dialog.wide{width:min(720px,calc(100vw - 24px))}
-dialog::backdrop{background:#2a1512aa}
+dialog::backdrop{background:#1a0b08b3}
+dialog.auth{width:min(940px,calc(100vw - 24px));padding:0}
+.au{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.au .side{background:var(--red);color:#fff;display:flex;flex-direction:column}
+.au .side img{display:block;width:100%;flex:1 1 260px;min-height:200px;object-fit:cover;object-position:30% 100%}
+.au .side div{padding:30px 32px 34px}.au .side h3{font-size:30px}.au .side p{margin-top:10px}
+.au .form{padding:28px 34px 32px}.au .form .lg{display:block;width:124px;height:auto;margin:0 0 18px}.au .form .acts .btn:first-child{flex:1 1 180px}
 .step{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
 .step+.step{margin-top:0}
-.step div{display:flex;align-items:center;gap:8px}.step button{width:46px;height:46px;border-radius:50%;border:1px solid var(--red);background:transparent;color:var(--red);font-size:24px;line-height:1}
-.step output{width:36px;text-align:center;font:700 24px Georgia,"Times New Roman",serif}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:16px 0 4px}.tabs button{min-height:44px;border:1px solid var(--line);border-radius:4px;background:transparent}
-.tabs button[aria-pressed=true]{background:var(--red);color:var(--on);font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:14px;color:var(--mute)}
-footer{background:var(--soft);border-top:4px solid var(--red);font-size:15px}
-footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px 40px}footer h2{font-size:21px;margin-bottom:8px}
-@media(max-width:980px){.hoa .in{grid-template-columns:minmax(0,1fr) auto auto}.hoa .in{gap:10px 12px}.hoa img{width:104px}.hoa .btn{padding:8px 12px;font-size:14px}#menu{display:block}.hoa ul{display:none;grid-column:1/-1;order:9}.hoa ul.open{display:block}.hoa li a{padding:12px 4px;font-size:16px;border-bottom:1px solid var(--line)}}
-@media(max-width:700px){.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:14px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border-radius:0;font-size:0;text-align:center}.cal td button::before{content:attr(data-n);font-size:16px;font-weight:700}.cal td button+button{display:none}.bar2 select,.bar2>div,.seg,.seg button{width:100%}}
-@media(max-width:760px){.feat .in{grid-template-columns:minmax(0,1fr)}.month{grid-template-columns:minmax(0,1fr);gap:14px}}
-@media(max-width:600px){.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}
+.step div{display:flex;align-items:center;gap:8px}.step button{width:46px;height:46px;border-radius:4px;border:1px solid #8a251b80;background:transparent;color:var(--red);font-size:24px;line-height:1}
+.step output{width:36px;text-align:center;font:400 26px Marcellus,Georgia,serif}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 4px;border-bottom:1px solid var(--line)}.tabs button{min-height:46px;border:0;border-bottom:3px solid transparent;background:transparent;font-weight:600;color:var(--mute)}
+.tabs button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{margin:0;font-weight:600;position:relative}.opts input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}
+.opts span{display:block;min-width:50px;text-align:center;padding:10px 16px;border:1px solid #87919a;border-radius:4px}.opts input:checked+span{background:var(--red);border-color:var(--red);color:#fff}.opts input:focus-visible+span{outline:3px solid #d98c2b;outline-offset:2px}
+.scale{display:flex;justify-content:space-between;max-width:290px;font-size:15px;color:var(--mute);margin-top:4px}
+.res{display:grid;grid-template-columns:130px minmax(0,1fr) 34px;gap:12px;align-items:center;margin-top:8px}.res .bar{max-width:none;margin:0;height:12px}
+blockquote{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:15px;color:var(--mute)}
+footer{background:var(--dark);color:#fff;font-size:16px}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 56px}footer h2{font-size:22px;margin-bottom:10px}footer a{color:#fff}
+@media(max-width:760px){.main .in{flex-wrap:wrap;justify-content:center}.main img{width:128px}nav{width:100%;justify-content:center;flex-wrap:wrap;gap:0}nav button{padding:8px 11px}nav #nav-account.go{margin-left:8px;padding:8px 18px}
+.au{grid-template-columns:minmax(0,1fr)}.au .side{display:none}.au .form{padding:22px 20px 26px}
+.cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}.bar2 select,.who{width:100%}}
+@media(max-width:900px){.card.big{grid-template-columns:minmax(0,1fr)}.big .cb{border-left:0}.big .cp img{min-height:0;height:auto}}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr);gap:20px}.cp img{height:200px}.big h3{font-size:28px}.cb{padding:18px 20px 22px}.cb .btn{width:100%}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
+@media(max-width:600px){body{font-size:16px}.top .in>a{display:none}.top .r{flex:1;justify-content:space-between}dialog{padding:22px 20px}.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}.dates .do:empty{display:none}.res{grid-template-columns:96px minmax(0,1fr) 28px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
 </style>
 </head>
 <body>
-<header class="hoa"><div class="in"><a href="https://cabinbranchhoa.com/"><img src="logo.webp" width="402" height="279" alt="Cabin Branch Homeowners Association"></a>
- <button class="btn ghost" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
- <ul id="links"><li><a href="https://cabinbranchhoa.com/">Home</a></li><li><a href="https://portal.tmgainc.com">Pay Assessment</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9516">Architectural Information</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8782">Calendar</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8768">Clubhouse</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8817">Clubhouse Rentals</a></li><li><a href="https://portal.tmgainc.com/community/documents/?c=519">Documents</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8588">News</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8766">Pool</a></li><li><a href="#main" aria-current="page">Social Events</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8735">Snow Removal</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8673">Trash and Recycling</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8549">Resale Forms</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9135">Contact Us</a></li></ul><a class="btn" href="https://portal.tmgainc.com">Owner Portal</a></div></header>
+<header>
+ <div class="top"><div class="in"><a href="https://cabinbranchhoa.com/">Cabin Branch Homeowners Association</a>
+  <div class="r"><button id="menu" aria-expanded="false" aria-controls="links">HOA pages</button><a href="https://portal.tmgainc.com">Owner Portal</a></div>
+  <ul id="links"><li><a href="https://cabinbranchhoa.com/">Home</a></li><li><a href="https://portal.tmgainc.com">Pay Assessment</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9516">Architectural Information</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8782">Calendar</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8768">Clubhouse</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8817">Clubhouse Rentals</a></li><li><a href="https://portal.tmgainc.com/community/documents/?c=519">Documents</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8588">News</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8766">Pool</a></li><li><a href="#main" aria-current="page">Social Events</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8735">Snow Removal</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8673">Trash and Recycling</a></li><li><a href="https://cabinbranchhoa.com/?page_id=8549">Resale Forms</a></li><li><a href="https://cabinbranchhoa.com/?page_id=9135">Contact Us</a></li></ul></div></div>
+ <div class="main"><div class="in"><a href="https://cabinbranchhoa.com/"><img src="logo.webp" width="402" height="279" alt="Cabin Branch Homeowners Association"></a>
+  <nav id="nav" aria-label="Social events"></nav></div></div>
+</header>
 <div id="notice"></div>
-<div class="title"><h1>Social Events</h1><p>See what’s coming up in Cabin Branch and RSVP.</p></div>
-<div class="sub"><nav id="nav" aria-label="Social events"></nav></div>
+<section class="hero" id="hero"><div class="in"><h1>What’s happening in Cabin Branch</h1><p>Events for neighbors, all year long.</p><a class="btn" href="#all">See the events</a></div>
+ <img src="art/picnic.webp" width="1900" height="528" alt="Neighbors reading together on a picnic blanket"></section>
 <main id="main"><p class="band">Loading events…</p></main>
 <footer class="band"><div class="in">
  <div><h2>On Site Office</h2><p>Toni Szajna, AMS, PCAM<br>22201 Fulmer Avenue<br>Clarksburg, MD 20871<br>Phone: 301-540-6010</p></div>
@@ -141,6 +169,9 @@ const live = () => {
     password: async password => { const {error} = await sb.auth.updateUser({password}); if (error) throw error; },
     rsvp: (p_session, p_adults, p_kids) => call('rsvp', {p_session, p_adults, p_kids}),
     cancel: p_session => call('cancel', {p_session}),
+    mySurveys: () => call('my_surveys'),
+    saveSurvey: p => call('survey', {p}),
+    surveys: p_session => call('admin_surveys', {p_session}),
     attendees: p_session => call('admin_attendees', {p_session}),
     residents: () => call('admin_residents'),
     block: (p_resident, p_blocked) => call('admin_block', {p_resident, p_blocked}),
@@ -149,14 +180,18 @@ const live = () => {
     saveSession: p => call('admin_save_session', {p}),
   };
 };
-let api, events = [], me = null, view = 'events', filter = 'all', layout = 'calendar', month = '', orgTab = 'events';
+let api, events = [], me = null, answers = [], view = 'events', filter = 'all', month = '', orgTab = 'events';
 const err = e => FRIENDLY[e?.message] || e?.message || 'Something went wrong. Please try again.';
 const find = id => { for (const e of events) for (const s of e.sessions) if (s.id === id) return {e, s}; return {}; };
 const mine = id => me?.rsvps.find(r => r.session_id === id);
 const past = s => +new Date(s.starts_at) + (tba(s) ? 864e5 : 0) <= Date.now();
+const ended = s => !s.cancelled && !tba(s) && +new Date(s.ends_at || +new Date(s.starts_at) + 72e5) <= Date.now();
+const SURVEY_DAYS = 45;   // how long the survey stays open after each date
+const surveyable = () => events.filter(e => e.published).flatMap(e => e.sessions.filter(s => ended(s) && Date.now() - new Date(s.starts_at) < SURVEY_DAYS * 864e5).map(s => ({e, s}))).sort((a,b) => a.s.starts_at < b.s.starts_at ? 1 : -1);
+const answered = id => answers.find(a => a.session_id === id);
 const inFilter = (e, s) => filter === 'all' || e.groups.includes('everyone') || (s && e.groups.length > 1 ? filter === (s.adults_only ? 'adults' : 'families') : e.groups.includes(filter));
 
-async function refresh(){ [events, me] = await Promise.all([api.list(), api.me()]); draw(); }
+async function refresh(){ [events, me] = await Promise.all([api.list(), api.me()]); answers = me ? await api.mySurveys() : []; draw(); }
 async function boot(){
   try { api = window.PORTAL_PREVIEW || live(); await refresh(); }
   catch(e){ main.innerHTML = `<div class="band"><div class="in"><p class="msg err">The events could not load. ${esc(err(e))}</p><div class="acts"><button class="btn" id="again">Try again</button></div></div></div>`; $('#again').onclick = boot; }
@@ -165,9 +200,10 @@ async function boot(){
 // ---------- pages ----------
 function draw(){
   if (view === 'org' && !me?.organizer || view === 'mine' && !me) view = 'events';
-  const tabs = [['events','Events'], ...(me ? [['mine','My RSVPs']] : []), ...(me?.organizer ? [['org','Organizer']] : []), ['account', me ? 'Account' : 'Sign in']];
-  $('#nav').innerHTML = tabs.map(([k,l]) => `<button id="nav-${k}" data-view="${k}" aria-current="${k === view}">${l}</button>`).join('');
-  ({events: eventsPage, mine: minePage, org: orgPage, account: accountPage})[view]();
+  const tabs = [['events','Events'], ...(me ? [['mine','My RSVPs']] : []), ['surveys','Surveys'], ...(me?.organizer ? [['org','Organizer']] : []), ['account', me ? 'Account' : 'Sign in']];
+  $('#nav').innerHTML = tabs.map(([k,l]) => `<button id="nav-${k}" data-view="${k}" class="${k === 'account' && !me ? 'go' : ''}" aria-current="${k === view}">${l}</button>`).join('');
+  $('#hero').hidden = view !== 'events';
+  ({events: eventsPage, mine: minePage, surveys: surveysPage, org: orgPage, account: accountPage})[view]();
 }
 $('#nav').onclick = ev => { const v = ev.target.dataset.view; if (!v) return; if (v === 'account' && !me) return authDialog(); view = v; draw(); scrollTo(0,0); };
 
@@ -185,20 +221,73 @@ function dateRow(e, s, named){
    ${open && s.capacity ? `<div class="bar"><i style="width:${taken / s.capacity * 100}%"></i></div>` : ''}</div>
    <div class="do">${act}</div></li>`;
 }
+function surveysPage(){
+  const rows = surveyable(), nx = events.filter(e => e.published).flatMap(e => e.sessions.filter(s => !past(s) && !s.cancelled).map(s => ({e, s}))).sort((a,b) => a.s.starts_at < b.s.starts_at ? -1 : 1)[0];
+  main.innerHTML = `<section class="band"><div class="in"><h2>Tell us how it went</h2><p class="sub">After every event, there’s a short survey here for all residents. If you couldn’t make it, we’d still like to know why.</p>
+   ${rows.length ? `<ul class="dates" style="margin-top:24px">${rows.map(({e, s}) => `<li><div class="day"><small>${f(s.starts_at,{month:'short'})}</small>${f(s.starts_at,{day:'numeric'})}</div><div class="what"><b>${esc(e.title)}</b><span>${s.label ? esc(s.label) + '. ' : ''}Open until ${f(+new Date(s.starts_at) + SURVEY_DAYS * 864e5,{month:'long',day:'numeric'})}</span>${answered(s.id) ? '<br><span class="going">Thank you, we have your answers</span>' : ''}</div><div class="do"><button class="btn ${answered(s.id) ? 'ghost' : ''}" data-survey="${s.id}">${answered(s.id) ? 'Change my answers' : 'Take the survey'}</button></div></li>`).join('')}</ul>`
+    : `<p class="msg">No surveys are open right now.${nx ? ` The next one opens after ${esc(nx.e.title)} on ${longDay(nx.s.starts_at)}.` : ''}</p>`}</div></section>`;
+}
+const REASONS = ['I didn’t know about it','The date or time didn’t work','It was full','It wasn’t for me','Something else'];
+function surveyDialog(id){
+  const {e, s} = find(id), a = answered(id) || {}; if (!s) return;
+  if (!me) return authDialog(id, 'new', {}, 1);
+  const pick = (n, opts, v) => `<div class="opts">${opts.map(([k,l]) => `<label><input type="radio" name="${n}" id="${n}-${k}" value="${k}" ${String(v) === String(k) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
+  open(`<h2 id="dt" style="font-size:30px">How was it?</h2><p style="margin-top:8px"><b>${esc(e.title)}</b><br>${longDay(s.starts_at)}${s.label ? ', ' + esc(s.label) : ''}</p><form id="vf">
+   <fieldset><legend>Did you go?</legend>${pick('went', [['yes','Yes'],['no','No']], a.attended == null ? '' : a.attended ? 'yes' : 'no')}</fieldset>
+   <div id="v-yes"><fieldset><legend>How would you rate it?</legend>${pick('rate', [1,2,3,4,5].map(n => [n, n]), a.rating)}<div class="scale"><span>Poor</span><span>Excellent</span></div></fieldset></div>
+   <div id="v-no"><label for="v-r">What was the main reason?</label><select id="v-r"><option value="">Choose one</option>${REASONS.map(x => `<option ${x === a.reason ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+   <div id="v-rest"><fieldset><legend>Should we do it again?</legend>${pick('again', [['yes','Yes'],['maybe','Maybe'],['no','No']], a.again)}</fieldset>
+   <label for="v-c">Anything we should keep, change or add? (optional)</label><textarea id="v-c" rows="3" maxlength="1000">${esc(a.comment)}</textarea>
+   <p class="muted" style="margin-top:10px">Organizers see the answers without your name.</p></div>
+   <div id="vm" aria-live="polite"></div><div class="acts"><button class="btn" id="vs">Send my answers</button><button type="button" class="btn ghost" data-close>Close</button></div></form>`);
+  const val = n => dlg.querySelector(`[name=${n}]:checked`)?.value, paint = () => { const w = val('went'); $('#v-yes').hidden = w !== 'yes'; $('#v-no').hidden = w !== 'no'; $('#v-rest').hidden = $('#vs').disabled = !w; };
+  paint(); dlg.querySelectorAll('[name=went]').forEach(x => x.onchange = paint);
+  $('#vf').onsubmit = ev => { ev.preventDefault(); busy($('#vs'), '#vm', async () => { const yes = val('went') === 'yes';
+    if (yes && !val('rate')) throw new Error('Please choose a rating from 1 to 5.');
+    await api.saveSurvey({session_id:id, attended:yes, rating:yes ? +val('rate') : null, reason:yes ? '' : $('#v-r').value, again:val('again') || '', comment:$('#v-c').value.trim()}); await refresh();
+    open(`<h2 id="dt" style="font-size:30px">Thank you</h2><p style="margin-top:10px">Your answers help the Social Committee plan the next event.</p><div class="acts"><button class="btn" data-close>Done</button></div>`); }); };
+}
+async function resultsDialog(id){
+  const {e, s} = find(id);
+  open(`<h2 id="dt" style="font-size:30px">Survey answers</h2><p style="margin-top:6px">${esc(e.title)}, ${longDay(s.starts_at)}</p><div id="rb"><p>Loading…</p></div><div class="acts"><button class="btn ghost" data-close>Close</button></div>`, true);
+  try {
+    const a = await api.surveys(id); if (!$('#rb')) return;
+    const went = a.filter(x => x.attended), rated = went.filter(x => x.rating), count = (l, k, v) => l.filter(x => String(x[k]) === String(v)).length;
+    const bars = (t, l, k, opts) => l.length ? `<h3 style="margin-top:24px;font-size:20px">${t}</h3>${opts.map(([v,n]) => { const c = count(l, k, v); return `<div class="res"><span>${n}</span><div class="bar"><i style="width:${c / l.length * 100}%"></i></div><b>${c}</b></div>`; }).join('')}` : '';
+    $('#rb').innerHTML = a.length ? `<p style="margin-top:12px"><b>${a.length} answer${a.length > 1 ? 's' : ''}</b>: ${went.length} went, ${a.length - went.length} didn’t.${rated.length ? ` Average rating ${(rated.reduce((t,x) => t + x.rating, 0) / rated.length).toFixed(1)} out of 5.` : ''}</p>
+     ${bars('Rating', rated, 'rating', [5,4,3,2,1].map(n => [n, n + (n === 5 ? ' (excellent)' : n === 1 ? ' (poor)' : '')]))}${bars('Why people didn’t go', a.filter(x => !x.attended && x.reason), 'reason', REASONS.map(x => [x, x]))}${bars('Do it again?', a.filter(x => x.again), 'again', [['yes','Yes'],['maybe','Maybe'],['no','No']])}
+     ${a.some(x => x.comment) ? `<h3 style="margin:24px 0 8px;font-size:20px">Comments</h3>${a.filter(x => x.comment).map(x => `<blockquote>${esc(x.comment)}<br><span class="muted">${x.attended ? 'Went' : 'Didn’t go'}</span></blockquote>`).join('')}` : ''}` : '<p style="margin-top:12px">No answers yet.</p>';
+  } catch(x){ $('#rb').innerHTML = `<p class="msg err">${esc(err(x))}</p>`; }
+}
 const GROUPS = {everyone:'Everyone', families:'Families and kids', adults:'Adults only'};
+// Pictures by event address name; anything new gets the general one until art/<name> is added here.
+const ART = {zumba:'zumba.webp', 'story-time':'story-time.webp', 'business-networking':'business-networking.svg', 'spring-yard-sale':'spring-yard-sale.svg', 'fall-yard-sale':'fall-yard-sale.svg'};
+const pic = e => `<img src="art/${ART[e.slug] || 'community-event.svg'}" alt="">`;
+const cap = t => t.replace(/^./, c => c.toUpperCase());
+const coming = e => e.sessions.filter(s => !past(s) && !s.cancelled);
+const canRsvp = e => coming(e).some(s => s.rsvp_open);
+function eventCard(e, i){
+  const l = coming(e), going = l.filter(s => mine(s.id)).length;
+  const days = !l.length ? (e.when_text || 'Date to be announced') : l.length > 2 ? `${l.every(s => f(s.starts_at,{weekday:'long'}) === f(l[0].starts_at,{weekday:'long'})) ? f(l[0].starts_at,{weekday:'long'}) + 's, starting' : 'Starting'} ${f(l[0].starts_at,{month:'long',day:'numeric'})}` : l.map(s => longDay(s.starts_at)).join(' and ');
+  return `<article class="card ${i ? '' : 'big'}"><div class="cp">${pic(e)}</div><div class="cb"><h3>${esc(e.title)}</h3><p class="cw">${esc(days)}</p><p>${l.length ? cap(times(l[0])) + '<br>' : ''}${esc(e.location || 'Location to be announced')}</p>
+   ${e.tentative ? '<p class="muted">Planned date, may change</p>' : ''}${going ? `<p class="going">You’re going${l.length > 1 ? ` to ${going} date${going > 1 ? 's' : ''}` : ''}</p>` : ''}
+   <button class="btn ${canRsvp(e) ? '' : 'ghost'}" id="open-${e.id}" data-open="${e.id}">${canRsvp(e) ? 'Pick your dates and RSVP' : 'See details'}</button></div></article>`;
+}
 function eventsPage(){
-  const shown = events.filter(e => e.published), feat = shown.find(e => e.featured);
-  const upcoming = feat ? feat.sessions.filter(s => !past(s)) : [];
-  const list = shown.filter(e => inFilter(e));
-  const months = Map.groupBy ? Map.groupBy(list, e => e.sort_date.slice(0,7)) : list.reduce((m,e) => (m.set(e.sort_date.slice(0,7), [...(m.get(e.sort_date.slice(0,7)) || []), e]), m), new Map());
-  main.innerHTML = `${upcoming.length ? `<section class="band feat" id="featured"><div class="in"><div><h2>${esc(feat.title)}</h2><p>${esc(feat.summary)}</p>
-    <dl><div><dt>When</dt><dd>${esc(feat.when_text)}</dd></div><div><dt>Where</dt><dd>${esc(feat.location)}</dd></div></dl></div>
-    <ul class="dates">${upcoming.map(s => dateRow(feat, s)).join('')}</ul></div></section>` : ''}
-   <section class="band"><div class="in"><div class="bar2"><div class="seg" role="group" aria-label="View">${[['calendar','Calendar'],['year','The year ahead']].map(([k,l]) => `<button id="lay-${k}" data-layout="${k}" aria-pressed="${k === layout}">${l}</button>`).join('')}</div>
-    <div><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
-    ${layout === 'calendar' ? calendar(shown) : [...months].map(([m, es]) => `<div class="month"><h3>${f(m + '-15T12:00Z',{month:'long'})}</h3><div>${es.map(eventCard).join('')}</div></div>`).join('') || '<p class="muted">No events here yet.</p>'}
-   </div></section>`;
+  const shown = events.filter(e => e.published), list = shown.filter(e => inFilter(e) && !(e.sessions.length && e.sessions.every(past)));
+  const ask = surveyable().filter(x => !answered(x.s.id))[0];
+  main.innerHTML = `${ask ? `<section class="ask"><p><b>How was ${esc(ask.e.title)}?</b> Tell us, even if you couldn’t make it.</p><button class="btn ghost" data-survey="${ask.s.id}">Take the survey</button></section>` : ''}
+   <section class="band" id="all"><div class="in"><div class="bar2"><h2>The year ahead</h2><div class="who"><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+    <div class="cards">${list.map(eventCard).join('') || '<p class="muted">No events here yet.</p>'}</div></div></section>
+   <section class="band alt"><div class="in"><h2 style="margin-bottom:22px">Calendar</h2>${calendar(shown)}</div></section>`;
   $('#who').onchange = ev => { filter = ev.target.value; keep('#who'); };
+}
+function eventDetails(id){
+  const e = events.find(x => x.id === id), l = e.sessions.filter(s => !past(s));
+  open(`<div class="epic">${pic(e)}</div><div class="ebody"><h2 id="dt">${esc(e.title)}</h2><p style="margin-top:8px">${esc(e.summary)}</p><dl style="margin-top:16px"><div><dt>When</dt><dd>${esc(e.when_text || 'Date to be announced')}</dd></div><div><dt>Where</dt><dd>${esc(e.location || 'To be announced')}</dd></div><div><dt>For</dt><dd>${e.groups.map(g => GROUPS[g]).filter(Boolean).join(', ')}</dd></div></dl>
+   ${e.tentative ? '<p class="muted" style="margin-top:8px">This is the planned date and may change.</p>' : ''}${l.some(s => s.rsvp_open || s.cancelled || mine(s.id)) ? `<h3 style="margin:22px 0 6px">Choose a date</h3><ul class="dates">${l.map(s => dateRow(e, s)).join('')}</ul>` : ''}
+   <div class="acts"><button class="btn ghost" data-close>Close</button></div></div>`, 'wide evd');
+  dlg.querySelectorAll('[data-rsvp]').forEach(b => b.onclick = () => rsvpDialog(b.dataset.rsvp));
 }
 const keep = sel => { const y = scrollY; draw(); scrollTo(0, y); $(sel)?.focus({preventScroll:true}); };
 const dayKey = d => local(d).slice(0, 10), addMonth = (m, n) => new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7) - 1 + n, 1)).toISOString().slice(0, 7);
@@ -210,23 +299,17 @@ function calendar(shown){
   const cells = [...Array(lead).fill(0), ...Array.from({length:days}, (_, i) => i + 1)]; while (cells.length % 7) cells.push(0);
   const cell = n => { if (!n) return '<td></td>'; const k = `${month}-${String(n).padStart(2,'0')}`, xs = rows.filter(x => x.day === k);
     return `<td class="${k === today ? 'today ' : ''}${xs.length ? 'has' : ''}"><span class="n">${n}</span>${xs.map(x => `<button data-info="${x.s.id}" data-n="${n}" aria-label="${esc(x.e.title)}, ${longDay(x.s.starts_at)}">${x.s.cancelled ? 'Cancelled: ' : ''}${esc(x.e.title)}${tba(x.s) ? '' : `<br>${f(x.s.starts_at,{hour:'numeric',minute:'2-digit'})}`}</button>`).join('')}</td>`; };
-  return `<div class="mhead"><button id="m-prev" data-month="-1" aria-label="Previous month" ${month <= first ? 'disabled' : ''}>‹</button><h3 aria-live="polite">${f(month + '-15T12:00Z',{month:'long', year:'numeric'})}</h3><button id="m-next" data-month="1" aria-label="Next month" ${month >= last ? 'disabled' : ''}>›</button></div>
+  return `<div class="calw"><div class="mhead"><button id="m-prev" data-month="-1" aria-label="Previous month" ${month <= first ? 'disabled' : ''}>‹</button><h3 aria-live="polite">${f(month + '-15T12:00Z',{month:'long', year:'numeric'})}</h3><button id="m-next" data-month="1" aria-label="Next month" ${month >= last ? 'disabled' : ''}>›</button></div>
    <table class="cal"><thead><tr>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${Array.from({length:cells.length / 7}, (_, w) => `<tr>${cells.slice(w * 7, w * 7 + 7).map(cell).join('')}</tr>`).join('')}</tbody></table>
    ${rows.length ? `<ul class="dates" style="margin-top:16px">${rows.map(x => dateRow(x.e, x.s, true)).join('')}</ul>` : `<p style="margin-top:16px">No events this month.</p>`}
-   ${next ? `<div class="acts"><button class="btn ghost" id="m-jump" data-goto="${next.day.slice(0,7)}">Next: ${esc(next.e.title)}, ${f(next.s.starts_at,{month:'long', day:'numeric'})}</button></div>` : ''}`;
+   ${next ? `<div class="acts"><button class="btn ghost" id="m-jump" data-goto="${next.day.slice(0,7)}">Next: ${esc(next.e.title)}, ${f(next.s.starts_at,{month:'long', day:'numeric'})}</button></div>` : ''}</div>`;
 }
 function infoDialog(id){
   const {e, s} = find(id), r = mine(id), can = s.rsvp_open && !s.cancelled && !past(s);
-  open(`<h2 id="dt" style="font-size:28px">${esc(e.title)}</h2><p style="margin-top:10px"><b>${longDay(s.starts_at)}, ${times(s)}</b>${s.label ? '<br>' + esc(s.label) : ''}<br>${esc(e.location || 'Location to be announced')}</p>${s.cancelled ? '<p class="msg err">This date is cancelled.</p>' : ''}${r ? `<p class="going" style="margin-top:8px">You’re going: ${people(r)}</p>` : ''}
+  open(`<h2 id="dt" style="font-size:30px">${esc(e.title)}</h2><p style="margin-top:10px"><b>${longDay(s.starts_at)}, ${times(s)}</b>${s.label ? '<br>' + esc(s.label) : ''}<br>${esc(e.location || 'Location to be announced')}</p>${s.cancelled ? '<p class="msg err">This date is cancelled.</p>' : ''}${r ? `<p class="going" style="margin-top:8px">You’re going: ${people(r)}</p>` : ''}
    <p style="margin-top:12px">${esc(e.summary)}</p>${e.tentative ? '<p class="muted" style="margin-top:8px">This is the planned date and may change.</p>' : ''}${e.sessions.length > 1 || /rain/i.test(e.when_text) ? `<p class="muted" style="margin-top:8px">Full schedule: ${esc(e.when_text)}</p>` : ''}
    <div class="acts">${can ? `<button class="btn" id="i-go" ${!r && s.spots_left === 0 ? 'disabled' : ''}>${r ? 'Change or cancel' : s.spots_left === 0 ? 'Full' : 'RSVP'}</button>` : ''}<button class="btn ghost" data-close>Close</button></div>`);
   if (can) $('#i-go').onclick = () => rsvpDialog(id);
-}
-function eventCard(e){
-  return `<article class="ev"><h3>${esc(e.title)}</h3><p class="when">${esc(e.when_text || 'Date to be announced')}</p><p class="loc">${esc(e.location || 'Location to be announced')}</p>
-   ${e.featured && e.sessions.some(s => !past(s)) ? '' : `<p class="sum">${esc(e.summary)}</p>`}<span class="tag">${e.groups.map(g => GROUPS[g]).filter(Boolean).join(', ')}</span>${e.tentative ? '<span class="tag">Planned date, may change</span>' : ''}
-   ${!e.featured && e.sessions.some(s => s.rsvp_open || s.cancelled || mine(s.id)) ? `<ul class="dates">${e.sessions.map(s => dateRow(e, s)).join('')}</ul>` : ''}
-   ${e.featured && e.sessions.some(s => !past(s)) ? '<div class="acts" style="margin-top:10px"><a class="btn ghost" href="#featured">See dates and RSVP</a></div>' : ''}</article>`;
 }
 function minePage(){
   const rows = me.rsvps.map(r => ({...find(r.session_id), r})).filter(x => x.s && x.e.published).sort((a,b) => a.s.starts_at < b.s.starts_at ? -1 : 1), next = rows.filter(x => !past(x.s));
@@ -246,26 +329,27 @@ function accountPage(){
 const say = (sel, t, ok) => { $(sel).innerHTML = t ? `<p class="msg ${ok ? '' : 'err'}">${esc(t)}</p>` : ''; };
 
 // ---------- dialogs ----------
-function open(html, wide){ dlg.className = wide ? 'wide' : ''; dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close()); }
+function open(html, wide){ dlg.className = wide === true ? 'wide' : wide || ''; dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close()); }
 dlg.onclick = ev => { if (ev.target === dlg && !dlg.querySelector('form')) dlg.close(); };
 async function busy(btn, box, fn){ btn.disabled = true; say(box, ''); try { await fn(); } catch(e){ if ($(box)) say(box, err(e)); if (btn.isConnected) btn.disabled = false; } }
 
-function authDialog(then, mode = 'new', keep = {}){
+function authDialog(then, mode = 'new', keep = {}, survey){
   const {e, s} = then ? find(then) : {};
-  open(`<h2 id="dt" style="font-size:28px">${mode === 'new' ? 'Create your account' : 'Sign in'}</h2>${s ? `<p class="muted" style="margin-top:6px">Then you can RSVP for ${esc(e.title)} on ${longDay(s.starts_at)}.</p>` : ''}
+  open(`<div class="au"><div class="side"><img src="homes.webp" alt=""><div><h3>Your neighborhood, all year</h3><p>One account for your household to RSVP for events, change your plans and share feedback.</p></div></div><div class="form"><img class="lg" src="logo.webp" width="402" height="279" alt="Cabin Branch">
+   <h2 id="dt" style="font-size:32px">${mode === 'new' ? 'Create your account' : 'Sign in'}</h2>${s ? `<p class="muted" style="margin-top:6px">Then you can ${survey ? 'answer the survey about' : 'RSVP for'} ${esc(e.title)} on ${longDay(s.starts_at)}.</p>` : ''}
    <div class="tabs"><button id="tab-new" data-m="new" aria-pressed="${mode === 'new'}">I’m new here</button><button id="tab-in" data-m="in" aria-pressed="${mode === 'in'}">I have an account</button></div>
    <form id="af">${mode === 'new' ? `<label for="nm">Full name</label><input id="nm" autocomplete="name" required maxlength="100">
     <label for="ad">Cabin Branch street address</label><input id="ad" autocomplete="street-address" required maxlength="200" placeholder="House number and street">` : ''}
     <label for="em">Email</label><input id="em" type="email" autocomplete="email" required value="${esc(keep.em)}">
     <label for="pw">Password${mode === 'new' ? ' (8 or more characters)' : ''}</label><input id="pw" type="password" ${mode === 'new' ? 'minlength="8" autocomplete="new-password"' : 'autocomplete="current-password"'} required>
     <div id="am" aria-live="polite"></div><div class="acts"><button class="btn" id="go">${mode === 'new' ? 'Create account' : 'Sign in'}</button><button type="button" class="btn ghost" data-close>Not now</button></div>
-    <p class="muted" style="margin-top:14px">${mode === 'new' ? 'One account per household is enough. Social Committee members can sign in with their committee password.' : `Forgot your password? ${help} They can give you a temporary one.`}</p></form>`);
-  dlg.querySelectorAll('[data-m]').forEach(b => b.onclick = () => authDialog(then, b.dataset.m, {em: $('#em').value}));
+    <p class="muted" style="margin-top:14px">${mode === 'new' ? 'One account per household is enough. Social Committee members can sign in with their committee password.' : `Forgot your password? ${help} They can give you a temporary one.`}</p></form></div></div>`, 'auth');
+  dlg.querySelectorAll('[data-m]').forEach(b => b.onclick = () => authDialog(then, b.dataset.m, {em: $('#em').value}, survey));
   $('#af').onsubmit = ev => { ev.preventDefault(); busy($('#go'), '#am', async () => {
     const em = $('#em').value.trim().toLowerCase(), pw = $('#pw').value;
     if (mode === 'new') await api.register(em, $('#nm').value, $('#ad').value, pw);
     await api.signIn(em, pw); await refresh(); dlg.close();
-    if (then && me) rsvpDialog(then);
+    if (then && me) (survey ? surveyDialog : rsvpDialog)(then);
   }); };
 }
 
@@ -274,7 +358,7 @@ function rsvpDialog(id){
   if (!me) return authDialog(id);
   const n = {adults: r?.adults || 1, kids: r?.kids || 0}, room = Math.min(s.max_party, s.capacity ? s.spots_left + (r ? r.adults + r.kids : 0) : Infinity);
   const step = (k, l) => `<div class="step"><span id="l-${k}">${l}</span><div role="group" aria-labelledby="l-${k}"><button type="button" id="${k}-less" data-k="${k}" data-d="-1" aria-label="Fewer ${k}">−</button><output id="n-${k}">${n[k]}</output><button type="button" id="${k}-more" data-k="${k}" data-d="1" aria-label="More ${k}">+</button></div></div>`;
-  open(`<h2 id="dt" style="font-size:28px">${r ? 'Your RSVP' : 'Who’s coming?'}</h2><p style="margin-top:8px"><b>${esc(e.title)}${s.label ? ', ' + esc(s.label) : ''}</b><br>${longDay(s.starts_at)}, ${times(s)}<br>${esc(e.location)}</p>
+  open(`<h2 id="dt" style="font-size:30px">${r ? 'Your RSVP' : 'Who’s coming?'}</h2><p style="margin-top:8px"><b>${esc(e.title)}${s.label ? ', ' + esc(s.label) : ''}</b><br>${longDay(s.starts_at)}, ${times(s)}<br>${esc(e.location)}</p>
    ${step('adults','Adults')}${s.adults_only ? '' : step('kids','Kids')}
    <p class="muted">${s.adults_only ? 'This date is for adults only. ' : ''}Count everyone from your household, including yourself.</p><div id="rm" aria-live="polite"></div>
    <div class="acts"><button class="btn" id="save">${r ? 'Save changes' : 'Confirm RSVP'}</button>${r ? '<button class="btn warn" id="cx">Cancel my RSVP</button>' : ''}<button class="btn ghost" data-close>Close</button></div>${r ? `<p style="margin-top:14px">${calLinks(e,s)}</p>` : ''}`);
@@ -286,7 +370,7 @@ function rsvpDialog(id){
 }
 function doneDialog(id){
   const {e, s} = find(id), r = mine(id);
-  open(`<h2 id="dt" style="font-size:28px">You’re on the list</h2><p style="margin-top:10px"><b>${esc(e.title)}</b><br>${longDay(s.starts_at)}, ${times(s)}<br>${esc(e.location)}<br>${people(r)}</p>
+  open(`<h2 id="dt" style="font-size:30px">You’re on the list</h2><p style="margin-top:10px"><b>${esc(e.title)}</b><br>${longDay(s.starts_at)}, ${times(s)}<br>${esc(e.location)}<br>${people(r)}</p>
    <p style="margin-top:12px">We don’t send emails yet, so add it to your calendar. If plans change, cancel under My RSVPs so a neighbor can have the spot.</p><p style="margin-top:12px">${calLinks(e,s)}</p><div class="acts"><button class="btn" data-close>Done</button></div>`);
   bindCal(e, s);
 }
@@ -303,7 +387,7 @@ function orgPage(){
   if (orgTab === 'people') return peopleTab();
   $('#ob').innerHTML = `<div class="acts"><button class="btn" id="newev">Add an event</button></div>${events.map(e => `<article class="ev" style="border-top:1px solid var(--line);padding-top:16px;margin-top:16px"><h3>${esc(e.title)}</h3><p class="when">${esc(e.when_text)}</p>
     <span class="tag ${e.published ? '' : 'hid'}">${e.published ? 'Residents can see this' : 'Hidden from residents'}</span>
-    ${e.sessions.length ? `<ul class="dates">${e.sessions.map(s => `<li><div class="day"><small>${f(s.starts_at,{month:'short'})}</small>${f(s.starts_at,{day:'numeric'})}</div><div class="what"><b>${esc(s.label || f(s.starts_at,{weekday:'long'}))}</b><span>${times(s)}. ${s.cancelled ? 'Cancelled' : s.rsvp_open ? 'RSVP open' : 'RSVP not open'}${s.capacity ? `. ${s.capacity - s.spots_left} of ${s.capacity} taken` : ''}</span></div><div class="do acts" style="margin:0"><button class="btn" data-who="${s.id}">Who’s coming</button><button class="btn ghost" data-date="${s.id}">Edit date</button></div></li>`).join('')}</ul>` : ''}
+    ${e.sessions.length ? `<ul class="dates">${e.sessions.map(s => `<li><div class="day"><small>${f(s.starts_at,{month:'short'})}</small>${f(s.starts_at,{day:'numeric'})}</div><div class="what"><b>${esc(s.label || f(s.starts_at,{weekday:'long'}))}</b><span>${times(s)}. ${s.cancelled ? 'Cancelled' : s.rsvp_open ? 'RSVP open' : 'RSVP not open'}${s.capacity ? `. ${s.capacity - s.spots_left} of ${s.capacity} taken` : ''}</span></div><div class="do acts" style="margin:0">${ended(s) ? `<button class="btn" data-res="${s.id}">Survey answers</button>` : ''}<button class="btn ${ended(s) ? 'ghost' : ''}" data-who="${s.id}">Who’s coming</button><button class="btn ghost" data-date="${s.id}">Edit date</button></div></li>`).join('')}</ul>` : ''}
     <div class="acts"><button class="btn ghost" data-ev="${e.id}">Edit event</button><button class="btn ghost" data-add="${e.id}">Add a date</button></div></article>`).join('')}`;
 }
 async function peopleTab(){
@@ -317,7 +401,7 @@ async function peopleTab(){
 }
 async function whoDialog(id){
   const {e, s} = find(id);
-  open(`<h2 id="dt" style="font-size:28px">Who’s coming</h2><p style="margin-top:6px">${esc(e.title)}, ${longDay(s.starts_at)}</p><div id="wb"><p>Loading…</p></div><div class="acts"><button class="btn" id="copy" disabled>Copy list for a spreadsheet</button><button class="btn ghost" data-close>Close</button></div><div id="wm" aria-live="polite"></div>`, true);
+  open(`<h2 id="dt" style="font-size:30px">Who’s coming</h2><p style="margin-top:6px">${esc(e.title)}, ${longDay(s.starts_at)}</p><div id="wb"><p>Loading…</p></div><div class="acts"><button class="btn" id="copy" disabled>Copy list for a spreadsheet</button><button class="btn ghost" data-close>Close</button></div><div id="wm" aria-live="polite"></div>`, true);
   try {
     const a = await api.attendees(id), sum = k => a.reduce((t, r) => t + r[k], 0); if (!$('#wb')) return;
     $('#wb').innerHTML = a.length ? `<p style="margin-top:8px"><b>${sum('adults') + sum('kids')} people</b> from ${a.length} RSVP${a.length > 1 ? 's' : ''} (${sum('adults')} adults, ${sum('kids')} kids)</p>
@@ -329,14 +413,14 @@ async function whoDialog(id){
 }
 const ck = (id, l, on) => `<label class="ck"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}>${l}</label>`;
 function eventDialog(e = {title:'', summary:'', when_text:'', location:'', sort_date:'', groups:['everyone'], tentative:true, published:false}){
-  open(`<h2 id="dt" style="font-size:28px">${e.id ? 'Edit event' : 'Add an event'}</h2><form id="ef"><label for="e-t">Name</label><input id="e-t" required value="${esc(e.title)}"><label for="e-s">Description</label><textarea id="e-s" rows="3">${esc(e.summary)}</textarea>
+  open(`<h2 id="dt" style="font-size:30px">${e.id ? 'Edit event' : 'Add an event'}</h2><form id="ef"><label for="e-t">Name</label><input id="e-t" required value="${esc(e.title)}"><label for="e-s">Description</label><textarea id="e-s" rows="3">${esc(e.summary)}</textarea>
    <label for="e-w">When, in words</label><input id="e-w" value="${esc(e.when_text)}" placeholder="Saturday, June 5, 9:00–11:00 AM"><div class="two"><div><label for="e-l">Where</label><input id="e-l" value="${esc(e.location)}"></div><div><label for="e-d">Date for sorting</label><input id="e-d" type="date" required value="${esc(e.sort_date)}"></div></div>
    <label for="e-g">Who it’s for</label><select id="e-g">${[['everyone','Everyone'],['families','Families and kids'],['adults','Adults'],['adults,families','Some dates for adults, some for families']].map(([v,l]) => `<option value="${v}" ${v === [...e.groups].sort().join() ? 'selected' : ''}>${l}</option>`).join('')}</select>
    ${ck('e-n','Date is planned and may change',e.tentative)}${ck('e-p','Residents can see this event',e.published)}<div id="em2" aria-live="polite"></div><div class="acts"><button class="btn" id="es">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`, true);
   $('#ef').onsubmit = ev => { ev.preventDefault(); busy($('#es'), '#em2', async () => { await api.saveEvent({id:e.id, title:$('#e-t').value, summary:$('#e-s').value, when_text:$('#e-w').value, location:$('#e-l').value, sort_date:$('#e-d').value, groups:$('#e-g').value.split(','), tentative:$('#e-n').checked, published:$('#e-p').checked}); await refresh(); dlg.close(); }); };
 }
 function sessionDialog(e, s = {label:'', capacity:'', max_party:10}){
-  open(`<h2 id="dt" style="font-size:28px">${s.id ? 'Edit date' : 'Add a date'}</h2><p style="margin-top:6px">${esc(e.title)}</p><form id="sf"><div class="two"><div><label for="s-a">Starts</label><input id="s-a" type="datetime-local" required value="${local(s.starts_at)}"></div><div><label for="s-b">Ends</label><input id="s-b" type="datetime-local" value="${local(s.ends_at)}"></div>
+  open(`<h2 id="dt" style="font-size:30px">${s.id ? 'Edit date' : 'Add a date'}</h2><p style="margin-top:6px">${esc(e.title)}</p><form id="sf"><div class="two"><div><label for="s-a">Starts</label><input id="s-a" type="datetime-local" required value="${local(s.starts_at)}"></div><div><label for="s-b">Ends</label><input id="s-b" type="datetime-local" value="${local(s.ends_at)}"></div>
    <div><label for="s-c">Total spots (empty for no limit)</label><input id="s-c" type="number" min="1" value="${esc(s.capacity)}"></div><div><label for="s-m">Most people per household</label><input id="s-m" type="number" min="1" max="50" required value="${esc(s.max_party)}"></div></div>
    <label for="s-l">Short label</label><input id="s-l" value="${esc(s.label)}" placeholder="Family Zumba">${ck('s-o','Adults only',s.adults_only)}${ck('s-r','RSVP is open',s.rsvp_open)}${s.id ? ck('s-x','This date is cancelled',s.cancelled) : ''}
    ${s.id ? '<p class="muted">People who already RSVP’d are not told about changes, because the site doesn’t send emails yet. “Who’s coming” has their addresses.</p>' : ''}<div id="sm" aria-live="polite"></div><div class="acts"><button class="btn" id="ss">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`, true);
@@ -345,8 +429,10 @@ function sessionDialog(e, s = {label:'', capacity:'', max_party:10}){
 main.onclick = async ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.rsvp) rsvpDialog(d.rsvp);
+  else if (d.survey) surveyDialog(d.survey);
+  else if (d.res) resultsDialog(d.res);
   else if (d.info) infoDialog(d.info);
-  else if (d.layout) { layout = d.layout; keep('#lay-' + layout); }
+  else if (d.open) eventDetails(d.open);
   else if (d.month) { month = addMonth(month, +d.month); keep('#' + b.id); }
   else if (d.goto) { month = d.goto; keep('#m-next'); }
   else if (d.org) { orgTab = d.org; draw(); }
