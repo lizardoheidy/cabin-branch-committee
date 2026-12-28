@@ -10,6 +10,6 @@ Public page where Cabin Branch residents see the 2027 events and RSVP (Zumba fir
 Organizer access follows the committee site's admin setting. The site sends no email, so there is no waitlist yet.
 - `logo.webp`: the official Cabin Branch logo from cabinbranchhoa.com. The page header, menu and footer copy that site.
 - A date saved at midnight shows as "time to be announced".
-- `art/`: a picture per event. `zumba.webp`, `story-time.webp` and `picnic.webp` are cropped from the committee's Canva flyers; the .svg files were drawn for this page. To give a new event its own picture, add the file and a line in `ART` in index.html.
+- `art/`: a picture per event. `zumba.webp` and `story-time.webp` are cropped from the committee's Canva flyers; the .svg files were drawn for this page. To give a new event its own picture, add the file and a line in `ART` in index.html.
 - `homes.webp`: photo on the sign-in window, the people-free top of a cleanup-day photo on cabinbranchhoa.com.
 - `db/03_surveys.sql`: the survey after each event date. Apply it to the database before deploying the page that uses it.
