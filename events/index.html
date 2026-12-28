@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cabin Branch events</title>
-<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It has a month calendar, a year-ahead list, resident accounts, a My RSVPs page, a short survey after each event and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
+<meta name="claude:search" content="A neighborhood events website where residents browse the year's community events by month and RSVP for dates such as Zumba classes. It opens with a watercolor picnic scene and a picture card for each event, then a month calendar. It has resident accounts, a My RSVPs page, a short survey after each event and an organizer area for attendee lists and event editing. Also known as an event calendar, RSVP portal or sign-up page.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap">
@@ -21,13 +21,13 @@ h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:23px}p{margin:0}
 .sub{color:var(--mute);margin-top:8px;max-width:64ch}
 button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid #d98c2b;outline-offset:2px}
-.top{background:var(--dark);color:#fff;font-size:15px;padding:0 max(5vw,18px)}
+.top{background:#fff;color:var(--mute);border-bottom:1px solid var(--line);font-size:15px;padding:0 max(5vw,18px)}
 .top .in{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;min-height:44px;flex-wrap:wrap;max-width:1240px}
-.top a,.top button{color:#fff;text-decoration:none;background:none;border:0;padding:10px 0;min-height:44px;display:inline-block}
+.top a,.top button{color:var(--mute);text-decoration:none;background:none;border:0;padding:10px 0;min-height:44px;display:inline-block}
 .top a:hover,.top button:hover{text-decoration:underline;text-underline-offset:4px}
 .top .r{display:flex;gap:24px}
 #menu::after{content:"";display:inline-block;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
-#links{list-style:none;margin:0;padding:10px 0 20px;display:none;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 24px;flex:1 0 100%;border-top:1px solid #ffffff40}
+#links{list-style:none;margin:0;padding:10px 0 20px;display:none;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 24px;flex:1 0 100%;border-top:1px solid var(--line)}
 #links.open{display:grid}
 .main{padding:14px max(5vw,18px)}
 .main .in{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;max-width:1240px}
@@ -35,33 +35,22 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 nav{display:flex;align-items:center;gap:4px}
 nav button{background:none;border:0;border-bottom:3px solid transparent;min-height:48px;padding:8px 16px;font-weight:600}
 nav button:hover{color:var(--red)}nav button[aria-current=true]{border-color:var(--red);color:var(--red)}
-nav #nav-account.go{background:var(--red);color:#fff;border:0;border-radius:4px;margin-left:12px;padding:8px 22px}nav #nav-account.go:hover{background:var(--dark)}
-.hero img{display:block;width:100%;height:clamp(210px,31vw,430px);object-fit:cover;object-position:50% 100%}
-.hero .pan{background:var(--red);color:#fff;padding:0 max(5vw,18px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 64px;align-items:start}
-.hero .t{padding:clamp(28px,4vw,48px) 0 clamp(32px,4.4vw,56px)}
-.hero h1{font-size:clamp(38px,5vw,56px)}.hero .t p{margin-top:12px;font-size:19px;max-width:44ch}
-.next{background:#fff;color:var(--ink);border-radius:6px;padding:26px 28px 28px;margin:-96px 0 32px;box-shadow:0 14px 40px #2a0d0933;position:relative}
-.next .k{font-weight:600;color:var(--red)}.next h2{font-size:29px;margin-top:4px}.next p{margin-top:8px}.next .btn{width:100%;margin-top:18px}
-.btn{min-height:46px;padding:10px 20px;border-radius:4px;border:1px solid var(--red);background:var(--red);color:var(--on);font-weight:600;text-decoration:none;display:inline-block;text-align:center}
+nav #nav-account.go{background:var(--red);color:#fff;border:0;border-radius:99px;margin-left:12px;padding:8px 24px}nav #nav-account.go:hover{background:var(--dark)}
+.btn{min-height:46px;padding:10px 24px;border-radius:99px;border:1px solid var(--red);background:var(--red);color:var(--on);font-weight:600;text-decoration:none;display:inline-block;text-align:center}
 .btn:hover{background:var(--dark);border-color:var(--dark);color:#fff}
 .btn.ghost,.btn.warn{background:#fff;color:var(--red);border-color:#8a251b80}.btn.ghost:hover,.btn.warn:hover{background:#8a251b0f;color:var(--dark);border-color:var(--red)}
 .btn:disabled{background:#e5e8ea;border-color:#e5e8ea;color:var(--mute);cursor:default}
-.feat .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 64px;align-items:end;margin-bottom:28px}
 dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}dt{color:var(--mute)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .dates{list-style:none;margin:0;padding:0}
 .dates li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}.grid .more{display:block;align-self:center;color:var(--mute)}
 .day{text-align:center;font:400 32px/1 Marcellus,Georgia,serif;color:var(--red)}.day small{display:block;font:600 15px/1.3 "Source Sans 3",Arial,sans-serif;color:var(--mute)}
 .what b{display:block;font-weight:600;font-size:18px;line-height:1.35}.what span{font-size:16px;color:var(--mute)}
 .going{color:#1d6b3a!important;font-weight:600}
 .bar{height:5px;border-radius:9px;background:var(--line);margin-top:8px;max-width:220px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
 .alt{background:var(--soft)}
-.bar2{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:22px 0 26px}
+.bar2{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin:0 0 26px}
 .bar2 label{margin:0;flex:none}.bar2 select{width:auto;min-width:210px}.who{display:flex;align-items:center;gap:12px}
-.seg{display:flex}.seg button{min-height:46px;padding:8px 22px;border:1px solid #8a251b80;background:#fff;color:var(--red);font-weight:600}.seg button:first-child{border-radius:4px 0 0 4px}.seg button+button{border-left:0;border-radius:0 4px 4px 0}
-.seg button[aria-pressed=true]{background:var(--red);color:#fff}
-.calw{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(14px,2.4vw,28px)}
+.calw{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2.4vw,28px)}
 .mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.mhead h3{font-size:clamp(24px,3vw,30px)}
 .mhead button{width:46px;height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--red);font-size:24px;line-height:1}.mhead button:disabled{opacity:.35;cursor:default}
 .cal{table-layout:fixed;margin:0}.cal th{text-align:left;padding:6px 8px;font-size:15px;font-weight:600;border-bottom:2px solid var(--ink)}
@@ -72,8 +61,16 @@ dl{margin:0}dl div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12p
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
 .chips button{min-height:46px;padding:8px 18px;border-radius:4px;border:1px solid var(--line);background:#fff;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.month{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 24px;border-top:1px solid #b9c0c5;padding-top:24px;margin-top:8px}
-.month h3{font-size:30px;color:var(--red)}
+.hero{background:linear-gradient(#cfe3ee,#e9f2f2);text-align:center;overflow:hidden}.hero .in{padding:clamp(34px,5vw,64px) 18px 6px}
+.hero h1{font-size:clamp(36px,5.4vw,62px);color:var(--red);max-width:16ch;margin:auto}.hero p{font-size:20px;margin:14px 0 20px}
+.hero img{display:block;width:100%;height:clamp(210px,34vw,470px);object-fit:cover;object-position:50% 40%;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
+.ask{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:center;padding:14px max(5vw,18px);background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cp img{display:block;width:100%;height:250px;object-fit:cover}.cb{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.cb h3{font-size:28px}.cb p{margin-top:6px}.cb .cw{font-weight:600;font-size:18px}.cb .btn{margin-top:auto}.cb p:last-of-type{margin-bottom:18px}
+.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}.big .cp,.big .cb{align-self:stretch}.big .cp img{height:100%;min-height:270px;object-fit:contain}
+.big h3{font-size:36px}.big .cb{border-left:1px solid var(--line);justify-content:center}.big .cb .btn{margin-top:0}
+dialog.evd{padding:0}.epic img{display:block;width:100%;height:230px;object-fit:cover}.ebody{padding:26px 30px 30px}
 .ev{padding:0 0 28px}.ev+.ev{border-top:1px solid var(--line);padding-top:24px}
 .ev .when{font-weight:600;margin-top:6px}.ev .loc{color:var(--mute)}.ev .sum{margin-top:8px;max-width:66ch}
 .tag{display:inline-block;font-size:15px;color:var(--ink);background:#e7eaec;border-radius:3px;padding:2px 10px;margin:12px 8px 0 0}
@@ -85,7 +82,7 @@ input,textarea,select{width:100%;font-size:17px;min-height:48px;padding:10px 13p
 label.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;margin:4px 0}label.ck input{width:22px;min-height:22px;height:22px;flex:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-dialog{border:0;border-radius:6px;padding:30px;width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:12px;padding:30px;width:min(500px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}
 dialog.wide{width:min(720px,calc(100vw - 24px))}
 dialog::backdrop{background:#1a0b08b3}
 dialog.auth{width:min(940px,calc(100vw - 24px));padding:0}
@@ -109,10 +106,11 @@ blockquote{margin:0;padding:12px 0;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{font-size:15px;color:var(--mute)}
 footer{background:var(--dark);color:#fff;font-size:16px}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 56px}footer h2{font-size:22px;margin-bottom:10px}footer a{color:#fff}
-@media(max-width:900px){.hero .in,.feat .hd,.grid{grid-template-columns:minmax(0,1fr)}.hero .t{padding-bottom:0}.next{margin:0 0 32px}.month{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:760px){.main .in{flex-wrap:wrap;justify-content:center}.main img{width:128px}nav{width:100%;justify-content:center;flex-wrap:wrap;gap:0}nav button{padding:8px 11px}nav #nav-account.go{margin-left:8px;padding:8px 18px}
 .au{grid-template-columns:minmax(0,1fr)}.au .side{display:none}.au .form{padding:22px 20px 26px}
-.cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}.bar2 select,.who,.seg,.seg button{width:100%}}
+.cal th{text-align:center;padding:6px 0}.cal td{height:52px;padding:0;text-align:center}.cal td .n{display:block;padding-top:13px}.cal td.has{background:var(--red)}.cal td.has .n{display:none}.cal td button{margin:0;height:52px;padding:0;border:0;border-radius:0;background:none;font-size:0;text-align:center;color:#fff}.cal td button::before{content:attr(data-n);font-size:17px}.cal td button+button{display:none}.bar2 select,.who{width:100%}}
+@media(max-width:900px){.card.big{grid-template-columns:minmax(0,1fr)}.big .cb{border-left:0}.big .cp img{min-height:0;height:auto}}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr);gap:20px}.cp img{height:200px}.big h3{font-size:28px}.cb{padding:18px 20px 22px}.cb .btn{width:100%}.ebody{padding:20px}.epic img{height:170px}.ask{justify-content:flex-start}}
 @media(max-width:600px){body{font-size:16px}.top .in>a{display:none}.top .r{flex:1;justify-content:space-between}dialog{padding:22px 20px}.dates li{grid-template-columns:50px minmax(0,1fr)}.dates .do{grid-column:2}.dates .do .btn{width:100%;margin-top:8px}.dates .do:empty{display:none}.res{grid-template-columns:96px minmax(0,1fr) 28px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) " ";color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -126,8 +124,8 @@ footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))
   <nav id="nav" aria-label="Social events"></nav></div></div>
 </header>
 <div id="notice"></div>
-<div class="hero" id="hero"><img src="homes.webp" width="2000" height="556" alt="Homes and trees around a lawn in Cabin Branch"><div class="pan"><div class="in">
- <div class="t"><h1>Social Events</h1><p>See what’s happening in Cabin Branch, save your spot, and tell us how it went.</p></div><div id="next"></div></div></div></div>
+<section class="hero" id="hero"><div class="in"><h1>What’s happening in Cabin Branch</h1><p>Events for neighbors, all year long.</p><a class="btn" href="#all">See the events</a></div>
+ <img src="art/picnic.webp" width="1900" height="528" alt="Neighbors reading together on a picnic blanket"></section>
 <main id="main"><p class="band">Loading events…</p></main>
 <footer class="band"><div class="in">
  <div><h2>On Site Office</h2><p>Toni Szajna, AMS, PCAM<br>22201 Fulmer Avenue<br>Clarksburg, MD 20871<br>Phone: 301-540-6010</p></div>
@@ -182,7 +180,7 @@ const live = () => {
     saveSession: p => call('admin_save_session', {p}),
   };
 };
-let api, events = [], me = null, answers = [], view = 'events', filter = 'all', layout = 'calendar', month = '', orgTab = 'events';
+let api, events = [], me = null, answers = [], view = 'events', filter = 'all', month = '', orgTab = 'events';
 const err = e => FRIENDLY[e?.message] || e?.message || 'Something went wrong. Please try again.';
 const find = id => { for (const e of events) for (const s of e.sessions) if (s.id === id) return {e, s}; return {}; };
 const mine = id => me?.rsvps.find(r => r.session_id === id);
@@ -262,24 +260,34 @@ async function resultsDialog(id){
   } catch(x){ $('#rb').innerHTML = `<p class="msg err">${esc(err(x))}</p>`; }
 }
 const GROUPS = {everyone:'Everyone', families:'Families and kids', adults:'Adults only'};
+// Pictures by event address name; anything new gets the general one until art/<name> is added here.
+const ART = {zumba:'zumba.webp', 'story-time':'story-time.webp', 'business-networking':'business-networking.svg', 'spring-yard-sale':'spring-yard-sale.svg', 'fall-yard-sale':'fall-yard-sale.svg'};
+const pic = e => `<img src="art/${ART[e.slug] || 'community-event.svg'}" alt="">`;
+const cap = t => t.replace(/^./, c => c.toUpperCase());
+const coming = e => e.sessions.filter(s => !past(s) && !s.cancelled);
+const canRsvp = e => coming(e).some(s => s.rsvp_open);
+function eventCard(e, i){
+  const l = coming(e), going = l.filter(s => mine(s.id)).length;
+  const days = !l.length ? (e.when_text || 'Date to be announced') : l.length > 2 ? `${l.every(s => f(s.starts_at,{weekday:'long'}) === f(l[0].starts_at,{weekday:'long'})) ? f(l[0].starts_at,{weekday:'long'}) + 's, starting' : 'Starting'} ${f(l[0].starts_at,{month:'long',day:'numeric'})}` : l.map(s => longDay(s.starts_at)).join(' and ');
+  return `<article class="card ${i ? '' : 'big'}"><div class="cp">${pic(e)}</div><div class="cb"><h3>${esc(e.title)}</h3><p class="cw">${esc(days)}</p><p>${l.length ? cap(times(l[0])) + '<br>' : ''}${esc(e.location || 'Location to be announced')}</p>
+   ${e.tentative ? '<p class="muted">Planned date, may change</p>' : ''}${going ? `<p class="going">You’re going${l.length > 1 ? ` to ${going} date${going > 1 ? 's' : ''}` : ''}</p>` : ''}
+   <button class="btn ${canRsvp(e) ? '' : 'ghost'}" id="open-${e.id}" data-open="${e.id}">${canRsvp(e) ? 'Pick your dates and RSVP' : 'See details'}</button></div></article>`;
+}
 function eventsPage(){
-  const shown = events.filter(e => e.published), feat = shown.find(e => e.featured);
-  const upcoming = feat ? feat.sessions.filter(s => !past(s)) : [];
-  const list = shown.filter(e => inFilter(e) && !(e.sessions.length && e.sessions.every(past)));
-  const months = Map.groupBy ? Map.groupBy(list, e => e.sort_date.slice(0,7)) : list.reduce((m,e) => (m.set(e.sort_date.slice(0,7), [...(m.get(e.sort_date.slice(0,7)) || []), e]), m), new Map());
-  const nx = shown.flatMap(e => e.sessions.filter(s => !past(s) && !s.cancelled).map(s => ({e, s}))).sort((a,b) => a.s.starts_at < b.s.starts_at ? -1 : 1)[0];
-  $('#next').innerHTML = nx ? `<section class="next"><p class="k">Next event</p><h2>${esc(nx.e.title)}</h2><p><b>${longDay(nx.s.starts_at)}</b><br>${times(nx.s)}${nx.s.label ? ', ' + esc(nx.s.label.toLowerCase()) : ''}<br>${esc(nx.e.location || 'Location to be announced')}</p>
-    ${mine(nx.s.id) ? `<p class="going">You’re going: ${people(mine(nx.s.id))}</p>` : ''}<button class="btn" data-info="${nx.s.id}">${nx.s.rsvp_open && !mine(nx.s.id) ? 'See details and RSVP' : 'See details'}</button></section>` : '';
-  const [when, ...more] = (feat?.when_text || '').split(/(?<=\.) /), ask = surveyable().filter(x => !answered(x.s.id))[0];
-  main.innerHTML = `${ask ? `<section class="band alt" style="padding-block:26px"><div class="in" style="display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between"><div><h3>How was ${esc(ask.e.title)}?</h3><p class="sub" style="margin-top:4px">Tell us in a minute, even if you couldn’t make it.</p></div><button class="btn" data-survey="${ask.s.id}">Take the survey</button></div></section>` : ''}
-   ${upcoming.length ? `<section class="band feat" id="featured"><div class="in"><div class="hd"><div><h2>${esc(feat.title)}</h2><p class="sub">${esc(feat.summary)}</p></div>
-    <dl><div><dt>When</dt><dd>${esc(when.replace(/\.$/, ''))}</dd></div><div><dt>Where</dt><dd>${esc(feat.location)}</dd></div></dl></div>
-    <ul class="dates grid">${upcoming.map(s => dateRow(feat, s)).join('')}${more.length ? `<li class="more">${esc(more.join(' '))}</li>` : ''}</ul></div></section>` : ''}
-   <section class="band alt"><div class="in"><h2>Community calendar</h2><p class="sub">Select an event to see the details.</p><div class="bar2"><div class="seg" role="group" aria-label="View">${[['calendar','Calendar'],['year','The year ahead']].map(([k,l]) => `<button id="lay-${k}" data-layout="${k}" aria-pressed="${k === layout}">${l}</button>`).join('')}</div>
-    <div class="who"><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
-    ${layout === 'calendar' ? calendar(shown) : [...months].map(([m, es]) => `<div class="month"><h3>${f(m + '-15T12:00Z',{month:'long'})}</h3><div>${es.map(eventCard).join('')}</div></div>`).join('') || '<p class="muted">No events here yet.</p>'}
-   </div></section>`;
+  const shown = events.filter(e => e.published), list = shown.filter(e => inFilter(e) && !(e.sessions.length && e.sessions.every(past)));
+  const ask = surveyable().filter(x => !answered(x.s.id))[0];
+  main.innerHTML = `${ask ? `<section class="ask"><p><b>How was ${esc(ask.e.title)}?</b> Tell us, even if you couldn’t make it.</p><button class="btn ghost" data-survey="${ask.s.id}">Take the survey</button></section>` : ''}
+   <section class="band" id="all"><div class="in"><div class="bar2"><h2>The year ahead</h2><div class="who"><label for="who">Show</label><select id="who">${[['all','All events'],['families','Families and kids'],['adults','Adults only']].map(([k,l]) => `<option value="${k}" ${k === filter ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+    <div class="cards">${list.map(eventCard).join('') || '<p class="muted">No events here yet.</p>'}</div></div></section>
+   <section class="band alt"><div class="in"><h2 style="margin-bottom:22px">Calendar</h2>${calendar(shown)}</div></section>`;
   $('#who').onchange = ev => { filter = ev.target.value; keep('#who'); };
+}
+function eventDetails(id){
+  const e = events.find(x => x.id === id), l = e.sessions.filter(s => !past(s));
+  open(`<div class="epic">${pic(e)}</div><div class="ebody"><h2 id="dt">${esc(e.title)}</h2><p style="margin-top:8px">${esc(e.summary)}</p><dl style="margin-top:16px"><div><dt>When</dt><dd>${esc(e.when_text || 'Date to be announced')}</dd></div><div><dt>Where</dt><dd>${esc(e.location || 'To be announced')}</dd></div><div><dt>For</dt><dd>${e.groups.map(g => GROUPS[g]).filter(Boolean).join(', ')}</dd></div></dl>
+   ${e.tentative ? '<p class="muted" style="margin-top:8px">This is the planned date and may change.</p>' : ''}${l.some(s => s.rsvp_open || s.cancelled || mine(s.id)) ? `<h3 style="margin:22px 0 6px">Choose a date</h3><ul class="dates">${l.map(s => dateRow(e, s)).join('')}</ul>` : ''}
+   <div class="acts"><button class="btn ghost" data-close>Close</button></div></div>`, 'wide evd');
+  dlg.querySelectorAll('[data-rsvp]').forEach(b => b.onclick = () => rsvpDialog(b.dataset.rsvp));
 }
 const keep = sel => { const y = scrollY; draw(); scrollTo(0, y); $(sel)?.focus({preventScroll:true}); };
 const dayKey = d => local(d).slice(0, 10), addMonth = (m, n) => new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7) - 1 + n, 1)).toISOString().slice(0, 7);
@@ -303,12 +311,6 @@ function infoDialog(id){
    <div class="acts">${can ? `<button class="btn" id="i-go" ${!r && s.spots_left === 0 ? 'disabled' : ''}>${r ? 'Change or cancel' : s.spots_left === 0 ? 'Full' : 'RSVP'}</button>` : ''}<button class="btn ghost" data-close>Close</button></div>`);
   if (can) $('#i-go').onclick = () => rsvpDialog(id);
 }
-function eventCard(e){
-  return `<article class="ev"><h3>${esc(e.title)}</h3><p class="when">${esc(e.when_text || 'Date to be announced')}</p><p class="loc">${esc(e.location || 'Location to be announced')}</p>
-   ${e.featured && e.sessions.some(s => !past(s)) ? '' : `<p class="sum">${esc(e.summary)}</p>`}<span class="tag">${e.groups.map(g => GROUPS[g]).filter(Boolean).join(', ')}</span>${e.tentative ? '<span class="tag pl">Planned date, may change</span>' : ''}
-   ${!e.featured && e.sessions.some(s => s.rsvp_open || s.cancelled || mine(s.id)) ? `<ul class="dates">${e.sessions.map(s => dateRow(e, s)).join('')}</ul>` : ''}
-   ${e.featured && e.sessions.some(s => !past(s)) ? '<div class="acts" style="margin-top:10px"><a class="btn ghost" href="#featured">See dates and RSVP</a></div>' : ''}</article>`;
-}
 function minePage(){
   const rows = me.rsvps.map(r => ({...find(r.session_id), r})).filter(x => x.s && x.e.published).sort((a,b) => a.s.starts_at < b.s.starts_at ? -1 : 1), next = rows.filter(x => !past(x.s));
   main.innerHTML = `<section class="band"><div class="in"><h2>My RSVPs</h2>${next.length
@@ -327,7 +329,7 @@ function accountPage(){
 const say = (sel, t, ok) => { $(sel).innerHTML = t ? `<p class="msg ${ok ? '' : 'err'}">${esc(t)}</p>` : ''; };
 
 // ---------- dialogs ----------
-function open(html, wide){ dlg.className = wide === 'auth' ? 'auth' : wide ? 'wide' : ''; dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close()); }
+function open(html, wide){ dlg.className = wide === true ? 'wide' : wide || ''; dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close()); }
 dlg.onclick = ev => { if (ev.target === dlg && !dlg.querySelector('form')) dlg.close(); };
 async function busy(btn, box, fn){ btn.disabled = true; say(box, ''); try { await fn(); } catch(e){ if ($(box)) say(box, err(e)); if (btn.isConnected) btn.disabled = false; } }
 
@@ -424,14 +426,13 @@ function sessionDialog(e, s = {label:'', capacity:'', max_party:10}){
    ${s.id ? '<p class="muted">People who already RSVP’d are not told about changes, because the site doesn’t send emails yet. “Who’s coming” has their addresses.</p>' : ''}<div id="sm" aria-live="polite"></div><div class="acts"><button class="btn" id="ss">Save</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form>`, true);
   $('#sf').onsubmit = ev => { ev.preventDefault(); busy($('#ss'), '#sm', async () => { await api.saveSession({id:s.id, event_id:e.id, start:$('#s-a').value, end:$('#s-b').value, capacity:$('#s-c').value, max_party:$('#s-m').value, label:$('#s-l').value, adults_only:$('#s-o').checked, rsvp_open:$('#s-r').checked, cancelled:!!$('#s-x')?.checked}); await refresh(); dlg.close(); }); };
 }
-$('#next').onclick = ev => { const i = ev.target.closest('[data-info]'); if (i) infoDialog(i.dataset.info); };
 main.onclick = async ev => {
   const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.rsvp) rsvpDialog(d.rsvp);
   else if (d.survey) surveyDialog(d.survey);
   else if (d.res) resultsDialog(d.res);
   else if (d.info) infoDialog(d.info);
-  else if (d.layout) { layout = d.layout; keep('#lay-' + layout); }
+  else if (d.open) eventDetails(d.open);
   else if (d.month) { month = addMonth(month, +d.month); keep('#' + b.id); }
   else if (d.goto) { month = d.goto; keep('#m-next'); }
   else if (d.org) { orgTab = d.org; draw(); }

@@ -34,6 +34,9 @@ window.PORTAL_PREVIEW = {
 };
 document.getElementById('notice').innerHTML = '<p style="background:#f6e3b4;color:#3a2a10;padding:10px max(5vw,16px)"><b>Private preview.</b> Sample sign-ups only, and nothing you enter is saved. Create a pretend account to try the RSVP and the survey. You will also see the Organizer page, which residents never see.</p>';
 }</script>`;
+const uri = n => `data:image/${n.endsWith('svg') ? 'svg+xml' : 'webp'};base64,` + fs.readFileSync(`${__dirname}/${n}`, 'base64');
 const html = fs.readFileSync(__dirname + '/index.html', 'utf8').replace(/<script src="https:\/\/cdn\.jsdelivr\.net[^>]*><\/script>\n/, '').replace('<!--PREVIEW-->', () => mock)
-  .replace(/src="(logo|homes)\.webp"/g, (_, n) => 'src="data:image/webp;base64,' + fs.readFileSync(`${__dirname}/${n}.webp`, 'base64') + '"');
+  .replace(/src="((?:logo|homes)\.webp|art\/picnic\.webp)"/g, (_, n) => `src="${uri(n)}"`)
+  .replace('src="art/${ART[e.slug] || \'community-event.svg\'}"', () => 'src="${PICS[ART[e.slug] || \'community-event.svg\']}"')
+  .replace('const ART =', () => `const PICS = ${JSON.stringify(Object.fromEntries(fs.readdirSync(__dirname + '/art').map(n => [n, uri('art/' + n)])))};\nconst ART =`);
 fs.writeFileSync(process.argv[2], html);
